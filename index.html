@@ -1551,8 +1551,8 @@
         {
           id: "mini-wedding",
           name: "Mini-Wedding",
-          description: "Formato intimista ou casamento civil, com até 6 horas de duração e sem balada.",
-          badge: "Intimista · Até 6h",
+          description: "Formato intimista ou casamento civil, sem balada.",
+          badge: "Intimista · Sem balada",
           modalities: [
             {
               id: "mini-semana-dom",
@@ -2410,7 +2410,7 @@
               .join("")}
           </ul>
           <p style="font-size:12.5px; color:var(--text-muted); margin-top:10px;">
-            Reserva mediante sinal mínimo de ${VENUE_CONFIG.rules.depositPercent}% da locação · Duração máxima de ${VENUE_CONFIG.rules.eventMaxHours}h (até ${VENUE_CONFIG.rules.curfewTime}; som externo até ${VENUE_CONFIG.rules.outdoorSoundCurfew}).
+            Reserva mediante sinal mínimo de ${VENUE_CONFIG.rules.depositPercent}% da locação · ${state.categoryId === "confra-niver" ? `Duração máxima de ${VENUE_CONFIG.rules.eventMaxHours}h (` : "Horário limite "}até ${VENUE_CONFIG.rules.curfewTime}; som externo até ${VENUE_CONFIG.rules.outdoorSoundCurfew}${state.categoryId === "confra-niver" ? ")" : ""}.
           </p>
         </div>
 
