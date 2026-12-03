@@ -1918,10 +1918,13 @@
 
     function scrollToStepTop() {
       requestAnimationFrame(() => {
+        // Usa a posição de layout (offsetTop), não o retângulo: a barra de abas é sticky
+        // e, quando fixa, o retângulo dela fica em 0 e a página não subiria.
         const targetEl = document.getElementById("simulador-inicio") || document.getElementById("step-container");
         if (targetEl) {
-          const top = targetEl.getBoundingClientRect().top + window.scrollY - 12;
-          window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+          let y = 0;
+          for (let n = targetEl; n; n = n.offsetParent) y += n.offsetTop;
+          window.scrollTo({ top: Math.max(0, y - 8), behavior: "instant" });
         } else {
           window.scrollTo(0, 0);
         }
