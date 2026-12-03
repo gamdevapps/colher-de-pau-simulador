@@ -1899,6 +1899,18 @@
       });
     }
 
+    function scrollToStepTop() {
+      requestAnimationFrame(() => {
+        const targetEl = document.getElementById("simulador-inicio") || document.getElementById("step-container");
+        if (targetEl) {
+          const top = targetEl.getBoundingClientRect().top + window.scrollY - 12;
+          window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      });
+    }
+
     function renderStepper() {
       const currentStepObj = STEPS.find(s => s.id === state.step) || STEPS[0];
       const pct = Math.round((state.step / STEPS.length) * 100);
@@ -1931,7 +1943,7 @@
           const target = Number(btn.getAttribute("data-go-step"));
           state.step = target;
           render();
-          document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
+          scrollToStepTop();
         });
       });
     }
@@ -1988,14 +2000,14 @@
       if (sPrev) sPrev.addEventListener("click", () => {
         state.step = Math.max(1, state.step - 1);
         render();
-        document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
+        scrollToStepTop();
       });
 
       const sNext = document.getElementById("sticky-next");
       if (sNext) sNext.addEventListener("click", () => {
         state.step = Math.min(5, state.step + 1);
         render();
-        document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
+        scrollToStepTop();
       });
     }
 
@@ -2017,7 +2029,19 @@
           <div><strong>Atendimento exclusivo:</strong> ${VENUE_CONFIG.brand.exclusivityNotice}</div>
         </div>
 
-        <div class="subsection-title">1. Quando será o evento?</div>
+        <div class="subsection-title">1. Data estimada do evento</div>
+        <div class="form-grid" style="margin-bottom: 18px;">
+          <div class="field">
+            <label for="input-date">Data estimada do evento</label>
+            <input type="date" id="input-date" value="${state.eventDate}" ${state.dateUndefined ? "disabled" : ""} />
+            <label class="field-check-inline">
+              <input type="checkbox" id="chk-date-undef" ${state.dateUndefined ? "checked" : ""} />
+              Ainda estou definindo a data
+            </label>
+          </div>
+        </div>
+
+        <div class="subsection-title">2. Período / Tabela</div>
         <div class="options-grid cols-2">
           ${VENUE_CONFIG.periods.map(p => `
             <button type="button" class="option-card ${p.id === state.period ? "selected" : ""}" data-period="${p.id}">
@@ -2028,7 +2052,7 @@
           `).join("")}
         </div>
 
-        <div class="subsection-title">2. Tipo de Evento</div>
+        <div class="subsection-title">3. Tipo de Evento</div>
         <div class="options-grid cols-2">
           ${VENUE_CONFIG.eventCategories.map(cat => `
             <button type="button" class="option-card ${cat.id === selectedCat.id ? "selected" : ""}" data-cat="${cat.id}">
@@ -2039,7 +2063,7 @@
           `).join("")}
         </div>
 
-        <div class="subsection-title">3. Modalidade / Dia da Semana</div>
+        <div class="subsection-title">4. Modalidade / Dia da Semana</div>
         <div class="options-grid cols-2">
           ${modalityOptions.map(mod => `
             <button type="button" class="option-card ${mod.id === selectedMod.id ? "selected" : ""}" data-mod="${mod.id}">
@@ -2212,7 +2236,7 @@
       return `
         <div class="step-header">
           <div class="step-kicker">Etapa 4 de 5</div>
-          <h2 class="step-title">Bebidas Liberadas e Data Desejada</h2>
+          <h2 class="step-title">Bebidas Liberadas</h2>
           <p class="step-desc">Seleção ilustrativa para personalizarmos a sua proposta.</p>
         </div>
 
@@ -2258,16 +2282,8 @@
           </label>
         </div>
 
-        <div class="subsection-title">Data e Identificação</div>
+        <div class="subsection-title">Identificação (Opcional)</div>
         <div class="form-grid">
-          <div class="field">
-            <label for="input-date">Data desejada para o evento</label>
-            <input type="date" id="input-date" value="${state.eventDate}" ${state.dateUndefined ? "disabled" : ""} />
-            <label class="field-check-inline">
-              <input type="checkbox" id="chk-date-undef" ${state.dateUndefined ? "checked" : ""} />
-              Ainda estou definindo a data
-            </label>
-          </div>
           <div class="field">
             <label for="input-name">Seu nome (opcional)</label>
             <input type="text" id="input-name" placeholder="Ex.: Maria Clara" value="${state.clientName}" />
@@ -2546,7 +2562,27 @@
       if (chkChopp) chkChopp.addEventListener("change", (e) => { state.corkageChopp = e.target.checked; });
 
       const inpDate = document.getElementById("input-date");
-      if (inpDate) inpDate.addEventListener("change", (e) => { state.eventDate = e.target.value; });
+      if (inpDate) inpDate.addEventListener("change", (e) => {
+        const val = e.target.value;
+        state.eventDate = val;
+        if (val) {
+          state.dateUndefined = false;
+          const parts = val.split("-").map(Number);
+          if (parts.length === 3) {
+            const [y, m, d] = parts;
+            state.period = y <= 2026 ? "2026" : "2027";
+            const isSaturday = new Date(y, m - 1, d).getDay() === 6;
+            if (state.period === "2026") {
+              state.promo2026ModalityId = isSaturday ? "2026-sabado" : "2026-semana";
+            } else if (state.categoryId === "mini-wedding") {
+              state.modalityId = isSaturday ? "mini-sabado" : "mini-semana-dom";
+            } else if (state.categoryId === "confra-niver") {
+              state.modalityId = isSaturday ? "confra-sabado" : "confra-semana";
+            }
+          }
+        }
+        render();
+      });
 
       const chkDateUndef = document.getElementById("chk-date-undef");
       if (chkDateUndef) chkDateUndef.addEventListener("change", (e) => {
@@ -2576,7 +2612,7 @@
         btnRestart.addEventListener("click", () => {
           state.step = 1;
           render();
-          document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
+          scrollToStepTop();
         });
       }
 
@@ -2584,14 +2620,14 @@
       if (btnPrev) btnPrev.addEventListener("click", () => {
         state.step = Math.max(1, state.step - 1);
         render();
-        document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
+        scrollToStepTop();
       });
 
       const btnNext = document.getElementById("btn-next");
       if (btnNext) btnNext.addEventListener("click", () => {
         state.step = Math.min(5, state.step + 1);
         render();
-        document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
+        scrollToStepTop();
       });
     }
 
