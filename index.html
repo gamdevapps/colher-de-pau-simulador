@@ -1230,6 +1230,18 @@
       }
     }
 
+    body.has-host-badge .mobile-sticky-bar {
+      bottom: 96px;
+      margin: 0 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(11, 61, 44, 0.16);
+    }
+
+    body.has-host-badge footer {
+      padding-bottom: 112px;
+    }
+
     .sticky-summary-line {
       display: flex;
       justify-content: space-between;
@@ -2594,6 +2606,14 @@
       renderMobileStickyBar();
       bindEvents();
     }
+
+    function syncHostBadgeClearance() {
+      const badge = document.getElementById("nl-badge-frame") || document.querySelector('iframe[src*="netlify"]');
+      document.body.classList.toggle("has-host-badge", Boolean(badge));
+    }
+
+    syncHostBadgeClearance();
+    new MutationObserver(syncHostBadgeClearance).observe(document.documentElement, { childList: true, subtree: true });
 
     renderStaticShowcase();
     render();
