@@ -1519,12 +1519,13 @@
         corkageChoppPerLiterFee: 5,
         eventMaxHours: 6,
         ambientSound: "Sonorização ambiente com conexão via Bluetooth",
-        depositPercent: 30,
-        validityNote: "Valores oficiais atualizados (Promoção Especial 2026 e Tabela Oficial 2027)."
+        depositPercent: 30
       },
       periods: [
         {
           id: "2026",
+          validaAte: "2026-12-31",
+          rotuloValidade: "Promoção Especial 2026",
           label: "Ainda em 2026 (Promoção Especial)",
           badge: "Condição Promocional 2026",
           description: "Tarifa única promocional de locação por dia da semana para qualquer tipo de evento em 2026, com 10% (>60) e 20% (>80) de desconto na locação.",
@@ -1553,6 +1554,7 @@
         },
         {
           id: "2027",
+          rotuloValidade: "Tabela Oficial 2027",
           label: "Eventos em 2027 (Tabela Oficial)",
           badge: "Tabela Oficial 2027",
           description: "Valores oficiais por tipo de evento e modalidade para reservas em 2027."
@@ -1790,6 +1792,7 @@
       corkageChopp: false,
       eventDate: "",
       dateUndefined: false,
+      dateError: false,
       clientName: ""
     };
 
@@ -2056,7 +2059,12 @@
         <div class="form-grid" style="margin-bottom: 18px;">
           <div class="field">
             <label for="input-date">Data estimada do evento</label>
-            <input type="date" id="input-date" value="${state.eventDate}" ${state.dateUndefined ? "disabled" : ""} />
+            <input type="date" id="input-date" min="${relogio.hoje()}" value="${state.eventDate}" ${state.dateUndefined ? "disabled" : ""} />
+            ${state.dateError ? `
+            <div class="notice notice-danger" role="alert">
+              <span class="notice-icon">⚠️</span>
+              <div>Escolha uma data a partir de hoje.</div>
+            </div>` : ""}
             <label class="field-check-inline">
               <input type="checkbox" id="chk-date-undef" ${state.dateUndefined ? "checked" : ""} />
               Ainda estou definindo a data
@@ -2066,7 +2074,7 @@
 
         <div class="subsection-title">2. Período / Tabela</div>
         <div class="options-grid cols-2">
-          ${VENUE_CONFIG.periods.map(p => `
+          ${periodosDisponiveis().map(p => `
             <button type="button" class="option-card ${p.id === state.period ? "selected" : ""}" data-period="${p.id}">
               <span class="tag-gold">${p.badge}</span>
               <div class="option-title">${p.label}</div>
@@ -2377,7 +2385,7 @@
         <div class="step-header">
           <div class="step-kicker">Etapa 5 de 5</div>
           <h2 class="step-title">Resumo do seu orçamento</h2>
-          <p class="step-desc">${VENUE_CONFIG.rules.validityNote}</p>
+          <p class="step-desc">${textoDeValidade()}</p>
         </div>
 
         <div class="summary-hero">
@@ -2587,13 +2595,21 @@
       const inpDate = document.getElementById("input-date");
       if (inpDate) inpDate.addEventListener("change", (e) => {
         const val = e.target.value;
+        // H3: data anterior a hoje é recusada; o período não muda.
+        if (val && val < relogio.hoje()) {
+          state.eventDate = "";
+          state.dateError = true;
+          render();
+          return;
+        }
         state.eventDate = val;
+        state.dateError = false;
         if (val) {
           state.dateUndefined = false;
           const parts = val.split("-").map(Number);
           if (parts.length === 3) {
             const [y, m, d] = parts;
-            state.period = y <= 2026 ? "2026" : "2027";
+            state.period = periodoDaData(val);
             const isSaturday = new Date(y, m - 1, d).getDay() === 6;
             if (state.period === "2026") {
               state.promo2026ModalityId = isSaturday ? "2026-sabado" : "2026-semana";
@@ -2610,6 +2626,7 @@
       const chkDateUndef = document.getElementById("chk-date-undef");
       if (chkDateUndef) chkDateUndef.addEventListener("change", (e) => {
         state.dateUndefined = e.target.checked;
+        state.dateError = false;
         render();
       });
 
@@ -2655,6 +2672,33 @@
       });
     }
 
+    // H3 · relógio lido a cada chamada (testes trocam relogio.hoje).
+    const relogio = {
+      hoje: () => {
+        const d = new Date();
+        const p2 = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+      }
+    };
+
+    function periodosDisponiveis() {
+      const hoje = relogio.hoje();
+      return VENUE_CONFIG.periods.filter(p => !p.validaAte || p.validaAte >= hoje);
+    }
+
+    function periodoDaData(iso) {
+      const disponiveis = periodosDisponiveis();
+      const comValidade = disponiveis.find(p => p.validaAte && p.validaAte >= iso);
+      if (comValidade) return comValidade.id;
+      const semValidade = disponiveis.find(p => !p.validaAte) || disponiveis[0];
+      return semValidade.id;
+    }
+
+    function textoDeValidade() {
+      const rotulos = periodosDisponiveis().map(p => p.rotuloValidade).filter(Boolean);
+      return `Valores oficiais atualizados (${rotulos.join(" e ")}).`;
+    }
+
     // H2 · trava de lotação (spec seção 3). Acima de rules.maxGuests, nenhuma etapa a partir da 3 é alcançável.
     function podeIrParaEtapa(alvo) {
       if (alvo >= 3 && computeQuote().overCapacity) return false;
@@ -2663,6 +2707,8 @@
 
     function normalizarEstado() {
       if (state.step >= 3 && computeQuote().overCapacity) state.step = 2;
+      const disponiveis = periodosDisponiveis();
+      if (disponiveis.length && !disponiveis.some(p => p.id === state.period)) state.period = disponiveis[0].id;
     }
 
     function render() {
