@@ -1953,7 +1953,10 @@
       const el = document.getElementById("stepper");
       el.innerHTML = STEPS.map(s => {
         const cls = s.id === state.step ? "active" : (s.id < state.step ? "done" : "");
-        const travada = !podeIrParaEtapa(s.id) ? 'disabled aria-disabled="true"' : "";
+        // H5: o motivo do bloqueio vai só pro leitor de tela (title + aria-describedby), sem texto visível novo.
+        const travada = !podeIrParaEtapa(s.id)
+          ? `disabled aria-disabled="true" title="Acima de ${VENUE_CONFIG.rules.maxGuests} pessoas: reduza a lista na etapa 2" aria-describedby="aviso-lotacao"`
+          : "";
         return `
           <button type="button" class="step-pill ${cls}" data-go-step="${s.id}" ${travada}>
             <span class="step-num">${s.id < state.step ? "✓" : s.id}</span>
@@ -2174,7 +2177,7 @@
 
         <div style="margin-top: 16px;">
           ${q.overCapacity ? `
-            <div class="notice notice-danger">
+            <div class="notice notice-danger" id="aviso-lotacao">
               <span class="notice-icon">⚠️</span>
               <div><strong>Capacidade máxima excedida:</strong> O espaço comporta até <strong>${VENUE_CONFIG.rules.maxGuests} pessoas</strong> em contrato. Reduza a lista para prosseguir.</div>
             </div>
