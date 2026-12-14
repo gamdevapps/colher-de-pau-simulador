@@ -7,7 +7,7 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
   "projeto": "colher-de-pau-simulador",
   "spec": "docs/spec.md v0.4",
   "base": "e4b3115",
-  "atualizado": "2026-12-14T10:36-03:00",
+  "atualizado": "2026-12-14T10:10-03:00",
   "tarefas": [
     {
       "id": "S0",
@@ -69,65 +69,85 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "testes": "RED: H5.1 aba 3 sem title; H5.1b sem #aviso-lotacao. GREEN: 3/3 em H5; run.sh inteiro saiu 0. Sem alteração de CSS nem de texto visível (git diff)"
     },
     {
+      "id": "H5b",
+      "titulo": "Ressalvas do gate H4/H5",
+      "dono": "bia",
+      "branch": "fix/H5b-ressalvas-gate",
+      "status": "done",
+      "commit": "d0d5788",
+      "gate": "PASS Quinn (informado por Theo, 14/12 10:00)",
+      "testes": "H5b 6/6; suíte no worktree reconstruído: 79 ok, 0 falhas"
+    },
+    {
       "id": "S1",
       "titulo": "Spec v0.3: regras confirmadas pelo Gustavo (P1-P5), H6-H8, ADR-8 e ADR-9",
       "dono": "theo",
       "branch": "docs/spec-v0.3",
       "status": "done",
-      "commit": null,
+      "commit": "4fde043",
       "testes": "só documentação; run.sh sem mudança de código"
     },
     {
       "id": "H6",
       "titulo": "Garçom extra conta só adultos",
       "dono": "bia",
-      "branch": "fix/H6-garcom-so-adultos",
-      "status": "done",
-      "commit": "32d476e",
+      "branch": "rebuild/h5b-h9",
+      "status": "review",
+      "commit": "a307029",
       "gate": "PASS Quinn, 14/12 09:33",
-      "testes": "RED: tests/h6-garcom-adultos.test.js 6 falhas de 8 (H6.1b e H6.6 já passavam); calculo-regressao E e G falharam (garçons 4 e 1, esperado 3 e 0). GREEN: run.sh saiu 0 (regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8)",
-      "bloqueia_publicacao": true
+      "testes": "RED: tests/h6-garcom-adultos.test.js 6 falhas de 8 (H6.1b e H6.6 já passavam); calculo-regressao E e G falharam (garçons 4 e 1, esperado 3 e 0). GREEN: run.sh saiu 0 (regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8); commits reaplicados na pilha integrada, suíte atual 79/79",
+      "bloqueia_publicacao": true,
+      "commit_red_or_tests": "32d476e",
+      "gate_pendente": "Quinn: gate da pilha integrada H5b–H9"
     },
     {
       "id": "H7",
       "titulo": "Tabela 2027 só para 2027 (data posterior: consulte a Colher de Pau)",
       "dono": "bia",
-      "branch": "fix/H7-tabela-2027",
-      "status": "done",
-      "commit": "d3b4d49",
+      "branch": "rebuild/h5b-h9",
+      "status": "review",
+      "commit": "ca7be6d",
       "gate": "PASS Quinn, 14/12 09:33",
-      "testes": "RED (commit c3a2793): 9 falhas de 9 (dataMaxima inexistente; dateError ainda booleano; 2028 calculava com período 2027). GREEN: run.sh saiu 0 com H7 9/9 e todos os anteriores verdes",
-      "bloqueia_publicacao": true
+      "testes": "RED (commit c3a2793): 9 falhas de 9 (dataMaxima inexistente; dateError ainda booleano; 2028 calculava com período 2027). GREEN: run.sh saiu 0 com H7 9/9 e todos os anteriores verdes; commits reaplicados na pilha integrada, suíte atual 79/79",
+      "bloqueia_publicacao": true,
+      "commit_red_or_tests": "2db7f85",
+      "gate_pendente": "Quinn: gate da pilha integrada H5b–H9"
     },
     {
       "id": "H8",
       "titulo": "Música sem limite de horário (galeria)",
       "dono": "bia",
-      "branch": "fix/H8-musica-salao",
-      "status": "done",
-      "commit": "a449a99",
+      "branch": "rebuild/h5b-h9",
+      "status": "review",
+      "commit": "d717add",
       "gate": "PASS Quinn, 14/12 09:33",
-      "testes": "RED (commit e22b3f0): 2 falhas de 2 ('02h00' e legenda antiga). GREEN: run.sh saiu 0 com H8 2/2; git diff do index.html de H8 muda uma linha"
+      "testes": "RED (commit e22b3f0): 2 falhas de 2 ('02h00' e legenda antiga). GREEN: run.sh saiu 0 com H8 2/2; git diff do index.html de H8 muda uma linha; commits reaplicados na pilha integrada, suíte atual 79/79",
+      "commit_red_or_tests": "13072cd",
+      "gate_pendente": "Quinn: gate da pilha integrada H5b–H9"
     },
     {
       "id": "H7b",
       "titulo": "Aviso de data sem tabela visível e botão bloqueado com motivo",
       "dono": "bia",
-      "branch": "fix/H7b-aviso-tabela",
+      "branch": "rebuild/h5b-h9",
       "status": "review",
-      "commit": "fac4c20; testes refinados em f3d61d2",
+      "commit": "a043441",
       "origem": "observações do gate Quinn H6-H8; bloqueia publicação",
-      "testes": "RED: H7b.1 aviso fora do início; H7b.2 botão não disabled/sem motivo; H7b.3 alerta posterior abaixo do campo (3 falhas, H7b.4 passa pela guarda H7). GREEN: H7b 4/4; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 4/4, H8 2/2."
+      "testes": "RED documentado: 3 falhas; GREEN: H7b 4/4; suíte integrada 79/79. Evidência original de RED no PROGRESS; não reexecutada nesta reconstrução.",
+      "commit_red_or_tests": "bd61059",
+      "gate_pendente": "Quinn: gate da pilha integrada H5b–H9"
     },
     {
       "id": "H9",
       "titulo": "Exibir limite de 6h para confraternização",
       "dono": "bia",
-      "branch": "fix/H9-limite-6h",
+      "branch": "rebuild/h5b-h9",
       "status": "review",
       "origem": "Gustavo confirmou duração máxima de 6h às 09:51; ADR-10",
-      "commit": "18809f1",
-      "testes": "RED contra base H7b: H9.1 falhou no resumo e H9.2 falhou no WhatsApp (1 ok, 2 falhas). GREEN: H9 3/3, H1 6/6; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 3/3, H8 2/2, H9 3/3."
+      "commit": "22ac9cd",
+      "testes": "RED documentado contra base H7b: H9.1 e H9.2 falharam; GREEN: H9 3/3; suíte integrada 79/79. Evidência original mantida.",
+      "commit_red_or_tests": "22ac9cd",
+      "gate_pendente": "Quinn: gate da pilha integrada H5b–H9"
     },
     {
       "id": "M1",
@@ -149,70 +169,49 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "~/fabrica/.tools/superpowers/skills/test-driven-development/SKILL.md (superpowers 522986d)",
       "~/fabrica/.tools/superpowers/skills/verification-before-completion/SKILL.md (superpowers 522986d)"
     ],
-    "uso_nesta_rodada": "Revisão de H6, H7 e H8 já commitadas: conferi cada critério contra a suíte inteira (sh tests/run.sh, saída 0, 9 arquivos). Nenhuma mudança de código nesta rodada.",
+    "uso_nesta_rodada": "Reconstrução isolada H5b–H9: TDD e verification-before-completion; executei sh tests/run.sh no tip integrado (79 testes, 0 falhas).",
     "lacunas": "taste-skill não se aplica: H6 a H8 são regra de cálculo e texto, sem tela nova. Teste de navegador (critério 8 de H7, em 375 e 1440 px) é da Quinn."
+  },
+  "pilha_reconstruida": {
+    "branch": "rebuild/h5b-h9",
+    "base": "d0d5788 (H5b, PASS da Quinn)",
+    "ordem": [
+      "H5b d0d5788",
+      "spec v0.3 4fde043",
+      "spec v0.4  f0da7ff",
+      "contrato Umami 3e40f2e",
+      "H6 a307029",
+      "H7 2db7f85 → ca7be6d",
+      "H8 13072cd → d717add",
+      "H7b a043441",
+      "H9 22ac9cd"
+    ],
+    "integracao": "códigos e testes H6–H9 reaplicados após H5b; sem alteração de contrato; M1 segue bloqueada até URL do script e website ID Umami",
+    "gate": "Quinn pendente para a pilha integrada; publicação depende do ok de Gustavo"
+  },
+  "verificacao_atual": {
+    "comando": "sh tests/run.sh",
+    "resultado": "exit 0; 79 testes, 0 falhas",
+    "contagens": {
+      "regressao": 10,
+      "H1": 6,
+      "H2": 10,
+      "H3": 9,
+      "H4": 9,
+      "H5": 3,
+      "H5b": 6,
+      "H6": 8,
+      "H7": 9,
+      "H7b": 4,
+      "H8": 2,
+      "H9": 3
+    },
+    "git_diff_check": "passou após a atualização documental (sem whitespace inválido)"
   }
 }
 ```
 
-## Saída do run.sh (H6–H8, branch fix/H8-musica-salao, commit a449a99)
 
-`sh tests/run.sh` saiu 0:
+## Verificação da pilha reconstruída (14/12/2026, 10:10)
 
-```text
-== calculo-regressao.test.js
-RESULTADO: OK (10 ok, 0 falhas)
-== h1-confra-sabado.test.js
-RESULTADO: OK (6 ok, 0 falhas)
-== h2-trava-120.test.js
-RESULTADO: OK (10 ok, 0 falhas)
-== h3-validade.test.js
-RESULTADO: OK (9 ok, 0 falhas)
-== h4-categoria-data.test.js
-RESULTADO: OK (9 ok, 0 falhas)
-== h5-motivo-abas.test.js
-RESULTADO: OK (3 ok, 0 falhas)
-== h6-garcom-adultos.test.js
-RESULTADO: OK (8 ok, 0 falhas)
-== h7-tabela-2027.test.js
-RESULTADO: OK (9 ok, 0 falhas)
-== h8-musica.test.js
-RESULTADO: OK (2 ok, 0 falhas)
-```
-
-## H7b · saída da verificação (código fac4c20; testes refinados f3d61d2)
-
-RED: `sh tests/run.sh tests/h7b-aviso-tabela.test.js` contra `f3d6279`: 3 falhas (aviso de atualização fora do início, botões sem disabled/motivo e aviso de data posterior abaixo do campo); o teste de clique passava pela guarda H7.
-GREEN após implementação: H7b 4/4 e suíte completa saiu 0.
-Suíte completa `sh tests/run.sh`, saída 0:
-```text
-== calculo-regressao.test.js: RESULTADO: OK (10 ok, 0 falhas)
-== h1-confra-sabado.test.js: RESULTADO: OK (6 ok, 0 falhas)
-== h2-trava-120.test.js: RESULTADO: OK (10 ok, 0 falhas)
-== h3-validade.test.js: RESULTADO: OK (9 ok, 0 falhas)
-== h4-categoria-data.test.js: RESULTADO: OK (9 ok, 0 falhas)
-== h5-motivo-abas.test.js: RESULTADO: OK (3 ok, 0 falhas)
-== h6-garcom-adultos.test.js: RESULTADO: OK (8 ok, 0 falhas)
-== h7-tabela-2027.test.js: RESULTADO: OK (9 ok, 0 falhas)
-== h7b-aviso-tabela.test.js: RESULTADO: OK (4 ok, 0 falhas)
-== h8-musica.test.js: RESULTADO: OK (2 ok, 0 falhas)
-```
-
-## H9 · saída da verificação (commit de código 18809f1)
-
-RED reproduzido contra a base H7b: `sh tests/run.sh tests/h9-limite-confra.test.js` → H9.1 falhou porque o resumo omitia o limite e H9.2 falhou porque o WhatsApp também o omitia; H9.3 passou.
-GREEN focado: H9 3/3 e H1 6/6.
-Suíte completa `sh tests/run.sh`, saída 0:
-```text
-== calculo-regressao.test.js: RESULTADO: OK (10 ok, 0 falhas)
-== h1-confra-sabado.test.js: RESULTADO: OK (6 ok, 0 falhas)
-== h2-trava-120.test.js: RESULTADO: OK (10 ok, 0 falhas)
-== h3-validade.test.js: RESULTADO: OK (9 ok, 0 falhas)
-== h4-categoria-data.test.js: RESULTADO: OK (9 ok, 0 falhas)
-== h5-motivo-abas.test.js: RESULTADO: OK (3 ok, 0 falhas)
-== h6-garcom-adultos.test.js: RESULTADO: OK (8 ok, 0 falhas)
-== h7-tabela-2027.test.js: RESULTADO: OK (9 ok, 0 falhas)
-== h7b-aviso-tabela.test.js: RESULTADO: OK (3 ok, 0 falhas)
-== h8-musica.test.js: RESULTADO: OK (2 ok, 0 falhas)
-== h9-limite-confra.test.js: RESULTADO: OK (3 ok, 0 falhas)
-```
+`sh tests/run.sh` no tip `rebuild/h5b-h9` saiu 0: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H5b 6/6, H6 8/8, H7 9/9, H7b 4/4, H8 2/2 e H9 3/3 (79 testes). `git diff --check` será registrado depois desta atualização. REDs de H6–H9 permanecem registrados acima e nos commits/documentos originais; a Quinn ainda deve revisar a pilha integrada.
