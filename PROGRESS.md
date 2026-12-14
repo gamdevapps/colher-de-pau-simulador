@@ -5,9 +5,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
 ```json
 {
   "projeto": "colher-de-pau-simulador",
-  "spec": "docs/spec.md v0.4",
+  "spec": "docs/spec.md v0.3",
   "base": "e4b3115",
-  "atualizado": "2026-12-14T09:56-03:00",
+  "atualizado": "2026-12-14T10:30-03:00",
   "tarefas": [
     {
       "id": "S0",
@@ -82,9 +82,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Garçom extra conta só adultos",
       "dono": "bia",
       "branch": "fix/H6-garcom-so-adultos",
-      "status": "done",
+      "status": "review",
       "commit": "32d476e",
-      "gate": "PASS Quinn, 14/12 09:33",
+      "gate": null,
       "testes": "RED: tests/h6-garcom-adultos.test.js 6 falhas de 8 (H6.1b e H6.6 já passavam); calculo-regressao E e G falharam (garçons 4 e 1, esperado 3 e 0). GREEN: run.sh saiu 0 (regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8)",
       "bloqueia_publicacao": true
     },
@@ -93,9 +93,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Tabela 2027 só para 2027 (data posterior: consulte a Colher de Pau)",
       "dono": "bia",
       "branch": "fix/H7-tabela-2027",
-      "status": "done",
+      "status": "review",
       "commit": "d3b4d49",
-      "gate": "PASS Quinn, 14/12 09:33",
+      "gate": null,
       "testes": "RED (commit c3a2793): 9 falhas de 9 (dataMaxima inexistente; dateError ainda booleano; 2028 calculava com período 2027). GREEN: run.sh saiu 0 com H7 9/9 e todos os anteriores verdes",
       "bloqueia_publicacao": true
     },
@@ -104,50 +104,25 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Música sem limite de horário (galeria)",
       "dono": "bia",
       "branch": "fix/H8-musica-salao",
-      "status": "done",
+      "status": "review",
       "commit": "a449a99",
-      "gate": "PASS Quinn, 14/12 09:33",
+      "gate": null,
       "testes": "RED (commit e22b3f0): 2 falhas de 2 ('02h00' e legenda antiga). GREEN: run.sh saiu 0 com H8 2/2; git diff do index.html de H8 muda uma linha"
     },
     {
-      "id": "H7b",
-      "titulo": "Aviso de data sem tabela visível e botão bloqueado com motivo",
-      "dono": "bia",
-      "branch": null,
-      "status": "todo",
-      "origem": "observações do gate Quinn H6-H8; bloqueia publicação"
-    },
-    {
-      "id": "H9",
-      "titulo": "Exibir limite de 6h para confraternização",
-      "dono": "bia",
-      "branch": null,
-      "status": "todo",
-      "origem": "Gustavo confirmou duração máxima de 6h às 09:51; ADR-10"
-    },
-    {
       "id": "M1",
-      "titulo": "Medir o funil com Umami",
+      "titulo": "Medir o funil",
       "dono": null,
       "branch": null,
       "status": "blocked",
-      "bloqueio": "Configurar site/conta Umami e obter URL do script e site ID; ferramenta decidida por Gustavo: plano grátis, sem cookies"
+      "bloqueio": "Gustavo escolher ferramenta e custo (spec P7)"
     }
   ],
-  "pendencias_gustavo": [],
-  "pendencias_operacionais": [
-    "M1: configurar Umami e fornecer URL do script e site ID; não iniciar instrumentação até então"
+  "pendencias_gustavo": [
+    "P6",
+    "P7"
   ],
-  "regras_confirmadas": "P1-P5 respondidas às 09:25; P6 (limite de 6h para confraternização) e P7 (Umami grátis sem cookies) respondidas às 09:51; spec v0.4 seções 2, 5 e 7; ADR-10 e ADR-11",
-  "skills_lidas_bia": {
-    "data": "2026-12-14",
-    "lidas_integralmente": [
-      "~/fabrica/.tools/superpowers/skills/test-driven-development/SKILL.md (superpowers 522986d)",
-      "~/fabrica/.tools/superpowers/skills/verification-before-completion/SKILL.md (superpowers 522986d)"
-    ],
-    "uso_nesta_rodada": "Revisão de H6, H7 e H8 já commitadas: conferi cada critério contra a suíte inteira (sh tests/run.sh, saída 0, 9 arquivos). Nenhuma mudança de código nesta rodada.",
-    "lacunas": "taste-skill não se aplica: H6 a H8 são regra de cálculo e texto, sem tela nova. Teste de navegador (critério 8 de H7, em 375 e 1440 px) é da Quinn."
-  }
+  "regras_confirmadas": "P1-P5 respondidas pelo Gustavo em 14/12 09:25 (spec seção 7)"
 }
 ```
 
