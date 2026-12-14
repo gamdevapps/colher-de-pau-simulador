@@ -5,9 +5,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
 ```json
 {
   "projeto": "colher-de-pau-simulador",
-  "spec": "docs/spec.md v0.5",
+  "spec": "docs/spec.md v0.6",
   "base": "e4b3115",
-  "atualizado": "2026-12-14T13:37-03:00",
+  "atualizado": "2026-12-14T15:15-03:00",
   "tarefas": [
     {
       "id": "S0",
@@ -123,12 +123,12 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "id": "H7b",
       "titulo": "Aviso de data sem tabela visível e botão bloqueado com motivo",
       "dono": "bia",
-      "branch": "fix/H7b-aviso-tabela",
-      "status": "doing",
-      "commit": "fac4c20; testes refinados em f3d61d2",
+      "branch": "fix/H7b-mobile-visibility-20261214",
+      "status": "done",
+      "commit": "7ac188d (código final; correção por JS em eb5cf32; fdbbdd7 reprovado; base fac4c20/f3d61d2)",
       "origem": "observações do gate Quinn H6-H8; bloqueia publicação",
-      "gate": "FAIL integrado H5b–H9, 14/12/2026: único critério reprovado; aviso parcialmente coberto pela barra fixa em 375 px. Bia corrige; aguardando nova evidência e gate",
-      "testes": "GREEN focado anterior: H7b 4/4; a pilha integrada falha somente na visibilidade mobile em 375 px. Não considerar o teste anterior aprovação do layout integrado."
+      "gate": "PASS Quinn, 14/12/2026 15:03, em 7ac188d: 16 de 16 combinações (320/375/390/1440 px × campo a 110/250/400/520 px), critérios 1–5 ok. Antes: FAIL em fdbbdd7 (margin-top fixo não cobria). Correção por JS conta como sem CSS novo (ADR-12)",
+      "testes": "tests/browser-h7b.cjs sai 0 (16 combinações); sh tests/run.sh sai 0 com 12 arquivos, 79 verificações, 0 falhas (relatado pelo Quinn em 7ac188d). dom-stub ganhou getBoundingClientRect e offsetHeight; nenhum teste removido ou enfraquecido."
     },
     {
       "id": "H9",
@@ -138,7 +138,7 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "status": "done",
       "origem": "Gustavo confirmou duração máxima de 6h às 09:51; ADR-10",
       "commit": "18809f1",
-      "gate": "PASS integrado H5b–H9, 14/12/2026",
+      "gate": "PASS integrado H5b–H9, 14/12/2026; reconfirmado pelo Quinn em 7ac188d (15:03)",
       "testes": "RED contra base H7b: H9.1 falhou no resumo e H9.2 falhou no WhatsApp (1 ok, 2 falhas). GREEN: H9 3/3, H1 6/6; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 3/3, H8 2/2, H9 3/3."
     },
     {
@@ -151,11 +151,11 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
     }
   ],
   "pendencias_gustavo": [],
-  "autorizacao_publicacao": "Gustavo aprovou somente H1–H5b; a implementação do lote em 4982477 e o lote H5b–H9 não estão liberados",
+  "autorizacao_publicacao": "Gustavo aprovou H1–H5b (09:50) e, em 14/12 às 15:12, o lote H5b–H9 no commit de código 7ac188dce7b0f88e7f7c1bb6a5b3413a05028a75 (PASS Quinn). Push com o Rafa; sem Umami. Qualquer commit de código novo depois de 7ac188d não está liberado",
   "pendencias_operacionais": [
     "M1: URL do script e website ID do Umami pendentes; não configurar nem publicar Umami nesta rodada, nem iniciar instrumentação até receber os parâmetros"
   ],
-  "regras_confirmadas": "P1-P5 respondidas às 09:25; P6 (limite de 6h para confraternização) e P7 (Umami grátis sem cookies) respondidas às 09:51; legenda aprovada; spec v0.5 seções 2, 5 e 7; ADR-10 e ADR-11",
+  "regras_confirmadas": "P1-P5 respondidas às 09:25; P6 (limite de 6h para confraternização) e P7 (Umami grátis sem cookies) respondidas às 09:51; legenda aprovada; spec v0.6 seções 2, 5 e 7; ADR-10, ADR-11 e ADR-12",
   "skills_lidas_bia": {
     "data": "2026-12-14",
     "lidas_integralmente": [

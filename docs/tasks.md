@@ -1,4 +1,4 @@
-# Tarefas · Simulador Colher de Pau (spec: docs/spec.md v0.5)
+# Tarefas · Simulador Colher de Pau (spec: docs/spec.md v0.6)
 
 Ordem obrigatória: H1 → H2 → H3, branches empilhadas (cada uma sai da anterior). Um commit por tarefa (pode ter commits de teste antes, mas a branch termina verde). Nada de push. Antes de declarar pronto: `sh tests/run.sh` com saída 0, colada no PROGRESS.md.
 
@@ -148,7 +148,7 @@ Critérios de aceite:
 3. `git diff` de H8 no `index.html` muda uma linha só.
 4. `sh tests/run.sh` sai 0.
 
-Publicação: H1–H8, H7b e H9 vão juntas num lote quando o Gustavo der o ok. H6 e H7 bloqueiam por orçamento incorreto; H7b bloqueia porque o aviso fica parcialmente oculto; H8 e H9 também entram no lote.
+Publicação: H1–H8, H7b e H9 vão juntas num lote. Gustavo aprovou a publicação do lote H5b–H9 em 14/12 às 15:12, no commit de código `7ac188d` (PASS Quinn). O push fica com o Rafa; sem Umami nesta publicação.
 
 ---
 
@@ -161,13 +161,13 @@ Arquivos: `index.html`, testes H7b.
 Mudança: garantir que o aviso de data sem tabela seja visível acima da barra fixa em 375 px sem CSS novo; quando não há período disponível, desabilitar "Definir convidados" com motivo programático no padrão de H5, sem permitir avanço por teclado ou clique.
 
 Critérios de aceite:
-1. Em 375 px, o aviso de data sem tabela fica inteiramente visível, sem rolagem, acima da barra fixa; em 1440 px continua legível.
+1. Em 320, 375 e 390 px (e 1440 px), com o campo de data a 110, 250, 400 e 520 px do topo, o aviso de data sem tabela fica inteiramente visível: `aviso.top >= nav.bottom` e `aviso.bottom <= barra inferior.top`. A rolagem até o aviso é feita por JS (`scrollToDateNotice`).
 2. Quando não há tabela vigente, "Definir convidados" está desabilitado com `aria-disabled="true"` e motivo associado; clique, Enter e Espaço não avançam.
 3. Com tabela vigente, botão e navegação continuam funcionando.
-4. Sem CSS novo ou mudança de cor/layout além do necessário para revelar o aviso usando estilos existentes.
+4. Sem CSS novo ou mudança de cor/layout além do necessário para revelar o aviso usando estilos existentes. Rolagem por JS conta como "sem CSS novo" (ADR-12); nada de `margin-top` fixo nem `@media`.
 5. `sh tests/run.sh` sai 0 e Quinn confirma os dois tamanhos no navegador.
 
-Estado do gate integrado H5b–H9 (14/12/2026): FAIL no viewport de 375 px (aviso coberto pela barra fixa). Correção por JS (scrollToDateNotice, sem CSS novo) aplicada; aguardando novo gate do Quinn.
+Estado: **PASS** (Quinn, 14/12/2026 15:03, commit de código `7ac188d`): critérios 1 a 5 verificados em navegador e na suíte (16 de 16 combinações; `sh tests/run.sh` sai 0, 79 verificações). O FAIL anterior (`fdbbdd7`, margin-top fixo) foi substituído pela correção por JS (`eb5cf32`). Observação fora do escopo: rótulos da barra de etapas quebram no meio da palavra em 375 px (defeito visual pré-existente; tarefa futura para a Bia, se Gustavo quiser).
 
 ## H9 · Exibir o limite de 6h para confraternização
 
@@ -184,7 +184,7 @@ Critérios de aceite:
 4. A legenda continua "música sempre dentro do salão", sem limite de horário.
 5. `sh tests/run.sh` sai 0.
 
-Estado: PASS no gate integrado H5b–H9 (14/12/2026). O lote segue bloqueado apenas pela correção pendente de H7b.
+Estado: PASS no gate integrado H5b–H9 (14/12/2026), confirmado no commit de código `7ac188d`. Lote liberado por Gustavo às 15:12.
 
 ## M1 · Medir o funil (bloqueada até configuração do Umami)
 
