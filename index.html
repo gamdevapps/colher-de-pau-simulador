@@ -2508,7 +2508,9 @@
         btn.addEventListener("click", () => {
           state.categoryId = btn.getAttribute("data-cat");
           const cat = getSelectedCategory();
-          state.modalityId = cat.modalities[0].id;
+          // H4: a data já escolhida (se houver e não estiver "definindo") manda na modalidade.
+          const dataValida = !state.dateUndefined && state.eventDate ? state.eventDate : "";
+          state.modalityId = modalidadePelaData(cat.id, dataValida) || cat.modalities[0].id;
           render();
         });
       });
@@ -2613,10 +2615,8 @@
             const isSaturday = new Date(y, m - 1, d).getDay() === 6;
             if (state.period === "2026") {
               state.promo2026ModalityId = isSaturday ? "2026-sabado" : "2026-semana";
-            } else if (state.categoryId === "mini-wedding") {
-              state.modalityId = isSaturday ? "mini-sabado" : "mini-semana-dom";
-            } else if (state.categoryId === "confra-social") {
-              state.modalityId = isSaturday ? "confra-sabado" : "confra-semana";
+            } else {
+              state.modalityId = modalidadePelaData(state.categoryId, val) || state.modalityId;
             }
           }
         }
@@ -2684,6 +2684,17 @@
     function periodosDisponiveis() {
       const hoje = relogio.hoje();
       return VENUE_CONFIG.periods.filter(p => !p.validaAte || p.validaAte >= hoje);
+    }
+
+    // H4 (spec seção 3, ADR-6): modalidade que a data impõe. Só mini-wedding e confra-social têm regra de sábado.
+    function modalidadePelaData(categoryId, iso) {
+      const parts = String(iso || "").split("-").map(Number);
+      if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return null;
+      const [y, m, d] = parts;
+      const isSaturday = new Date(y, m - 1, d).getDay() === 6;
+      if (categoryId === "mini-wedding") return isSaturday ? "mini-sabado" : "mini-semana-dom";
+      if (categoryId === "confra-social") return isSaturday ? "confra-sabado" : "confra-semana";
+      return null;
     }
 
     function periodoDaData(iso) {
