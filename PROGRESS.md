@@ -5,9 +5,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
 ```json
 {
   "projeto": "colher-de-pau-simulador",
-  "spec": "docs/spec.md v0.4",
+  "spec": "docs/spec.md v0.5",
   "base": "e4b3115",
-  "atualizado": "2026-12-14T10:36-03:00",
+  "atualizado": "2026-12-14T13:37-03:00",
   "tarefas": [
     {
       "id": "S0",
@@ -23,9 +23,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Confraternização no sábado cobra sábado",
       "dono": "bia",
       "branch": "fix/H1-confra-sabado",
-      "status": "review",
+      "status": "done",
       "commit": "3741fcd",
-      "gate": null,
+      "gate": "PASS Quinn, 14/12/2026 09:50; publicação aprovada por Gustavo somente para H1–H5b",
       "testes": "RED: 1 falha (H1.1, modalidade veio confra-semana). GREEN: 6/6 nesta tarefa; calculo-regressao 10/10"
     },
     {
@@ -33,9 +33,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Travar acima de 120 pessoas",
       "dono": "bia",
       "branch": "fix/H2-trava-120",
-      "status": "review",
+      "status": "done",
       "commit": "ac40dc3",
-      "gate": null,
+      "gate": "PASS Quinn, 14/12/2026 09:50; publicação aprovada por Gustavo somente para H1–H5b",
       "testes": "RED: 9 de 10 falhas. GREEN: 10/10; calculo-regressao 10/10; H1 6/6"
     },
     {
@@ -43,9 +43,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Validade das tabelas e data mínima",
       "dono": "bia",
       "branch": "fix/H3-validade-tabelas",
-      "status": "review",
+      "status": "done",
       "commit": "4a2f6b9",
-      "gate": null,
+      "gate": "PASS Quinn, 14/12/2026 09:50; publicação aprovada por Gustavo somente para H1–H5b",
       "testes": "RED: arquivo falhou por ReferenceError (relogio ainda inexistente), sem teste por teste. GREEN: 9/9"
     },
     {
@@ -53,9 +53,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Trocar de categoria respeita a data já escolhida",
       "dono": "bia",
       "branch": "fix/H4-categoria-respeita-data",
-      "status": "review",
+      "status": "done",
       "commit": "d7323a0",
-      "gate": null,
+      "gate": "PASS Quinn, 14/12/2026 09:50; publicação aprovada por Gustavo somente para H1–H5b",
       "testes": "RED: H4.0 modalidadePelaData não existe; H4.1 veio confra-semana (esperado confra-sabado); H4.3 após mini-wedding veio mini-semana-dom. GREEN: 9/9 em H4; run.sh inteiro saiu 0 (regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3)"
     },
     {
@@ -63,9 +63,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Motivo do bloqueio nas abas desabilitadas",
       "dono": "bia",
       "branch": "fix/H5-motivo-abas",
-      "status": "review",
+      "status": "done",
       "commit": "5fb81f0",
-      "gate": null,
+      "gate": "PASS Quinn, 14/12/2026 09:50; publicação aprovada por Gustavo somente para H1–H5b",
       "testes": "RED: H5.1 aba 3 sem title; H5.1b sem #aviso-lotacao. GREEN: 3/3 em H5; run.sh inteiro saiu 0. Sem alteração de CSS nem de texto visível (git diff)"
     },
     {
@@ -76,6 +76,16 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "status": "done",
       "commit": null,
       "testes": "só documentação; run.sh sem mudança de código"
+    },
+    {
+      "id": "H5b",
+      "titulo": "Correções de ressalvas do gate H4/H5",
+      "dono": "bia",
+      "branch": "fix/H5b-ressalvas-gate",
+      "status": "done",
+      "commit": "d0d5788",
+      "gate": "PASS Quinn, 14/12 09:50; H1–H5b aprovadas para o ok de publicação de Gustavo",
+      "testes": "RED reproduzido; GREEN: suíte completa 53 testes, saída 0; sem diferença em calculo-regressao"
     },
     {
       "id": "H6",
@@ -114,19 +124,21 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Aviso de data sem tabela visível e botão bloqueado com motivo",
       "dono": "bia",
       "branch": "fix/H7b-aviso-tabela",
-      "status": "review",
+      "status": "doing",
       "commit": "fac4c20; testes refinados em f3d61d2",
       "origem": "observações do gate Quinn H6-H8; bloqueia publicação",
-      "testes": "RED: H7b.1 aviso fora do início; H7b.2 botão não disabled/sem motivo; H7b.3 alerta posterior abaixo do campo (3 falhas, H7b.4 passa pela guarda H7). GREEN: H7b 4/4; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 4/4, H8 2/2."
+      "gate": "FAIL integrado H5b–H9, 14/12/2026: único critério reprovado; aviso parcialmente coberto pela barra fixa em 375 px. Bia corrige; aguardando nova evidência e gate",
+      "testes": "GREEN focado anterior: H7b 4/4; a pilha integrada falha somente na visibilidade mobile em 375 px. Não considerar o teste anterior aprovação do layout integrado."
     },
     {
       "id": "H9",
       "titulo": "Exibir limite de 6h para confraternização",
       "dono": "bia",
       "branch": "fix/H9-limite-6h",
-      "status": "review",
+      "status": "done",
       "origem": "Gustavo confirmou duração máxima de 6h às 09:51; ADR-10",
       "commit": "18809f1",
+      "gate": "PASS integrado H5b–H9, 14/12/2026",
       "testes": "RED contra base H7b: H9.1 falhou no resumo e H9.2 falhou no WhatsApp (1 ok, 2 falhas). GREEN: H9 3/3, H1 6/6; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 3/3, H8 2/2, H9 3/3."
     },
     {
@@ -135,14 +147,15 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "dono": null,
       "branch": null,
       "status": "blocked",
-      "bloqueio": "Configurar site/conta Umami e obter URL do script e site ID; ferramenta decidida por Gustavo: plano grátis, sem cookies"
+      "bloqueio": "URL do script e website ID do Umami ainda não fornecidos; ferramenta decidida por Gustavo: plano grátis, sem cookies. Não configurar nem publicar nesta rodada"
     }
   ],
   "pendencias_gustavo": [],
+  "autorizacao_publicacao": "Gustavo aprovou somente H1–H5b; a implementação do lote em 4982477 e o lote H5b–H9 não estão liberados",
   "pendencias_operacionais": [
-    "M1: configurar Umami e fornecer URL do script e site ID; não iniciar instrumentação até então"
+    "M1: URL do script e website ID do Umami pendentes; não configurar nem publicar Umami nesta rodada, nem iniciar instrumentação até receber os parâmetros"
   ],
-  "regras_confirmadas": "P1-P5 respondidas às 09:25; P6 (limite de 6h para confraternização) e P7 (Umami grátis sem cookies) respondidas às 09:51; spec v0.4 seções 2, 5 e 7; ADR-10 e ADR-11",
+  "regras_confirmadas": "P1-P5 respondidas às 09:25; P6 (limite de 6h para confraternização) e P7 (Umami grátis sem cookies) respondidas às 09:51; legenda aprovada; spec v0.5 seções 2, 5 e 7; ADR-10 e ADR-11",
   "skills_lidas_bia": {
     "data": "2026-12-14",
     "lidas_integralmente": [
