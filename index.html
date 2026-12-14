@@ -1554,6 +1554,7 @@
         },
         {
           id: "2027",
+          validaAte: "2027-12-31",
           rotuloValidade: "Tabela Oficial 2027",
           label: "Eventos em 2027 (Tabela Oficial)",
           badge: "Tabela Oficial 2027",
@@ -1792,7 +1793,8 @@
       corkageChopp: false,
       eventDate: "",
       dateUndefined: false,
-      dateError: false,
+      dateError: "",
+      dataSemTabela: "",
       clientName: ""
     };
 
@@ -2065,11 +2067,16 @@
         <div class="form-grid" style="margin-bottom: 18px;">
           <div class="field">
             <label for="input-date">Data estimada do evento</label>
-            <input type="date" id="input-date" min="${relogio.hoje()}" value="${state.eventDate}" ${state.dateUndefined ? "disabled" : ""} />
-            ${state.dateError ? `
+            <input type="date" id="input-date" min="${relogio.hoje()}" ${dataMaxima() ? `max="${dataMaxima()}"` : ""} value="${state.eventDate}" ${state.dateUndefined ? "disabled" : ""} />
+            ${state.dateError === "passado" ? `
             <div class="notice notice-danger" role="alert">
               <span class="notice-icon">⚠️</span>
               <div>Escolha uma data a partir de hoje.</div>
+            </div>` : ""}
+            ${state.dateError === "sem-tabela" ? `
+            <div class="notice notice-danger" role="alert">
+              <span class="notice-icon">⚠️</span>
+              <div>Ainda não temos tabela de preços para essa data (valores até ${dataParaBR(dataMaxima())}). <a href="${waTabelaUrl(`Olá! Gostaria de saber os valores para um evento em ${dataParaBR(state.dataSemTabela)}.`)}" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a></div>
             </div>` : ""}
             <label class="field-check-inline">
               <input type="checkbox" id="chk-date-undef" ${state.dateUndefined ? "checked" : ""} />
@@ -2079,6 +2086,11 @@
         </div>
 
         <div class="subsection-title">2. Período / Tabela</div>
+        ${periodosDisponiveis().length === 0 ? `
+          <div class="notice notice-danger" role="alert">
+            <span class="notice-icon">⚠️</span>
+            <div>Tabela de preços em atualização. Fale com a Colher de Pau pelo <a href="${waTabelaUrl("Olá! Gostaria de saber os valores para um evento.")}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</div>
+          </div>` : `
         <div class="options-grid cols-2">
           ${periodosDisponiveis().map(p => `
             <button type="button" class="option-card ${p.id === state.period ? "selected" : ""}" data-period="${p.id}">
@@ -2087,7 +2099,7 @@
               <div class="option-meta">${p.description}</div>
             </button>
           `).join("")}
-        </div>
+        </div>`}
 
         <div class="subsection-title">3. Tipo de Evento</div>
         <div class="options-grid cols-2">
@@ -2606,12 +2618,22 @@
         // H3: data anterior a hoje é recusada; o período não muda.
         if (val && val < relogio.hoje()) {
           state.eventDate = "";
-          state.dateError = true;
+          state.dateError = "passado";
+          state.dataSemTabela = "";
+          render();
+          return;
+        }
+        // H7: data depois da última tabela vigente é recusada sem calcular.
+        if (val && periodoDaData(val) === null) {
+          state.eventDate = "";
+          state.dateError = "sem-tabela";
+          state.dataSemTabela = val;
           render();
           return;
         }
         state.eventDate = val;
-        state.dateError = false;
+        state.dateError = "";
+        state.dataSemTabela = "";
         if (val) {
           state.dateUndefined = false;
           const parts = val.split("-").map(Number);
@@ -2632,7 +2654,8 @@
       const chkDateUndef = document.getElementById("chk-date-undef");
       if (chkDateUndef) chkDateUndef.addEventListener("change", (e) => {
         state.dateUndefined = e.target.checked;
-        state.dateError = false;
+        state.dateError = "";
+        state.dataSemTabela = "";
         render();
       });
 
@@ -2706,12 +2729,28 @@
       return null;
     }
 
+    // H7 (ADR-9): null quando nenhum período disponível cobre a data.
     function periodoDaData(iso) {
       const disponiveis = periodosDisponiveis();
       const comValidade = disponiveis.find(p => p.validaAte && p.validaAte >= iso);
       if (comValidade) return comValidade.id;
-      const semValidade = disponiveis.find(p => !p.validaAte) || disponiveis[0];
-      return semValidade.id;
+      const semValidade = disponiveis.find(p => !p.validaAte);
+      return semValidade ? semValidade.id : null;
+    }
+
+    // H7: maior validade entre os períodos disponíveis; "" se algum não tem validade ou se não há nenhum.
+    function dataMaxima() {
+      const disponiveis = periodosDisponiveis();
+      if (!disponiveis.length || disponiveis.some(p => !p.validaAte)) return "";
+      return disponiveis.map(p => p.validaAte).sort().slice(-1)[0];
+    }
+
+    function dataParaBR(iso) {
+      return String(iso || "").split("-").reverse().join("/");
+    }
+
+    function waTabelaUrl(texto) {
+      return `https://wa.me/${VENUE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(texto)}`;
     }
 
     function textoDeValidade() {
@@ -2721,14 +2760,16 @@
 
     // H2 · trava de lotação (spec seção 3). Acima de rules.maxGuests, nenhuma etapa a partir da 3 é alcançável.
     function podeIrParaEtapa(alvo) {
+      if (alvo >= 2 && periodosDisponiveis().length === 0) return false;
       if (alvo >= 3 && computeQuote().overCapacity) return false;
       return true;
     }
 
     function normalizarEstado() {
-      if (state.step >= 3 && computeQuote().overCapacity) state.step = 2;
       const disponiveis = periodosDisponiveis();
-      if (disponiveis.length && !disponiveis.some(p => p.id === state.period)) state.period = disponiveis[0].id;
+      if (!disponiveis.length) { state.step = 1; return; }
+      if (state.step >= 3 && computeQuote().overCapacity) state.step = 2;
+      if (!disponiveis.some(p => p.id === state.period)) state.period = disponiveis[0].id;
     }
 
     function render() {
