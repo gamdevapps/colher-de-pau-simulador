@@ -126,7 +126,7 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "branch": "fix/H9-limite-6h",
       "status": "review",
       "origem": "Gustavo confirmou duração máxima de 6h às 09:51; ADR-10",
-      "commit": "922cc04",
+      "commit": "18809f1",
       "testes": "RED contra base H7b: H9.1 falhou no resumo e H9.2 falhou no WhatsApp (1 ok, 2 falhas). GREEN: H9 3/3, H1 6/6; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 3/3, H8 2/2, H9 3/3."
     },
     {
@@ -198,7 +198,7 @@ Suíte completa `sh tests/run.sh`, saída 0:
 == h8-musica.test.js: RESULTADO: OK (2 ok, 0 falhas)
 ```
 
-## H9 · saída da verificação (commit de código 922cc04)
+## H9 · saída da verificação (commit de código 18809f1)
 
 RED reproduzido contra a base H7b: `sh tests/run.sh tests/h9-limite-confra.test.js` → H9.1 falhou porque o resumo omitia o limite e H9.2 falhou porque o WhatsApp também o omitia; H9.3 passou.
 GREEN focado: H9 3/3 e H1 6/6.
