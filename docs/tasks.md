@@ -184,7 +184,7 @@ Critérios de aceite:
 4. Teste de regressão automatizado cobrindo o item 1 (base: scripts da Quinn em `~/qa-h7b-quinn/`).
 5. `sh tests/run.sh` sai 0 e a Quinn confirma no navegador.
 
-Dono: Bia. Estado: em andamento. Não trava o lote H1–H9.
+Dono: Bia. Estado: commit 0fd7efb da Bia (local), aguardando gate da Quinn; não conferi o código nem rodei a suíte. Não trava o lote H1–H9.
 
 ## H9 · Exibir o limite de 6h para confraternização
 
