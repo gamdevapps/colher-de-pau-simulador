@@ -115,9 +115,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "dono": "bia",
       "branch": "fix/H7b-aviso-tabela",
       "status": "review",
-      "commit": "fac4c20",
+      "commit": "fac4c20; testes refinados em f3d61d2",
       "origem": "observações do gate Quinn H6-H8; bloqueia publicação",
-      "testes": "RED: H7b.1 falhou: aviso não estava no início do conteúdo, antes do campo de data. GREEN: H7b 3/3; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 3/3, H8 2/2."
+      "testes": "RED: H7b.1 aviso fora do início; H7b.2 botão não disabled/sem motivo; H7b.3 alerta posterior abaixo do campo (3 falhas, H7b.4 passa pela guarda H7). GREEN: H7b 4/4; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 4/4, H8 2/2."
     },
     {
       "id": "H9",
@@ -178,10 +178,10 @@ RESULTADO: OK (9 ok, 0 falhas)
 RESULTADO: OK (2 ok, 0 falhas)
 ```
 
-## H7b · saída da verificação (commit de código fac4c20)
+## H7b · saída da verificação (código fac4c20; testes refinados f3d61d2)
 
-RED: `sh tests/run.sh tests/h7b-aviso-tabela.test.js` falhou com 1 erro esperado: aviso não estava antes do campo de data; o caso de clique passava porque a guarda de H7 já impedia o avanço.
-GREEN: teste focado: `RESULTADO: OK (3 ok, 0 falhas)`.
+RED: `sh tests/run.sh tests/h7b-aviso-tabela.test.js` contra `f3d6279`: 3 falhas (aviso de atualização fora do início, botões sem disabled/motivo e aviso de data posterior abaixo do campo); o teste de clique passava pela guarda H7.
+GREEN após implementação: H7b 4/4 e suíte completa saiu 0.
 Suíte completa `sh tests/run.sh`, saída 0:
 ```text
 == calculo-regressao.test.js: RESULTADO: OK (10 ok, 0 falhas)
@@ -192,6 +192,6 @@ Suíte completa `sh tests/run.sh`, saída 0:
 == h5-motivo-abas.test.js: RESULTADO: OK (3 ok, 0 falhas)
 == h6-garcom-adultos.test.js: RESULTADO: OK (8 ok, 0 falhas)
 == h7-tabela-2027.test.js: RESULTADO: OK (9 ok, 0 falhas)
-== h7b-aviso-tabela.test.js: RESULTADO: OK (3 ok, 0 falhas)
+== h7b-aviso-tabela.test.js: RESULTADO: OK (4 ok, 0 falhas)
 == h8-musica.test.js: RESULTADO: OK (2 ok, 0 falhas)
 ```
