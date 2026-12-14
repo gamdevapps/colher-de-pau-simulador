@@ -1938,6 +1938,23 @@
       });
     }
 
+    // H7c: ao recusar a data, traz o aviso para a área visível (abaixo da barra de etapas
+    // sticky e acima da barra fixa do rodapé) e move o foco para ele.
+    function revelarAviso(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.focus) el.focus({ preventScroll: true });
+      if (!el.getBoundingClientRect) return;
+      const topBar = document.querySelector(".stepper-wrap");
+      const bottomBar = document.getElementById("mobile-sticky-bar");
+      const topH = topBar && topBar.offsetHeight ? topBar.offsetHeight : 0;
+      const botH = bottomBar && bottomBar.offsetHeight ? bottomBar.offsetHeight : 0;
+      const r = el.getBoundingClientRect();
+      if (r.top < topH + 8 || r.bottom > window.innerHeight - botH - 8) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - topH - 12), behavior: "instant" });
+      }
+    }
+
     function renderStepper() {
       const currentStepObj = STEPS.find(s => s.id === state.step) || STEPS[0];
       const pct = Math.round((state.step / STEPS.length) * 100);
@@ -2062,7 +2079,7 @@
         </div>
 
         ${state.dateError === "sem-tabela" ? `
-          <div class="notice notice-danger" role="alert">
+          <div class="notice notice-danger" id="aviso-data-sem-tabela" tabindex="-1" role="alert">
             <span class="notice-icon">⚠️</span>
             <div>Ainda não temos tabela de preços para essa data (valores até ${dataParaBR(dataMaxima())}). <a href="${waTabelaUrl(`Olá! Gostaria de saber os valores para um evento em ${dataParaBR(state.dataSemTabela)}.`)}" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a></div>
           </div>` : ""}
@@ -2635,6 +2652,7 @@
           state.dateError = "sem-tabela";
           state.dataSemTabela = val;
           render();
+          revelarAviso("aviso-data-sem-tabela");
           return;
         }
         state.eventDate = val;
