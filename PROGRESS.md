@@ -215,3 +215,20 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
 ## Verificação da pilha reconstruída (14/12/2026, 10:10)
 
 `sh tests/run.sh` no tip `rebuild/h5b-h9` saiu 0: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H5b 6/6, H6 8/8, H7 9/9, H7b 4/4, H8 2/2 e H9 3/3 (79 testes). `git diff --check` será registrado depois desta atualização. REDs de H6–H9 permanecem registrados acima e nos commits/documentos originais; a Quinn ainda deve revisar a pilha integrada.
+
+## H7b · correção do bloqueio de visibilidade móvel (14/12/2026)
+
+- Tarefa isolada na branch `fix/H7b-mobile-visibility-20261214`, worktree `~/fabrica/.worktrees/cdp-h5b-h9`, base `ff69167ce89533b89cd29949cc61fb42d835ec1d`. Sem mudança do contrato funcional. A correção acrescenta `margin-top: 44px` ao aviso de data sem tabela até 639 px; teste H7b exige âncora própria do aviso.
+- Testes executados nesta rodada: `sh tests/run.sh tests/h7b-aviso-tabela.test.js` → 4/4; `sh tests/run.sh` → 79/79; `git diff --check` → exit 0. O hash RED registrado anteriormente para H7b é `bd6105938110ea2b180c2b7027a99a19439301e7`. A verificação RED/GREEN específica do deslocamento CSS não foi reexecutada; este harness roda somente no JavaScriptCore e não mede layout.
+- Playwright está ausente (`require.resolve("playwright")` → `MODULE_NOT_FOUND`); Maya orientou não instalar. A tentativa de abrir a página pelo navegador do Tucano permitiu leitura e captura da página, mas não reproduziu o estado com data sem tabela para medir as caixas do aviso e da navegação. O script `tests/browser-h7b.cjs` foi corrigido para exigir `scrollY=0` no estágio GREEN, mas não pôde ser executado.
+- PNGs encontrados em `evidence/h7b/{red,green}` são capturas reais da rodada anterior, porém anteriores ao CSS (13:45; `index.html` alterado às 13:46). A captura `green/date-warning-375-green.png` ainda mostra o aviso parcialmente encoberto; portanto nenhuma dessas imagens comprova GREEN e nenhuma captura pós-correção foi feita. Hashes SHA-256:
+  - `red/date-warning-375-red.png`: `2d10557e3feba5a7a506b2060b319533820a25af3e129e30319869a58b7eaaf6`
+  - `red/date-warning-1440-red.png`: `f470c14f2d6bc5e7fdecf0be824301df90b00eb4a4681a077fe734519dc74a72`
+  - `red/no-table-375-red.png`: `1307b45a4e8aa0b232ec4d2fc56cd978e0753d00c1c818b85ca789308803ebe6`
+  - `red/no-table-1440-red.png`: `d19ea9adc8f514f3d445f2a52355c5243e73ec97a80e5ad02a5dacc04824d88f`
+  - `green/date-warning-375-green.png`: `734e73127b9dc1bc90c9417c8a9777ab734671f7f686bcc3d86c8390a8aed6a6`
+  - `green/date-warning-1440-green.png`: `f470c14f2d6bc5e7fdecf0be824301df90b00eb4a4681a077fe734519dc74a72`
+  - `green/no-table-375-green.png`: `2224484d046c091c27dfc846ec5c8cd83441bc5668aba06499dd6d52c49ff2bd`
+  - `green/no-table-1440-green.png`: `9c5a6061b637b36ffe805869ed85b227dfaef8a347b96650e71b7ac61f44ffe1`
+- Skills lidas: `~/fabrica/.tools/superpowers/skills/systematic-debugging/SKILL.md`, `~/fabrica/.tools/superpowers/skills/test-driven-development/SKILL.md`, `~/fabrica/.tools/superpowers/skills/verification-before-completion/SKILL.md` e `~/fabrica/.tools/taste-skill/skills/taste-skill/SKILL.md`. `~/fabrica/.tools` não contém `revisao-visual-da-fabrica`; ela não foi usada por ser uma correção de posição/fluxo, conforme orientação de Maya. A taste-skill foi lida; não houve decisão de direção visual.
+- Estado: aguardando gate independente da Quinn; validação de layout, teclado/clique no navegador e capturas novas continuam bloqueadas por falta de Playwright. O hash GREEN será o commit local desta tarefa.

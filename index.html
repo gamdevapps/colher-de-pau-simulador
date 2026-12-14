@@ -616,6 +616,12 @@
       border-color: rgba(158, 38, 28, 0.25);
     }
 
+    @media (max-width: 639px) {
+      #aviso-data-sem-tabela {
+        margin-top: 44px;
+      }
+    }
+
     .notice-icon {
       font-size: 17px;
       line-height: 1.3;
@@ -2063,7 +2069,7 @@
         </div>
 
         ${state.dateError === "sem-tabela" ? `
-          <div class="notice notice-danger" role="alert">
+          <div class="notice notice-danger" id="aviso-data-sem-tabela" role="alert">
             <span class="notice-icon">⚠️</span>
             <div>Ainda não temos tabela de preços para essa data (valores até ${dataParaBR(dataMaxima())}). <a href="${waTabelaUrl(`Olá! Gostaria de saber os valores para um evento em ${dataParaBR(state.dataSemTabela)}.`)}" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a></div>
           </div>` : ""}

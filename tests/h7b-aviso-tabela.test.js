@@ -30,9 +30,10 @@ test("H7b.3 aviso de data posterior aparece antes do campo de data", () => {
   render();
   __el("input-date").__fire("change", { target: { value: "2028-01-01" } });
   const conteudo = __el("step-container").innerHTML;
-  const aviso = conteudo.indexOf("Ainda não temos tabela de preços para essa data");
+  const aviso = conteudo.indexOf('id="aviso-data-sem-tabela"');
+  const textoAviso = conteudo.indexOf("Ainda não temos tabela de preços para essa data");
   const data = conteudo.indexOf('id="input-date"');
-  ok(aviso >= 0 && aviso < data, "aviso da data recusada precisa ficar antes do campo, sem rolagem");
+  ok(aviso >= 0 && textoAviso > aviso && aviso < data, "aviso da data recusada precisa ter âncora própria antes do campo de data");
 });
 
 test("H7b.4 clique no botão desabilitado não avança e tabela vigente conserva navegação", () => {
