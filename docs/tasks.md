@@ -148,11 +148,11 @@ Critérios de aceite:
 3. `git diff` de H8 no `index.html` muda uma linha só.
 4. `sh tests/run.sh` sai 0.
 
-Publicação: H1–H8, H7b e H9 vão juntas num lote quando o Gustavo der o ok. H6 e H7 bloqueiam por orçamento incorreto; H7b bloqueia porque o aviso fica parcialmente oculto; H8 e H9 também entram no lote.
+Publicação: H1–H8, H7b e H9 vão juntas num lote quando o Gustavo der o ok. H6 e H7 bloqueiam por orçamento incorreto; H7b bloqueava porque o aviso ficava parcialmente oculto e passou no gate em 14/12 às 16:28; H8 e H9 também entram no lote. H7c não trava o lote.
 
 ---
 
-## H7b · Tornar o aviso de data sem tabela visível (bloqueia publicação)
+## H7b · Tornar o aviso de data sem tabela visível (PASS)
 
 Origem: observação do gate da Quinn (14/12, 09:33): em 375 px, a barra fixa cobre parte do aviso para datas sem tabela; quando não há tabela vigente, o botão "Definir convidados" fica ativo, mas não avança e não explica o bloqueio.
 
@@ -167,7 +167,24 @@ Critérios de aceite:
 4. Sem CSS novo ou mudança de cor/layout além do necessário para revelar o aviso usando estilos existentes.
 5. `sh tests/run.sh` sai 0 e Quinn confirma os dois tamanhos no navegador.
 
-Estado do gate integrado H5b–H9 (14/12/2026): FAIL somente neste critério no viewport de 375 px; o aviso fica parcialmente coberto pela barra fixa. A Bia está corrigindo. H7b continua bloqueando o lote até correção e novo gate.
+Estado: PASS da Quinn em 14/12/2026 às 16:28 (commit 7807549, árvore limpa): em 375 px e 320 px o aviso aparece inteiro acima da barra fixa, em 1440 px fica legível, botão desabilitado com motivo e sem avanço por Enter/Espaço; suíte completa sai 0. Evidência em `~/qa-h7b-quinn/` (`run.js`, `run2.js`, `run3.js`, `shots/`). Limites: só Chromium emulado; Safari e iPhone real não conferidos; seletor nativo de data não exercitado. O gate anterior (FAIL em 375 px) fica superado.
+
+## H7c · Rolar até o aviso ao recusar data sem tabela (não bloqueia o lote)
+
+Origem: observação da Quinn no gate H7b (14/12, 16:28). Ao recusar uma data sem tabela, a tela não rola até o aviso. O aviso aparece cerca de 290 px acima do campo; com o campo no terço superior da tela (30% da altura) ele fica atrás da barra de etapas ou fora da tela. A data digitada é limpa e a pessoa pode achar que nada aconteceu. O critério 1 da H7b ("sem rolagem") não cobre esse caso.
+
+Arquivos: `index.html`, teste H7c.
+
+Mudança: ao recusar a data, rolar até o aviso com margem para a barra de etapas (ou focá-lo). Manter `aria-describedby`, `aria-disabled` e o botão desabilitado da H7b. Sem CSS novo além de uma margem de rolagem, se preciso.
+
+Critérios de aceite:
+1. Com o campo a 30% da altura da tela, em 375 px e 320 px, o aviso fica inteiro visível após a recusa da data.
+2. Com o campo a 50% e 70% da altura, o aviso continua inteiro visível.
+3. Acessibilidade da H7b intacta: `aria-describedby="aviso-tabela-indisponivel"`, `aria-disabled="true"`, Enter e Espaço não avançam.
+4. Teste de regressão automatizado cobrindo o item 1 (base: scripts da Quinn em `~/qa-h7b-quinn/`).
+5. `sh tests/run.sh` sai 0 e a Quinn confirma no navegador.
+
+Dono: Bia. Estado: em andamento. Não trava o lote H1–H9.
 
 ## H9 · Exibir o limite de 6h para confraternização
 
@@ -184,7 +201,7 @@ Critérios de aceite:
 4. A legenda continua "música sempre dentro do salão", sem limite de horário.
 5. `sh tests/run.sh` sai 0.
 
-Estado: PASS no gate integrado H5b–H9 (14/12/2026). O lote segue bloqueado apenas pela correção pendente de H7b.
+Estado: PASS no gate integrado H5b–H9 (14/12/2026). Com H7b em PASS, o lote H1–H9 não tem mais bloqueio técnico; a publicação segue dependendo do ok do Gustavo.
 
 ## M1 · Medir o funil (bloqueada até configuração do Umami)
 

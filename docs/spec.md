@@ -1,6 +1,6 @@
 # Simulador Colher de Pau · spec v0.5 (14/12/2026)
 
-Autor: Theo (arquiteto). Status: **spec v0.5 (14/12/2026): H1–H5b e H6–H8 com gate PASS; H9 PASS no gate integrado H5b–H9; H7b FAIL no mobile 375 px e em correção; M1 especificada, bloqueada pela URL do script e website ID do Umami**. Publicação do lote atual não está liberada: a aprovação de Gustavo cobre somente H1–H5b. O objetivo é medir o funil; a ferramenta foi escolhida, sem decisão de produto pendente. Não configurar nem publicar o Umami nesta rodada. Mudança de contrato, regra de preço ou desta spec passa pelo Theo.
+Autor: Theo (arquiteto). Status: **spec v0.5 (14/12/2026): H1–H5b e H6–H8 com gate PASS; H9 PASS no gate integrado H5b–H9; H7b PASS no gate visual (14/12 16:28); H7c (rolar até o aviso) aberta e não bloqueante; M1 especificada, bloqueada pela URL do script e website ID do Umami**. Publicação do lote atual não está liberada: a aprovação de Gustavo cobre somente H1–H5b. O objetivo é medir o funil; a ferramenta foi escolhida, sem decisão de produto pendente. Não configurar nem publicar o Umami nesta rodada. Mudança de contrato, regra de preço ou desta spec passa pelo Theo.
 
 ## 1. Contexto e objetivo da fase
 
@@ -105,7 +105,7 @@ A integração deve seguir a documentação oficial de [configuração do tracke
 
 Confirmadas pelo Gustavo: P1–P5 em 14/12 às 09:25; às 09:51, P6: confraternização tem duração máxima de 6h (H9, ADR-10); P7: usar Umami grátis e sem cookies (ADR-11); legenda "com música sempre dentro do salão" aprovada. Limite de duração do evento e regra de música são independentes.
 
-Gate integrado H5b–H9: FAIL somente em H7b no viewport móvel de 375 px, porque o aviso fica parcialmente coberto pela barra fixa. A Bia está corrigindo; até novo gate, H7b bloqueia o lote. H9 passou no gate integrado. O ok de publicação já concedido por Gustavo abrange apenas H1–H5b; a ponta atual não está liberada.
+Gate integrado H5b–H9: o único FAIL era H7b em 375 px (aviso coberto pela barra fixa); a correção passou no gate visual da Quinn em 14/12 às 16:28 (375 px e 320 px, Chromium emulado; Safari e iPhone real não conferidos). H9 passou no gate integrado. Pendência nova, não bloqueante: H7c, rolar até o aviso ao recusar a data. O ok de publicação já concedido por Gustavo abrange apenas H1–H5b; o lote H1–H9 não tem mais bloqueio técnico, mas a ponta atual não está liberada sem novo ok dele.
 
 Pendência operacional:
 - M1 está bloqueada até configurar o site/conta do Umami e fornecer os parâmetros de integração necessários. A escolha da ferramenta já está feita; não há outra decisão de produto pendente para a M1.

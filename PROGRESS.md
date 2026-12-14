@@ -7,7 +7,7 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
   "projeto": "colher-de-pau-simulador",
   "spec": "docs/spec.md v0.5",
   "base": "e4b3115",
-  "atualizado": "2026-12-14T13:37-03:00",
+  "atualizado": "2026-12-14T16:35-03:00",
   "tarefas": [
     {
       "id": "S0",
@@ -124,11 +124,23 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Aviso de data sem tabela visível e botão bloqueado com motivo",
       "dono": "bia",
       "branch": "fix/H7b-aviso-tabela",
+      "status": "done",
+      "commit": "fac4c20; testes refinados em f3d61d2; correção de espaçamento validada no commit 7807549 (árvore limpa)",
+      "origem": "observações do gate Quinn H6-H8; bloqueava publicação",
+      "gate": "PASS Quinn, 14/12/2026 16:28, Chromium com emulação de celular em 375 px e 320 px (1440 px legível); suíte completa saiu 0. Evidência: ~/qa-h7b-quinn/ (run.js, run2.js, run3.js e shots/). Não conferido em Safari nem em iPhone real; seletor nativo de data não exercitado (campo preenchido por script). Gate anterior FAIL (aviso coberto pela barra em 375 px) superado por esta correção",
+      "testes": "Aviso inteiro e a pelo menos 226 px da barra (começa em y=568) em 375 px; inteiro em 320 px; sem rolagem horizontal; botão 'Definir convidados' desabilitado com aria-disabled=true e aria-describedby=aviso-tabela-indisponivel; Enter e Espaço não avançam. Suíte: 10, 6, 10, 9, 9, 3, 8, 9, 4, 2 e 3 ok, sem falhas"
+    },
+    {
+      "id": "H7c",
+      "titulo": "Rolar até o aviso (ou focá-lo) ao recusar data sem tabela",
+      "dono": "bia",
+      "branch": null,
       "status": "doing",
-      "commit": "fac4c20; testes refinados em f3d61d2",
-      "origem": "observações do gate Quinn H6-H8; bloqueia publicação",
-      "gate": "FAIL integrado H5b–H9, 14/12/2026: único critério reprovado; aviso parcialmente coberto pela barra fixa em 375 px. Bia corrige; aguardando nova evidência e gate",
-      "testes": "GREEN focado anterior: H7b 4/4; a pilha integrada falha somente na visibilidade mobile em 375 px. Não considerar o teste anterior aprovação do layout integrado."
+      "commit": null,
+      "origem": "observação da Quinn no gate H7b (14/12 16:28): ao recusar a data a tela não rola até o aviso; ele aparece cerca de 290 px acima do campo e, com o campo no terço superior da tela (30% da altura), fica atrás da barra de etapas ou fora da tela; a data digitada é limpa e a pessoa pode achar que nada aconteceu",
+      "aceite": "Com o campo a 30% da altura da tela, em 375 px e 320 px, o aviso fica inteiro visível após recusar a data, com teste de regressão (a Quinn indicou ~/qa-h7b-quinn/run*.js como base). Manter aria-describedby e o botão desabilitado da H7b. Suíte completa sai 0 e a Quinn confirma no navegador",
+      "bloqueia_publicacao": false,
+      "nota": "Não trava o lote H1–H9. Só commit local, sem push nem deploy"
     },
     {
       "id": "H9",
