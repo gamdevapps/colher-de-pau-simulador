@@ -1,8 +1,8 @@
-# Tarefas · Simulador Colher de Pau (spec: docs/spec.md v0.1)
+# Tarefas · Simulador Colher de Pau (spec: docs/spec.md v0.3)
 
 Ordem obrigatória: H1 → H2 → H3, branches empilhadas (cada uma sai da anterior). Um commit por tarefa (pode ter commits de teste antes, mas a branch termina verde). Nada de push. Antes de declarar pronto: `sh tests/run.sh` com saída 0, colada no PROGRESS.md.
 
-Restrições globais: não mudar `computeQuote()` nem valores de `VENUE_CONFIG` além dos campos novos de H3; não mexer em cores, layout ou textos fora do que a tarefa pede; sem dependência nova; `tests/calculo-regressao.test.js` intocado e verde.
+Restrições globais: não mudar `computeQuote()` nem valores de `VENUE_CONFIG` além do que cada tarefa pede (campos de H3, regra do garçom de H6, `validaAte` de H7); não mexer em cores, layout ou textos fora do que a tarefa pede; sem dependência nova; `tests/calculo-regressao.test.js` intocado e verde.
 
 Foco de revisão (o que nenhum teste da tarefa cobre sozinho e mais pode morder): 1) trocar a data depois de mudar de categoria; 2) passar de 120 pelo botão "+" e voltar para 120; 3) virada do ano com a página aberta (o relógio é lido a cada render, não só no carregamento); 4) "Ainda estou definindo a data" marcado (sem data, o período não muda); 5) teclado nas abas desabilitadas.
 
@@ -84,6 +84,71 @@ Critérios de aceite:
 2. 120 pessoas: nenhuma aba tem `aria-describedby` nem `title` de lotação; `#aviso-lotacao` não existe.
 3. Sem mudança de CSS nem de texto visível (`git diff` de H5 sem alteração em `<style>`).
 4. `sh tests/run.sh` sai 0.
+
+---
+
+## H6 · Garçom extra conta só adultos (bloqueia publicação: cobra R$ 150 a mais)
+
+Origem: Gustavo, 14/12 09:25 (P2): bebês e crianças não contam para garçom extra. Hoje `computeQuote()` usa `totalGuests` (adultos + crianças 6–10 + bebês). ADR-8.
+
+Branch `fix/H6-garcom-so-adultos` (de `docs/spec-v0.3`). Arquivos: `index.html`, `tests/calculo-regressao.test.js` (só os cenários E e G e os comentários de P1–P3), `tests/h6-garcom-adultos.test.js`.
+
+Mudança: em `computeQuote()`, a base do garçom extra passa a ser `state.adults` (threshold, step e preço continuam vindo de `rules`); o retorno ganha `extraWaitersBase` (= `state.adults`). Textos: aviso da etapa 2 vira "Garçons adicionais (+N para X adultos)" usando `extraWaitersBase`; `extraWaitersNote` passa a "Acima de 50 adultos, é obrigatório contratar +1 garçom a cada 20 adultos a mais (51–70 = +1, 71–90 = +2, 91–110 = +3, 111–120 = +4), no valor de R$ 150,00 cada. Bebês e crianças até 10 anos não contam."; item de "incluso" vira "(acima de 50 adultos: +1 garçom a cada 20 adultos a mais, R$ 150,00/cada)"; linha do resumo vira "Garçons extras (acima de 50 adultos)". Nada além disso.
+
+Valores (conferidos pelo Theo no jsc com a regra nova; base: casamento 2027, `menu-01`):
+
+| Caso | Convidados | Garçons extras | Total |
+|---|---|---|---|
+| 50 adultos + 1 bebê + 1 criança 6–10 | 52 | 0 | R$ 8.045 |
+| 51 adultos | 51 | 1 | R$ 8.240 |
+| 70 adultos + 30 crianças 6–10 | 100 | 1 | R$ 10.950 |
+| 50 adultos + 20 bebês | 70 | 0 | R$ 8.000 |
+| Regressão E: 100 adultos + 25 bebês | 125 | 4 → **3** | R$ 12.750 → **R$ 12.600** |
+| Regressão G: 50 adultos + 1 bebê | 51 | 1 → **0** | R$ 8.150 → **R$ 8.000** |
+
+Critérios de aceite:
+1. Os quatro primeiros casos da tabela dão exatamente esses `extraWaitersCount` e `totalEstimated`; `extraWaitersSubtotal` = garçons × 150.
+2. 50 adultos + 1 bebê + 1 criança: etapa 5 mostra "Não necessário (2 inclusos)" e o texto do WhatsApp (`buildWhatsAppText("quote")`) não contém "Garçons extras".
+3. 51 adultos: etapa 2 mostra "+1 para 51 adultos".
+4. Regressão: E e G com os valores novos da tabela; os outros 7 cenários sem nenhuma mudança. `git diff` em `tests/calculo-regressao.test.js` só toca as linhas de E e G e comentários.
+5. `grep -i` no `index.html` não acha "acima de 50 convidados" nem "acima de 50 pessoas".
+6. Locação, desconto, buffet e sinal não mudam em nenhum caso (o desconto continua pelos buffets: 61 adultos segue mais barato que 60, P1).
+7. `sh tests/run.sh` sai 0.
+
+## H7 · Tabela 2027 só para 2027 (bloqueia publicação)
+
+Origem: Gustavo, 14/12 09:25 (P4). Hoje uma data de 2028 é calculada com a Tabela 2027. ADR-9.
+
+Branch `fix/H7-tabela-2027` (de `fix/H6-garcom-so-adultos`). Arquivos: `index.html`, `tests/h7-tabela-2027.test.js`.
+
+Mudança: período 2027 ganha `validaAte: "2027-12-31"`. Criar `dataMaxima()` (spec, seção 3); `#input-date` ganha `max="${dataMaxima()}"` (sem o atributo quando vazio). `periodoDaData()` devolve `null` quando nenhum período cobre a data. `state.dateError` vira `"" | "passado" | "sem-tabela"` (o caso de H3 passa a gravar `"passado"`, com a mesma mensagem). No listener de data, depois da checagem de passado: se `periodoDaData(val) === null`, recusa (`state.eventDate = ""`, `state.dateError = "sem-tabela"`, `state.dataSemTabela = val`, período e modalidade não mudam) e mostra, perto do campo, com `role="alert"`: "Ainda não temos tabela de preços para essa data (valores até DD/MM/AAAA)." + link "Consultar pelo WhatsApp" (`wa.me/${brand.whatsappNumber}`, texto "Olá! Gostaria de saber os valores para um evento em DD/MM/AAAA."). Data aceita ou "Ainda estou definindo a data" marcado zeram `dateError` e `dataSemTabela`. Sem nenhum período disponível: etapa 1 mostra "Tabela de preços em atualização. Fale com a Colher de Pau pelo WhatsApp." com o mesmo tipo de link; `podeIrParaEtapa(alvo)` devolve `false` para `alvo >= 2`; `normalizarEstado()` volta `state.step` para 1. Mesmo estilo de aviso que já existe (`notice notice-danger`), sem CSS novo.
+
+Critérios de aceite (com `relogio.hoje` fixado):
+1. Hoje `2026-12-14`: `dataMaxima() === "2027-12-31"` e `#input-date` tem `max="2027-12-31"`.
+2. Data `2027-12-31` aceita → período `2027`, `dateError === ""`.
+3. Data `2028-01-01` → `state.eventDate === ""`, `dateError === "sem-tabela"`, período e `modalityId` iguais aos de antes; a página mostra "valores até 31/12/2027" com `role="alert"` e um link `wa.me` cujo texto decodificado contém "01/01/2028".
+4. Depois do 3, escolher `2027-06-12` → aceita, mensagem e link somem, `dataSemTabela === ""`.
+5. Data passada (`2026-12-13`) continua com `dateError === "passado"` e "Escolha uma data a partir de hoje." (H3 verde).
+6. Hoje `2028-01-02` (sem tabela vigente): `render()` na etapa 1 não lança erro; mostra "Tabela de preços em atualização"; `dataMaxima() === ""`; `podeIrParaEtapa(2) === false`; `state.step = 5; render()` → `state.step === 1`; `__html()` não contém "Total Estimado".
+7. Hoje `2027-01-01`: a 2026 sai e a 2027 continua (H3.2 verde); resumo "Valores oficiais atualizados (Tabela Oficial 2027)."
+8. No navegador (Quinn, 375 e 1440 px): o seletor não passa de 31/12/2027; digitar 01/01/2028 mostra a mensagem, e o link abre o WhatsApp com a data.
+9. `sh tests/run.sh` sai 0.
+
+## H8 · Música sem limite de horário (texto da galeria)
+
+Origem: Gustavo, 14/12 09:25 (P5): sem limite de horário, a única regra é a música ficar na parte interna do salão.
+
+Branch `fix/H8-musica-salao` (de `fix/H7-tabela-2027`). Arquivos: `index.html`, `tests/h8-musica.test.js`.
+
+Mudança: legenda da galeria "Salão Climatizado & Balada" passa a "Ambiente interno preparado para festa, DJ e pista, com música sempre dentro do salão." Nenhuma outra linha.
+
+Critérios de aceite:
+1. `JSON.stringify(VENUE_CONFIG)` e `__STATIC_HTML` não contêm "02h00", "02:00" nem "até 02".
+2. A legenda contém "música sempre dentro do salão".
+3. `git diff` de H8 no `index.html` muda uma linha só.
+4. `sh tests/run.sh` sai 0.
+
+Publicação: H1–H8 vão juntas, num lote só, quando o Gustavo der o ok. H6 e H7 bloqueiam (geram orçamento errado); H8 vai junto por ser uma linha.
 
 ---
 

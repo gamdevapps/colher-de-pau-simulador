@@ -5,9 +5,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
 ```json
 {
   "projeto": "colher-de-pau-simulador",
-  "spec": "docs/spec.md v0.2",
+  "spec": "docs/spec.md v0.3",
   "base": "e4b3115",
-  "atualizado": "2026-12-14T09:30-03:00",
+  "atualizado": "2026-12-14T09:45-03:00",
   "tarefas": [
     {
       "id": "S0",
@@ -69,6 +69,47 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "testes": "RED: H5.1 aba 3 sem title; H5.1b sem #aviso-lotacao. GREEN: 3/3 em H5; run.sh inteiro saiu 0. Sem alteração de CSS nem de texto visível (git diff)"
     },
     {
+      "id": "S1",
+      "titulo": "Spec v0.3: regras confirmadas pelo Gustavo (P1-P5), H6-H8, ADR-8 e ADR-9",
+      "dono": "theo",
+      "branch": "docs/spec-v0.3",
+      "status": "done",
+      "commit": null,
+      "testes": "só documentação; run.sh sem mudança de código"
+    },
+    {
+      "id": "H6",
+      "titulo": "Garçom extra conta só adultos",
+      "dono": "bia",
+      "branch": "fix/H6-garcom-so-adultos",
+      "status": "todo",
+      "commit": null,
+      "gate": null,
+      "testes": null,
+      "bloqueia_publicacao": true
+    },
+    {
+      "id": "H7",
+      "titulo": "Tabela 2027 só para 2027 (data posterior: consulte a Colher de Pau)",
+      "dono": "bia",
+      "branch": "fix/H7-tabela-2027",
+      "status": "todo",
+      "commit": null,
+      "gate": null,
+      "testes": null,
+      "bloqueia_publicacao": true
+    },
+    {
+      "id": "H8",
+      "titulo": "Música sem limite de horário (galeria)",
+      "dono": "bia",
+      "branch": "fix/H8-musica-salao",
+      "status": "todo",
+      "commit": null,
+      "gate": null,
+      "testes": null
+    },
+    {
       "id": "M1",
       "titulo": "Medir o funil",
       "dono": null,
@@ -78,13 +119,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
     }
   ],
   "pendencias_gustavo": [
-    "P1",
-    "P2",
-    "P3",
-    "P4",
-    "P5",
     "P6",
     "P7"
-  ]
+  ],
+  "regras_confirmadas": "P1-P5 respondidas pelo Gustavo em 14/12 09:25 (spec seção 7)"
 }
 ```
