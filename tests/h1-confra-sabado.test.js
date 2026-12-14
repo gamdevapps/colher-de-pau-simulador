@@ -41,9 +41,9 @@ test("H1.3 regressão: casamento + sábado mantém casamento-completo", () => {
   eq(state.modalityId, "casamento-completo", "modalidade");
 });
 
-test("H1.4 confra-social na etapa 5 não mostra 'Duração máxima de 6h' (P6)", () => {
+test("H1.4 confra-social na etapa 5 mostra 'Duração máxima de 6h' (H9/P6)", () => {
   escolherData("confra-social", "2027-01-16");
   state.step = 5;
   render();
-  ok(!__el("step-container").innerHTML.includes("Duração máxima de 6h"), "aviso de 6h apareceu");
+  ok(__el("step-container").innerHTML.includes("Duração máxima de 6h"), "aviso de 6h ausente");
 });
