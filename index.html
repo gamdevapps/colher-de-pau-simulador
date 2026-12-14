@@ -616,12 +616,6 @@
       border-color: rgba(158, 38, 28, 0.25);
     }
 
-    @media (max-width: 639px) {
-      #aviso-data-sem-tabela {
-        margin-top: 44px;
-      }
-    }
-
     .notice-icon {
       font-size: 17px;
       line-height: 1.3;
@@ -1944,6 +1938,18 @@
       });
     }
 
+    // H7b: leva o aviso de data recusada à vista, abaixo da barra de etapas fixa (sem CSS novo).
+    function scrollToDateNotice() {
+      requestAnimationFrame(() => {
+        const aviso = document.getElementById("aviso-data-sem-tabela");
+        if (!aviso) return;
+        const nav = document.getElementById("simulador-inicio");
+        const offset = (nav ? nav.offsetHeight : 0) + 12;
+        const top = aviso.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+      });
+    }
+
     function renderStepper() {
       const currentStepObj = STEPS.find(s => s.id === state.step) || STEPS[0];
       const pct = Math.round((state.step / STEPS.length) * 100);
@@ -2642,6 +2648,7 @@
           state.dateError = "sem-tabela";
           state.dataSemTabela = val;
           render();
+          scrollToDateNotice();
           return;
         }
         state.eventDate = val;
