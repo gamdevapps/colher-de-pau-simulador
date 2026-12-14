@@ -50,6 +50,7 @@
       __fire(type, ev) { (listeners[type] || []).forEach(fn => fn(Object.assign({ target: el, preventDefault() {} }, ev || {}))); },
       __click() { if (el.disabled) return false; el.__fire("click"); return true; },
       scrollIntoView() {}, focus() {},
+      getBoundingClientRect() { return { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 }; }, get offsetHeight() { return 0; },
       get offsetTop() { return 0; }, get offsetParent() { return null; },
       querySelectorAll(sel) {
         const m = sel.match(/^\[([-a-zA-Z0-9_]+)\]$/);
