@@ -5,9 +5,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
 ```json
 {
   "projeto": "colher-de-pau-simulador",
-  "spec": "docs/spec.md v0.1",
+  "spec": "docs/spec.md v0.2",
   "base": "e4b3115",
-  "atualizado": "2026-12-14T11:50-03:00",
+  "atualizado": "2026-12-14T09:30-03:00",
   "tarefas": [
     {
       "id": "S0",
@@ -47,6 +47,26 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "commit": "4a2f6b9",
       "gate": null,
       "testes": "RED: arquivo falhou por ReferenceError (relogio ainda inexistente), sem teste por teste. GREEN: 9/9"
+    },
+    {
+      "id": "H4",
+      "titulo": "Trocar de categoria respeita a data já escolhida",
+      "dono": "bia",
+      "branch": "fix/H4-categoria-respeita-data",
+      "status": "review",
+      "commit": "d7323a0",
+      "gate": null,
+      "testes": "RED: H4.0 modalidadePelaData não existe; H4.1 veio confra-semana (esperado confra-sabado); H4.3 após mini-wedding veio mini-semana-dom. GREEN: 9/9 em H4; run.sh inteiro saiu 0 (regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3)"
+    },
+    {
+      "id": "H5",
+      "titulo": "Motivo do bloqueio nas abas desabilitadas",
+      "dono": "bia",
+      "branch": "fix/H5-motivo-abas",
+      "status": "review",
+      "commit": "5fb81f0",
+      "gate": null,
+      "testes": "RED: H5.1 aba 3 sem title; H5.1b sem #aviso-lotacao. GREEN: 3/3 em H5; run.sh inteiro saiu 0. Sem alteração de CSS nem de texto visível (git diff)"
     },
     {
       "id": "M1",
