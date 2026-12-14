@@ -177,9 +177,10 @@ Mudança: corrigir a condição do aviso na etapa 5 de `confra-niver` para a cat
 
 Critérios de aceite:
 1. `confra-social` na etapa 5 mostra "Duração máxima de 6h".
-2. Categorias não relacionadas não mostram o aviso.
-3. A legenda continua "música sempre dentro do salão", sem limite de horário.
-4. `sh tests/run.sh` sai 0.
+2. A mensagem de `buildWhatsAppText("quote")` informa o mesmo limite para `confra-social`.
+3. Categorias não relacionadas não mostram o aviso.
+4. A legenda continua "música sempre dentro do salão", sem limite de horário.
+5. `sh tests/run.sh` sai 0.
 
 ## M1 · Medir o funil (bloqueada até configuração do Umami)
 
