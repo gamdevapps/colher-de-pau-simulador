@@ -1510,7 +1510,7 @@
         extraWaitersThreshold: 50,
         extraWaitersStep: 20,
         extraWaiterUnitPrice: 150,
-        extraWaitersNote: "Acima de 50 convidados, é obrigatório contratar +1 garçom a cada 20 pessoas extras (51–70 = +1, 71–90 = +2, 91–110 = +3, 111–120 = +4), no valor de R$ 150,00 cada.",
+        extraWaitersNote: "Acima de 50 adultos, é obrigatório contratar +1 garçom a cada 20 adultos a mais (51–70 = +1, 71–90 = +2, 91–110 = +3, 111–120 = +4), no valor de R$ 150,00 cada. Bebês e crianças até 10 anos não contam.",
         childHalfPriceRate: 0.5,
         childFreeMaxAge: 5,
         childHalfMinAge: 6,
@@ -1758,7 +1758,7 @@
         { text: "Uso completo do espaço (área de cerimônia, deck, salão climatizado e estacionamento)", always: true },
         { text: "Mesas e cadeiras para até 120 convidados", always: true },
         { text: "Louças premium (pratos, talheres, taças e copos) — somente com buffet contratado", always: false },
-        { text: "2 garçons profissionais de cortesia (acima de 50 pessoas: +1 garçom a cada 20 extras, R$ 150,00/cada)", always: true },
+        { text: "2 garçons profissionais de cortesia (acima de 50 adultos: +1 garçom a cada 20 adultos a mais, R$ 150,00/cada)", always: true },
         { text: "Limpeza completa antes e após o evento", always: true },
         { text: "Móveis rústicos (cristaleiras, aparadores, biombos) e itens de decoração da casa", always: true },
         { text: "Assessoria personalizada do planejamento ao dia do evento + suporte a fornecedores", always: true }
@@ -1846,8 +1846,9 @@
 
       const buffetSubtotal = hasBuffet ? effectiveBuffetCount * menu.pricePerPerson : 0;
 
-      const extraWaitersCount = totalGuests > VENUE_CONFIG.rules.extraWaitersThreshold
-        ? Math.ceil((totalGuests - VENUE_CONFIG.rules.extraWaitersThreshold) / VENUE_CONFIG.rules.extraWaitersStep)
+      const extraWaitersBase = state.adults;
+      const extraWaitersCount = extraWaitersBase > VENUE_CONFIG.rules.extraWaitersThreshold
+        ? Math.ceil((extraWaitersBase - VENUE_CONFIG.rules.extraWaitersThreshold) / VENUE_CONFIG.rules.extraWaitersStep)
         : 0;
       const extraWaitersRequired = extraWaitersCount > 0;
       const extraWaitersSubtotal = extraWaitersCount * VENUE_CONFIG.rules.extraWaiterUnitPrice;
@@ -1871,6 +1872,7 @@
         finalRental,
         depositAmount,
         buffetSubtotal,
+        extraWaitersBase,
         extraWaitersCount,
         extraWaitersRequired,
         extraWaitersSubtotal,
@@ -2193,7 +2195,7 @@
           ${q.extraWaitersRequired ? `
             <div class="notice notice-warn">
               <span class="notice-icon">🤵</span>
-              <div><strong>Garçons adicionais (+${q.extraWaitersCount} para ${q.totalGuests} convidados):</strong> ${VENUE_CONFIG.rules.extraWaitersNote}</div>
+              <div><strong>Garçons adicionais (+${q.extraWaitersCount} para ${q.extraWaitersBase} adultos):</strong> ${VENUE_CONFIG.rules.extraWaitersNote}</div>
             </div>
           ` : ""}
         </div>
@@ -2443,7 +2445,7 @@
           </div>
           <div class="kv-row"><span>Subtotal do buffet</span><strong>${brl(q.buffetSubtotal)}</strong></div>
           <div class="kv-row">
-            <span>Garçons extras (acima de 50 convidados)</span>
+            <span>Garçons extras (acima de 50 adultos)</span>
             <span>${q.extraWaitersRequired ? `+${q.extraWaitersCount} × ${brl(VENUE_CONFIG.rules.extraWaiterUnitPrice)}` : "Não necessário (2 inclusos)"}</span>
           </div>
           ${q.extraWaitersRequired ? `
