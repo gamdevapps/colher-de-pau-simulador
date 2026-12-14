@@ -122,7 +122,16 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
     "P6",
     "P7"
   ],
-  "regras_confirmadas": "P1-P5 respondidas pelo Gustavo em 14/12 09:25 (spec seção 7)"
+  "regras_confirmadas": "P1-P5 respondidas pelo Gustavo em 14/12 09:25 (spec seção 7)",
+  "skills_lidas_bia": {
+    "data": "2026-12-14",
+    "lidas_integralmente": [
+      "~/fabrica/.tools/superpowers/skills/test-driven-development/SKILL.md (superpowers 522986d)",
+      "~/fabrica/.tools/superpowers/skills/verification-before-completion/SKILL.md (superpowers 522986d)"
+    ],
+    "uso_nesta_rodada": "Revisão de H6, H7 e H8 já commitadas: conferi cada critério contra a suíte inteira (sh tests/run.sh, saída 0, 9 arquivos). Nenhuma mudança de código nesta rodada.",
+    "lacunas": "taste-skill não se aplica: H6 a H8 são regra de cálculo e texto, sem tela nova. Teste de navegador (critério 8 de H7, em 375 e 1440 px) é da Quinn."
+  }
 }
 ```
 
