@@ -1954,8 +1954,9 @@
       el.innerHTML = STEPS.map(s => {
         const cls = s.id === state.step ? "active" : (s.id < state.step ? "done" : "");
         // H5: o motivo do bloqueio vai só pro leitor de tela (title + aria-describedby), sem texto visível novo.
+        // H5b: aria-describedby só na etapa 2, onde #aviso-lotacao existe (sem referência pendurada).
         const travada = !podeIrParaEtapa(s.id)
-          ? `disabled aria-disabled="true" title="Acima de ${VENUE_CONFIG.rules.maxGuests} pessoas: reduza a lista na etapa 2" aria-describedby="aviso-lotacao"`
+          ? `disabled aria-disabled="true" title="Acima de ${VENUE_CONFIG.rules.maxGuests} pessoas: reduza a lista na etapa 2"${state.step === 2 ? ' aria-describedby="aviso-lotacao"' : ""}`
           : "";
         return `
           <button type="button" class="step-pill ${cls}" data-go-step="${s.id}" ${travada}>
@@ -2694,7 +2695,10 @@
       const parts = String(iso || "").split("-").map(Number);
       if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return null;
       const [y, m, d] = parts;
-      const isSaturday = new Date(y, m - 1, d).getDay() === 6;
+      const dt = new Date(y, m - 1, d);
+      // H5b (spec §3): data que não existe (ex.: 2027-02-30) devolve null, em vez de virar outro dia.
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+      const isSaturday = dt.getDay() === 6;
       if (categoryId === "mini-wedding") return isSaturday ? "mini-sabado" : "mini-semana-dom";
       if (categoryId === "confra-social") return isSaturday ? "confra-sabado" : "confra-semana";
       return null;

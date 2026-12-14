@@ -69,6 +69,16 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "testes": "RED: H5.1 aba 3 sem title; H5.1b sem #aviso-lotacao. GREEN: 3/3 em H5; run.sh inteiro saiu 0. Sem alteração de CSS nem de texto visível (git diff)"
     },
     {
+      "id": "H5b",
+      "titulo": "Ressalvas do gate H4/H5 (aria-describedby pendurado; data inválida em modalidadePelaData)",
+      "dono": "bia",
+      "branch": "fix/H5b-ressalvas-gate",
+      "status": "review",
+      "commit": "ver git log (um commit sobre 52a6134, no worktree ~/fabrica/.worktrees/cdp-h5b)",
+      "gate": null,
+      "testes": "RED: H5b.1 aba 3 com aria-describedby na etapa 1; H5b.1b aria-describedby pendurado na etapa 1; H5b.3 modalidadePelaData('confra-social','2027-02-30') veio confra-semana (esperado null). GREEN: 6/6 em H5b; run.sh inteiro saiu 0 (regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H5b 6/6)"
+    },
+    {
       "id": "M1",
       "titulo": "Medir o funil",
       "dono": null,

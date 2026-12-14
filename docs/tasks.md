@@ -90,3 +90,15 @@ Critérios de aceite:
 ## M1 · Medir o funil (bloqueada: aguarda P7)
 
 Só depois de o Gustavo escolher a ferramenta. Esboço: `registrar(evento)` no-op sem configuração; eventos da spec, seção 5; nenhum dado digitado pelo usuário vai junto; linha de privacidade no rodapé. Critérios de aceite serão fechados com a ferramenta escolhida.
+
+## H5b · Ressalvas do gate H4/H5
+
+Origem: gate da Quinn de H4 e H5 (14/12, 09:29). Branch `fix/H5b-ressalvas-gate`, worktree `~/fabrica/.worktrees/cdp-h5b`, de `fix/H5-motivo-abas` (52a6134). Arquivos: `index.html`, `tests/h5b-ressalvas.test.js`, `PROGRESS.md`.
+
+Mudança: (a) as abas desabilitadas por lotação ganham `aria-describedby="aviso-lotacao"` só na etapa 2, onde `#aviso-lotacao` existe; `title` e `disabled`/`aria-disabled` continuam em todas as etapas. (b) `modalidadePelaData` confere ano, mês e dia depois de montar o `Date`; data que não existe devolve `null`.
+
+Critérios de aceite:
+1. 125 pessoas, etapa 1: abas 3–5 com `disabled` e `title`, sem `aria-describedby`; nenhum `aria-describedby` da página aponta para id inexistente.
+2. 125 pessoas, etapa 2: abas 3–5 com `aria-describedby="aviso-lotacao"`; `#aviso-lotacao` existe.
+3. `modalidadePelaData("confra-social", "2027-02-30")`, `"2027-13-01"`, `"abc"` e `""` devolvem `null`; `"2027-01-16"` é `confra-sabado`; `"2028-02-29"` (terça) é `confra-semana`.
+4. `sh tests/run.sh` sai 0, com regressão, H1–H5 e H5b verdes; `tests/calculo-regressao.test.js` idêntico à base.
