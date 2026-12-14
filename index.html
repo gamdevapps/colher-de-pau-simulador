@@ -2016,6 +2016,10 @@
       const summaryRight = q.overCapacity
         ? `Acima de ${VENUE_CONFIG.rules.maxGuests} conv.`
         : "Valores no passo 5";
+      const semTabela = periodosDisponiveis().length === 0 && state.step === 1;
+      const bloqueioSemTabela = semTabela
+        ? 'disabled aria-disabled="true" aria-describedby="aviso-tabela-indisponivel"'
+        : "";
 
       bar.innerHTML = `
         <div class="sticky-summary-line">
@@ -2024,7 +2028,7 @@
         </div>
         <div class="sticky-actions">
           ${state.step > 1 ? `<button type="button" class="btn btn-secondary btn-back-compact" id="sticky-prev">Voltar</button>` : ""}
-          <button type="button" class="btn btn-primary" id="sticky-next" ${q.overCapacity && state.step >= 2 ? 'disabled aria-disabled="true"' : ""}>${nextLabels[state.step]}</button>
+          <button type="button" class="btn btn-primary" id="sticky-next" ${q.overCapacity && state.step >= 2 ? 'disabled aria-disabled="true"' : bloqueioSemTabela}>${nextLabels[state.step]}</button>
         </div>
       `;
 
@@ -2057,6 +2061,17 @@
           <p class="step-desc">Escolha o período, o tipo de celebração e o dia. Os valores detalhados com descontos aparecem no resumo final.</p>
         </div>
 
+        ${state.dateError === "sem-tabela" ? `
+          <div class="notice notice-danger" role="alert">
+            <span class="notice-icon">⚠️</span>
+            <div>Ainda não temos tabela de preços para essa data (valores até ${dataParaBR(dataMaxima())}). <a href="${waTabelaUrl(`Olá! Gostaria de saber os valores para um evento em ${dataParaBR(state.dataSemTabela)}.`)}" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a></div>
+          </div>` : ""}
+        ${periodosDisponiveis().length === 0 ? `
+          <div class="notice notice-danger" id="aviso-tabela-indisponivel" role="alert">
+            <span class="notice-icon">⚠️</span>
+            <div>Tabela de preços em atualização. Fale com a Colher de Pau pelo <a href="${waTabelaUrl("Olá! Gostaria de saber os valores para um evento.")}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</div>
+          </div>` : ""}
+
         <div class="notice notice-info">
           <span class="notice-icon">🏡</span>
           <div><strong>Atendimento exclusivo:</strong> ${VENUE_CONFIG.brand.exclusivityNotice}</div>
@@ -2072,11 +2087,6 @@
               <span class="notice-icon">⚠️</span>
               <div>Escolha uma data a partir de hoje.</div>
             </div>` : ""}
-            ${state.dateError === "sem-tabela" ? `
-            <div class="notice notice-danger" role="alert">
-              <span class="notice-icon">⚠️</span>
-              <div>Ainda não temos tabela de preços para essa data (valores até ${dataParaBR(dataMaxima())}). <a href="${waTabelaUrl(`Olá! Gostaria de saber os valores para um evento em ${dataParaBR(state.dataSemTabela)}.`)}" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a></div>
-            </div>` : ""}
             <label class="field-check-inline">
               <input type="checkbox" id="chk-date-undef" ${state.dateUndefined ? "checked" : ""} />
               Ainda estou definindo a data
@@ -2085,11 +2095,7 @@
         </div>
 
         <div class="subsection-title">2. Período / Tabela</div>
-        ${periodosDisponiveis().length === 0 ? `
-          <div class="notice notice-danger" role="alert">
-            <span class="notice-icon">⚠️</span>
-            <div>Tabela de preços em atualização. Fale com a Colher de Pau pelo <a href="${waTabelaUrl("Olá! Gostaria de saber os valores para um evento.")}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</div>
-          </div>` : `
+        ${periodosDisponiveis().length === 0 ? "" : `
         <div class="options-grid cols-2">
           ${periodosDisponiveis().map(p => `
             <button type="button" class="option-card ${p.id === state.period ? "selected" : ""}" data-period="${p.id}">
@@ -2124,7 +2130,7 @@
 
         <div class="nav-footer">
           <span></span>
-          <button type="button" class="btn btn-primary" id="btn-next">Definir convidados</button>
+          <button type="button" class="btn btn-primary" id="btn-next" ${periodosDisponiveis().length === 0 ? 'disabled aria-disabled="true" aria-describedby="aviso-tabela-indisponivel"' : ""}>Definir convidados</button>
         </div>
       `;
     }
