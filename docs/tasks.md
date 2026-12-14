@@ -12,13 +12,13 @@ Foco de revisão (o que nenhum teste da tarefa cobre sozinho e mais pode morder)
 
 Branch `fix/H1-confra-sabado` (de `chore/setup-fabrica`). Arquivos: `index.html`, `tests/h1-confra-sabado.test.js`.
 
-Mudança: no listener de `#input-date` em `bindEvents()`, a condição `state.categoryId === "confra-niver"` vira `"confra-social"`. **Não** mexer na linha do resumo que também cita `confra-niver` (aviso de 6h, pendência P6).
+Mudança H1: no listener de `#input-date` em `bindEvents()`, a condição `state.categoryId === "confra-niver"` vira `"confra-social"`. O aviso de 6h é tratado separadamente em H9.
 
 Critérios de aceite:
 1. Categoria `confra-social`, data `2027-01-16` (sábado) → `state.modalityId === "confra-sabado"`, `computeQuote().baseRental === 2250`, e a etapa 5 mostra "Taxa de locação base" com `R$ 2.250,00`.
 2. Mesma categoria, data `2027-01-18` (segunda) → `confra-semana` e `baseRental === 1500`.
 3. Sem regressão: `mini-wedding` + `2027-01-16` → `mini-sabado`; `casamento` + `2027-01-16` mantém `casamento-completo`.
-4. Etapa 5 em `confra-social` **não** mostra "Duração máxima de 6h" (comportamento atual, P6).
+4. A confirmação do limite de 6h é implementada separadamente por H9; a etapa 5 em `confra-social` deve mostrar o aviso após H9.
 5. `sh tests/run.sh` sai 0.
 
 ## H2 · Travar acima de 120 pessoas
@@ -148,22 +148,39 @@ Critérios de aceite:
 3. `git diff` de H8 no `index.html` muda uma linha só.
 4. `sh tests/run.sh` sai 0.
 
-Publicação: H1–H8 vão juntas, num lote só, quando o Gustavo der o ok. H6 e H7 bloqueiam (geram orçamento errado); H8 vai junto por ser uma linha.
+Publicação: H1–H8, H7b e H9 vão juntas num lote quando o Gustavo der o ok. H6 e H7 bloqueiam por orçamento incorreto; H7b bloqueia porque o aviso fica parcialmente oculto; H8 e H9 também entram no lote.
 
 ---
 
-## M1 · Medir o funil (bloqueada: aguarda P7)
+## H7b · Tornar o aviso de data sem tabela visível (bloqueia publicação)
 
-Só depois de o Gustavo escolher a ferramenta. Esboço: `registrar(evento)` no-op sem configuração; eventos da spec, seção 5; nenhum dado digitado pelo usuário vai junto; linha de privacidade no rodapé. Critérios de aceite serão fechados com a ferramenta escolhida.
+Origem: observação do gate da Quinn (14/12, 09:33): em 375 px, a barra fixa cobre parte do aviso para datas sem tabela; quando não há tabela vigente, o botão "Definir convidados" fica ativo, mas não avança e não explica o bloqueio.
 
-## H5b · Ressalvas do gate H4/H5
+Arquivos: `index.html`, testes H7b.
 
-Origem: gate da Quinn de H4 e H5 (14/12, 09:29). Branch `fix/H5b-ressalvas-gate`, worktree `~/fabrica/.worktrees/cdp-h5b`, de `fix/H5-motivo-abas` (52a6134). Arquivos: `index.html`, `tests/h5b-ressalvas.test.js`, `PROGRESS.md`.
-
-Mudança: (a) as abas desabilitadas por lotação ganham `aria-describedby="aviso-lotacao"` só na etapa 2, onde `#aviso-lotacao` existe; `title` e `disabled`/`aria-disabled` continuam em todas as etapas. (b) `modalidadePelaData` confere ano, mês e dia depois de montar o `Date`; data que não existe devolve `null`.
+Mudança: garantir que o aviso de data sem tabela seja visível acima da barra fixa em 375 px sem CSS novo; quando não há período disponível, desabilitar "Definir convidados" com motivo programático no padrão de H5, sem permitir avanço por teclado ou clique.
 
 Critérios de aceite:
-1. 125 pessoas, etapa 1: abas 3–5 com `disabled` e `title`, sem `aria-describedby`; nenhum `aria-describedby` da página aponta para id inexistente.
-2. 125 pessoas, etapa 2: abas 3–5 com `aria-describedby="aviso-lotacao"`; `#aviso-lotacao` existe.
-3. `modalidadePelaData("confra-social", "2027-02-30")`, `"2027-13-01"`, `"abc"` e `""` devolvem `null`; `"2027-01-16"` é `confra-sabado`; `"2028-02-29"` (terça) é `confra-semana`.
-4. `sh tests/run.sh` sai 0, com regressão, H1–H5 e H5b verdes; `tests/calculo-regressao.test.js` idêntico à base.
+1. Em 375 px, o aviso de data sem tabela fica inteiramente visível, sem rolagem, acima da barra fixa; em 1440 px continua legível.
+2. Quando não há tabela vigente, "Definir convidados" está desabilitado com `aria-disabled="true"` e motivo associado; clique, Enter e Espaço não avançam.
+3. Com tabela vigente, botão e navegação continuam funcionando.
+4. Sem CSS novo ou mudança de cor/layout além do necessário para revelar o aviso usando estilos existentes.
+5. `sh tests/run.sh` sai 0 e Quinn confirma os dois tamanhos no navegador.
+
+## H9 · Exibir o limite de 6h para confraternização
+
+Origem: Gustavo, 14/12 às 09:51: confraternização tem duração máxima de 6h. Música sem limite de horário, desde que fique na parte interna do salão. ADR-10.
+
+Arquivos: `index.html`, teste H9.
+
+Mudança: corrigir a condição do aviso na etapa 5 de `confra-niver` para a categoria real `confra-social`; conservar o texto e o valor configurado `eventMaxHours` (6h). Não alterar regra de música.
+
+Critérios de aceite:
+1. `confra-social` na etapa 5 mostra "Duração máxima de 6h".
+2. Categorias não relacionadas não mostram o aviso.
+3. A legenda continua "música sempre dentro do salão", sem limite de horário.
+4. `sh tests/run.sh` sai 0.
+
+## M1 · Medir o funil (bloqueada até configuração do Umami)
+
+Ferramenta decidida por Gustavo: Umami, plano grátis e sem cookies. Bloqueio atual: configurar site/conta e disponibilizar URL do script e site ID. Implementar `registrar(evento)` como no-op sem configuração, eventos e restrições de dados conforme spec seção 5. Não comitar credenciais. Critérios de aceite: sem configuração nenhuma requisição; configurado, eventos enviados uma vez nos marcos corretos; payload sem dados pessoais; nenhum cookie/localStorage; aviso no rodapé; confirmação dos eventos no painel Umami e `sh tests/run.sh` verde. Publicação do lote depende do ok do Gustavo.
