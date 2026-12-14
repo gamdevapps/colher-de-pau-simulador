@@ -1,6 +1,6 @@
 # Simulador Colher de Pau · spec v0.4 (14/12/2026)
 
-Autor: Theo (arquiteto). Status: **spec v0.4 (14/12/2026): H1–H3 com gate PASS; H4/H5 aguardando gate final; H6–H8 com gate PASS da Quinn; H7b e H9 adicionadas**. Publicação do lote só com ok do Gustavo. O objetivo é medir o funil; Umami foi escolhido, mas M1 continua bloqueada até configuração e revisão do fluxo de dados. Mudança de contrato, regra de preço ou desta spec passa pelo Theo.
+Autor: Theo (arquiteto). Status: **spec v0.4 (14/12/2026): H1–H5b e H6–H8 com gate PASS da Quinn; H7b e H9 especificadas; M1 definida e pendente de configuração do Umami**. Publicação do lote só com ok do Gustavo. O objetivo é medir o funil; a ferramenta foi escolhida, sem decisão de produto pendente. Mudança de contrato, regra de preço ou desta spec passa pelo Theo.
 
 ## 1. Contexto e objetivo da fase
 
@@ -18,7 +18,7 @@ Funcionais desta entrega:
 - R6 (H6) O garçom extra conta **só adultos**: bebês (até 5 anos) e crianças (6 a 10) não entram. Acima de `extraWaitersThreshold` (50) adultos, +1 garçom a cada `extraWaitersStep` (20) adultos, a `extraWaiterUnitPrice` (R$ 150). Textos da tela e do WhatsApp dizem "adultos", não "convidados" nem "pessoas".
 - R7 (H7) A Tabela 2027 vale só para eventos em 2027 (`validaAte: "2027-12-31"`). Data do evento depois da última tabela é recusada sem calcular, com convite para falar com a Colher de Pau. Sem nenhuma tabela vigente, o simulador não calcula.
 - R8 (H8) Música não tem limite de horário; a única regra é ficar na parte interna do salão. Sai "música até 02h00" da galeria.
-- R9 (H9) Confraternização / Aniversário / Chá (`confra-social`) tem duração máxima de 6h. O resumo deve exibir o aviso de duração máxima para essa categoria.
+- R9 (H9) Confraternização / Aniversário / Chá (`confra-social`) tem duração máxima de 6h. O resumo e a mensagem enviada pelo simulador no WhatsApp informam esse limite.
 
 Regras confirmadas e mantidas (Gustavo, 14/12 09:25; travadas em `tests/calculo-regressao.test.js`):
 - 61 convidados sai mais barato que 60 de propósito: o desconto na locação vem por faixa de buffets (`minBuffets` 61 e 81). 60 adultos + 1 criança = 60,5 buffets, abaixo de 61, sem desconto (cenário B).
@@ -53,21 +53,39 @@ Estado: `state.dateError` passa de booleano a `"" | "passado" | "sem-tabela"` (H
 
 Testes: `tests/jsc/dom-stub.js` é um DOM mínimo (getElementById, innerHTML, listeners, `__click()` que respeita `disabled`), `tests/jsc/lib.js` dá `test/eq/ok/__reset`, e `tests/run.sh` junta stub + `<script>` do `index.html` + teste e roda no jsc. Ajudas: `__el(id)`, `__html()` (stepper + etapa + barra fixa), `__tabs()` (abas do último render, com os listeners reais).
 
+## 3.1 Contrato HTTP (OpenAPI 3.1.0)
+
+Esta fase não cria API HTTP própria; a página permanece estática. O documento OpenAPI abaixo registra intencionalmente a ausência de endpoints first-party. A integração M1 usa o contrato de navegador descrito na seção 5 (`registrar(evento)`), sem criar um endpoint no simulador.
+
+```yaml
+openapi: 3.1.0
+info:
+  title: Simulador Colher de Pau
+  version: 0.4.0
+  description: Não há API HTTP própria nesta fase.
+paths: {}
+```
+
 ## 4. Estratégia de testes
 
-- Autor (Bia): TDD no jsc. Primeiro o teste vermelho reproduzindo o bug, depois o código, depois `sh tests/run.sh` inteiro verde. Um arquivo por tarefa: `tests/h1-confra-sabado.test.js`, `tests/h2-trava-120.test.js`, `tests/h3-validade.test.js`.
 - Regressão: `tests/calculo-regressao.test.js` (os 9 cenários de `diag/scripts/cenarios-calculo.js`) não pode mudar.
-- Gate (Quinn): testes próprios derivados dos critérios de aceite em `docs/tasks.md`, mais conferência no navegador real em 375 px e 1440 px (abas desabilitadas, teclado, seletor de data com `min`). O que exige aparelho físico fica registrado, não aprovado.
+- Autor (Bia): TDD por tarefa, com RED registrado antes da implementação; executar `sh tests/run.sh` e registrar a saída no `PROGRESS.md`.
+- Gate (Quinn): casos independentes derivados de `docs/tasks.md`; navegador em 375 px e 1440 px para H1–H5b, H7 e H7b; teclado e acessibilidade conforme os critérios. O que exige aparelho físico fica registrado, não aprovado.
+- M1 só pode passar com configuração de teste Umami disponível: verificar rede, payload sem propriedades, ausência de cookies/storage e chegada dos eventos ao painel. Sem configuração, validar o caminho no-op.
 
-## 5. Medir o funil (decisão do Gustavo; implementação bloqueada até configuração)
+## 5. Medir o funil (decisão do Gustavo; M1 depende de configuração)
 
-Objetivo: medir visitas e passagem pelo simulador até o resumo e os contatos, sem dados pessoais: `abriu`, `etapa-2` … `etapa-5`, `whatsapp-orcamento`, `whatsapp-visita`, `copiar-resumo`; opcionalmente `trava-120`. Não enviar nome, data do evento, telefone, valores ou conteúdo digitado. Não usar cookies nem localStorage. A ferramenta escolhida por Gustavo às 09:51 é **Umami, plano grátis e sem cookies**.
+Objetivo: estabelecer a linha de base do funil com eventos sem propriedades: `simulador-abriu`, `simulador-configurou`, `simulador-resumo`, `whatsapp-orcamento`, `whatsapp-visita` e `copiar-resumo`. Não enviar nome, data, telefone, quantidade de convidados, preços ou conteúdo digitado. `simulador-configurou` ocorre quando a categoria está escolhida e a pessoa escolheu uma data ou marcou “Ainda estou definindo a data”. `simulador-resumo` ocorre ao entrar na etapa 5; os eventos de WhatsApp correspondem ao clique no botão de orçamento ou visita; `copiar-resumo` ocorre apenas após a cópia funcionar. A trava de 120 pessoas fica fora do funil inicial.
 
-A implementação seguirá com `registrar(evento)`, sem efeito quando a configuração não estiver presente. A M1 permanece bloqueada até haver site/conta Umami configurado e identificadores de site disponíveis para a implementação; configuração e implantação não estão autorizadas nesta rodada. Antes de ativar, verificar que os eventos não carregam dados pessoais e incluir aviso curto no rodapé sobre estatísticas sem cookies. A configuração concreta (URL do script e site ID) é operacional e fica a cargo da configuração do Umami; não será inventada nem comitada como segredo.
+Gustavo escolheu Umami, plano grátis e sem cookies, às 09:51. Carregar o tracker somente quando houver configuração válida e desligar o rastreamento automático. O wrapper `registrar(evento: string): void` aceita apenas os nomes da lista, chama `window.umami.track(evento)` sem dados adicionais e não faz nada quando o tracker não está disponível. Registrar cada marco no máximo uma vez por carregamento, usando estado em memória; novo carregamento inicia nova sessão. Sem configuração, nenhuma requisição de analytics é enviada.
 
-Critérios de aceite da M1: sem configuração, nenhum evento/requisição é enviado e a página funciona; configurado, cada evento acima é enviado uma vez no marco correto; inspeção de payload confirma ausência de dados pessoais e conteúdo do formulário; nenhum cookie ou localStorage é criado; aviso de privacidade aparece; build estático e testes existentes continuam verdes. O gate deve conferir eventos no painel Umami após uma sessão de validação, sem publicar o lote sem aprovação do Gustavo.
+A URL do script e o website ID dependem da conta/site Umami e ainda não foram fornecidos. Não inventar nem comitar valores. O código pode ser preparado desativado até esses dados existirem. A ativação e o envio real dependem da configuração e do gate da Quinn; a publicação do lote continua dependendo do ok do Gustavo.
 
-Risco: eventos de conversão podem revelar comportamento de visitantes mesmo sem identificadores. A coleta fica limitada aos nomes de eventos acima, sem dimensões adicionais.
+Aviso no rodapé: “Usamos estatísticas de uso sem cookies para entender como o simulador é utilizado.” A frase não afirma que nenhum dado técnico é coletado. A integração limita-se aos eventos listados, sem propriedades ou identificadores próprios, e não cria cookies nem usa `localStorage`.
+
+Critérios verificáveis de M1: sem configuração, nenhum pedido de analytics e o orçamento segue funcionando; com configuração, cada evento ocorre uma vez no marco definido; payloads contêm só o nome do evento; nenhuma data, nome, telefone, preço ou entrada do formulário é enviada; a integração não cria cookies nem `localStorage`; o aviso aparece; falha ou bloqueio do tracker não impede orçamento, WhatsApp ou cópia; Quinn confirma eventos no painel e roda `sh tests/run.sh`.
+
+A integração deve seguir a documentação oficial de [configuração do tracker](https://docs.umami.is/docs/tracker-configuration) e [eventos customizados](https://docs.umami.is/docs/track-events). A documentação atual identifica eventos customizados desde Umami 2.0; não fixar versão de script hospedado.
 
 ## 6. Decisões (ADRs curtos)
 
