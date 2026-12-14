@@ -5,12 +5,16 @@ function prepararSemTabela() {
   render();
 }
 
-test("H7b.1 sem tabela vigente, aviso está perto do início do conteúdo e botões ficam desabilitados com motivo associado", () => {
+test("H7b.1 sem tabela vigente, aviso aparece no início do conteúdo", () => {
   prepararSemTabela();
   const conteudo = __el("step-container").innerHTML;
   const aviso = conteudo.indexOf('id="aviso-tabela-indisponivel"');
   const data = conteudo.indexOf('id="input-date"');
   ok(aviso >= 0 && aviso < data, "aviso precisa ficar antes do campo, visível no início do conteúdo sem rolar");
+});
+
+test("H7b.2 sem tabela vigente, os dois botões estão disabled e associados ao motivo", () => {
+  prepararSemTabela();
   const btnDesktop = __el("btn-next");
   const btnMobile = __el("sticky-next");
   [btnDesktop, btnMobile].forEach((btn, i) => {
@@ -20,7 +24,7 @@ test("H7b.1 sem tabela vigente, aviso está perto do início do conteúdo e bot�
   });
 });
 
-test("H7b.2 aviso de data posterior aparece antes do campo de data", () => {
+test("H7b.3 aviso de data posterior aparece antes do campo de data", () => {
   relogio.hoje = () => "2026-12-14";
   state.step = 1;
   render();
@@ -31,7 +35,7 @@ test("H7b.2 aviso de data posterior aparece antes do campo de data", () => {
   ok(aviso >= 0 && aviso < data, "aviso da data recusada precisa ficar antes do campo, sem rolagem");
 });
 
-test("H7b.3 clique no botão desabilitado não avança e tabela vigente conserva navegação", () => {
+test("H7b.4 clique no botão desabilitado não avança e tabela vigente conserva navegação", () => {
   prepararSemTabela();
   __el("btn-next").__click();
   __el("sticky-next").__click();
