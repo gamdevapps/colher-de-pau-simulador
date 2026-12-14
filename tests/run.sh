@@ -10,9 +10,13 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 awk '/<script>/{f=1;next} /<\/script>/{f=0} f' "$ROOT/index.html" > "$TMP/app.js"
 [ -s "$TMP/app.js" ] || { echo "não achei o <script> do index.html"; exit 2; }
-FILES=${*:-$(ls "$ROOT"/tests/*.test.js)}
+# Arquivos como argumentos posicionais: funciona com espaço no caminho.
+[ $# -gt 0 ] || set -- "$ROOT"/tests/*.test.js
 STATUS=0
-for f in $FILES; do
+RAN=0
+for f in "$@"; do
+  [ -f "$f" ] || { echo "arquivo de teste não encontrado: $f"; STATUS=1; continue; }
+  RAN=$((RAN + 1))
   echo "== $(basename "$f")"
   {
     printf 'globalThis.__STATIC_HTML = readFile(%s).split("<script>")[0];\n' "\"$ROOT/index.html\""
@@ -22,5 +26,8 @@ for f in $FILES; do
   OUT=$("$JSC" "$TMP/bundle.js" 2>&1)
   echo "$OUT"
   echo "$OUT" | grep -q "^RESULTADO: OK" || STATUS=1
+  # Arquivo que não rodou nenhum teste não conta como verde.
+  if echo "$OUT" | grep -q "^RESULTADO: OK (0 ok"; then echo "nenhum teste rodou em $(basename "$f")"; STATUS=1; fi
 done
+[ "$RAN" -gt 0 ] || { echo "nenhum arquivo de teste rodou"; STATUS=1; }
 exit $STATUS
