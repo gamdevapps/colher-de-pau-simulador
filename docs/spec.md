@@ -1,6 +1,6 @@
-# Simulador Colher de Pau · spec v0.4 (14/12/2026)
+# Simulador Colher de Pau · spec v0.5 (14/12/2026)
 
-Autor: Theo (arquiteto). Status: **spec v0.4 (14/12/2026): H1–H5b e H6–H8 com gate PASS da Quinn; H7b e H9 especificadas; M1 definida e pendente de configuração do Umami**. Publicação do lote só com ok do Gustavo. O objetivo é medir o funil; a ferramenta foi escolhida, sem decisão de produto pendente. Mudança de contrato, regra de preço ou desta spec passa pelo Theo.
+Autor: Theo (arquiteto). Status: **spec v0.5 (14/12/2026): H1–H5b e H6–H8 com gate PASS; H9 PASS no gate integrado H5b–H9; H7b FAIL no mobile 375 px e em correção; M1 especificada, bloqueada pela URL do script e website ID do Umami**. Publicação do lote atual não está liberada: a aprovação de Gustavo cobre somente H1–H5b. O objetivo é medir o funil; a ferramenta foi escolhida, sem decisão de produto pendente. Não configurar nem publicar o Umami nesta rodada. Mudança de contrato, regra de preço ou desta spec passa pelo Theo.
 
 ## 1. Contexto e objetivo da fase
 
@@ -79,7 +79,7 @@ Objetivo: estabelecer a linha de base do funil com eventos sem propriedades: `si
 
 Gustavo escolheu Umami, plano grátis e sem cookies, às 09:51. Carregar o tracker somente quando houver configuração válida e desligar o rastreamento automático. O wrapper `registrar(evento: string): void` aceita apenas os nomes da lista, chama `window.umami.track(evento)` sem dados adicionais e não faz nada quando o tracker não está disponível. Registrar cada marco no máximo uma vez por carregamento, usando estado em memória; novo carregamento inicia nova sessão. Sem configuração, nenhuma requisição de analytics é enviada.
 
-A URL do script e o website ID dependem da conta/site Umami e ainda não foram fornecidos. Não inventar nem comitar valores. O código pode ser preparado desativado até esses dados existirem. A ativação e o envio real dependem da configuração e do gate da Quinn; a publicação do lote continua dependendo do ok do Gustavo.
+A URL do script e o website ID dependem da conta/site Umami e ainda não foram fornecidos. Não inventar nem comitar valores. Esta atualização não configura o Umami nem o publica. O código pode ser preparado desativado até esses dados existirem. A ativação e o envio real dependem da configuração e do gate da Quinn; a publicação do lote continua dependendo do ok do Gustavo.
 
 Aviso no rodapé: “Usamos estatísticas de uso sem cookies para entender como o simulador é utilizado.” A frase não afirma que nenhum dado técnico é coletado. A integração limita-se aos eventos listados, sem propriedades ou identificadores próprios, e não cria cookies nem usa `localStorage`.
 
@@ -104,6 +104,8 @@ A integração deve seguir a documentação oficial de [configuração do tracke
 ## 7. Pendências e riscos
 
 Confirmadas pelo Gustavo: P1–P5 em 14/12 às 09:25; às 09:51, P6: confraternização tem duração máxima de 6h (H9, ADR-10); P7: usar Umami grátis e sem cookies (ADR-11); legenda "com música sempre dentro do salão" aprovada. Limite de duração do evento e regra de música são independentes.
+
+Gate integrado H5b–H9: FAIL somente em H7b no viewport móvel de 375 px, porque o aviso fica parcialmente coberto pela barra fixa. A Bia está corrigindo; até novo gate, H7b bloqueia o lote. H9 passou no gate integrado. O ok de publicação já concedido por Gustavo abrange apenas H1–H5b; a ponta atual não está liberada.
 
 Pendência operacional:
 - M1 está bloqueada até configurar o site/conta do Umami e fornecer os parâmetros de integração necessários. A escolha da ferramenta já está feita; não há outra decisão de produto pendente para a M1.

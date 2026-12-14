@@ -1,4 +1,4 @@
-# Tarefas · Simulador Colher de Pau (spec: docs/spec.md v0.3)
+# Tarefas · Simulador Colher de Pau (spec: docs/spec.md v0.5)
 
 Ordem obrigatória: H1 → H2 → H3, branches empilhadas (cada uma sai da anterior). Um commit por tarefa (pode ter commits de teste antes, mas a branch termina verde). Nada de push. Antes de declarar pronto: `sh tests/run.sh` com saída 0, colada no PROGRESS.md.
 
@@ -167,6 +167,8 @@ Critérios de aceite:
 4. Sem CSS novo ou mudança de cor/layout além do necessário para revelar o aviso usando estilos existentes.
 5. `sh tests/run.sh` sai 0 e Quinn confirma os dois tamanhos no navegador.
 
+Estado do gate integrado H5b–H9 (14/12/2026): FAIL no viewport de 375 px (aviso coberto pela barra fixa). Correção por JS (scrollToDateNotice, sem CSS novo) aplicada; aguardando novo gate do Quinn.
+
 ## H9 · Exibir o limite de 6h para confraternização
 
 Origem: Gustavo, 14/12 às 09:51: confraternização tem duração máxima de 6h. Música sem limite de horário, desde que fique na parte interna do salão. ADR-10.
@@ -182,6 +184,8 @@ Critérios de aceite:
 4. A legenda continua "música sempre dentro do salão", sem limite de horário.
 5. `sh tests/run.sh` sai 0.
 
+Estado: PASS no gate integrado H5b–H9 (14/12/2026). O lote segue bloqueado apenas pela correção pendente de H7b.
+
 ## M1 · Medir o funil (bloqueada até configuração do Umami)
 
-Ferramenta decidida por Gustavo: Umami, plano grátis e sem cookies. Bloqueio atual: configurar site/conta e disponibilizar URL do script e site ID. Implementar `registrar(evento)` como no-op sem configuração, eventos e restrições de dados conforme spec seção 5. Não comitar credenciais. Critérios de aceite: sem configuração nenhuma requisição; configurado, eventos enviados uma vez nos marcos corretos; payload sem dados pessoais; nenhum cookie/localStorage; aviso no rodapé; confirmação dos eventos no painel Umami e `sh tests/run.sh` verde. Publicação do lote depende do ok do Gustavo.
+Ferramenta decidida por Gustavo: Umami, plano grátis e sem cookies. Bloqueio atual: URL do script e website ID ainda não fornecidos. Não configurar nem publicar o Umami nesta rodada. Implementar `registrar(evento)` como no-op sem configuração, eventos e restrições de dados conforme spec seção 5. Não comitar credenciais. Critérios de aceite: sem configuração nenhuma requisição; configurado, eventos enviados uma vez nos marcos corretos; payload sem dados pessoais; nenhum cookie/localStorage; aviso no rodapé; confirmação dos eventos no painel Umami e `sh tests/run.sh` verde. Publicação do lote depende do ok do Gustavo.
