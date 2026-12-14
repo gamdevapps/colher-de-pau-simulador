@@ -7,7 +7,7 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
   "projeto": "colher-de-pau-simulador",
   "spec": "docs/spec.md v0.4",
   "base": "e4b3115",
-  "atualizado": "2026-12-14T10:20-03:00",
+  "atualizado": "2026-12-14T10:36-03:00",
   "tarefas": [
     {
       "id": "S0",
@@ -123,9 +123,11 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "id": "H9",
       "titulo": "Exibir limite de 6h para confraternização",
       "dono": "bia",
-      "branch": null,
-      "status": "todo",
-      "origem": "Gustavo confirmou duração máxima de 6h às 09:51; ADR-10"
+      "branch": "fix/H9-limite-6h",
+      "status": "review",
+      "origem": "Gustavo confirmou duração máxima de 6h às 09:51; ADR-10",
+      "commit": "922cc04",
+      "testes": "RED contra base H7b: H9.1 falhou no resumo e H9.2 falhou no WhatsApp (1 ok, 2 falhas). GREEN: H9 3/3, H1 6/6; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 3/3, H8 2/2, H9 3/3."
     },
     {
       "id": "M1",
@@ -194,4 +196,23 @@ Suíte completa `sh tests/run.sh`, saída 0:
 == h7-tabela-2027.test.js: RESULTADO: OK (9 ok, 0 falhas)
 == h7b-aviso-tabela.test.js: RESULTADO: OK (4 ok, 0 falhas)
 == h8-musica.test.js: RESULTADO: OK (2 ok, 0 falhas)
+```
+
+## H9 · saída da verificação (commit de código 922cc04)
+
+RED reproduzido contra a base H7b: `sh tests/run.sh tests/h9-limite-confra.test.js` → H9.1 falhou porque o resumo omitia o limite e H9.2 falhou porque o WhatsApp também o omitia; H9.3 passou.
+GREEN focado: H9 3/3 e H1 6/6.
+Suíte completa `sh tests/run.sh`, saída 0:
+```text
+== calculo-regressao.test.js: RESULTADO: OK (10 ok, 0 falhas)
+== h1-confra-sabado.test.js: RESULTADO: OK (6 ok, 0 falhas)
+== h2-trava-120.test.js: RESULTADO: OK (10 ok, 0 falhas)
+== h3-validade.test.js: RESULTADO: OK (9 ok, 0 falhas)
+== h4-categoria-data.test.js: RESULTADO: OK (9 ok, 0 falhas)
+== h5-motivo-abas.test.js: RESULTADO: OK (3 ok, 0 falhas)
+== h6-garcom-adultos.test.js: RESULTADO: OK (8 ok, 0 falhas)
+== h7-tabela-2027.test.js: RESULTADO: OK (9 ok, 0 falhas)
+== h7b-aviso-tabela.test.js: RESULTADO: OK (3 ok, 0 falhas)
+== h8-musica.test.js: RESULTADO: OK (2 ok, 0 falhas)
+== h9-limite-confra.test.js: RESULTADO: OK (3 ok, 0 falhas)
 ```
