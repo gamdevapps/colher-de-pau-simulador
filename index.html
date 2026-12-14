@@ -484,6 +484,7 @@
     .step-pill:hover {
       color: var(--forest);
     }
+    .step-pill:disabled { opacity: .45; cursor: not-allowed; }
 
     .step-pill:focus-visible {
       outline: 2px solid var(--gold);
@@ -1949,8 +1950,9 @@
       const el = document.getElementById("stepper");
       el.innerHTML = STEPS.map(s => {
         const cls = s.id === state.step ? "active" : (s.id < state.step ? "done" : "");
+        const travada = !podeIrParaEtapa(s.id) ? 'disabled aria-disabled="true"' : "";
         return `
-          <button type="button" class="step-pill ${cls}" data-go-step="${s.id}">
+          <button type="button" class="step-pill ${cls}" data-go-step="${s.id}" ${travada}>
             <span class="step-num">${s.id < state.step ? "✓" : s.id}</span>
             <span class="step-label">${s.title}</span>
           </button>
@@ -1960,6 +1962,7 @@
       el.querySelectorAll("[data-go-step]").forEach(btn => {
         btn.addEventListener("click", () => {
           const target = Number(btn.getAttribute("data-go-step"));
+          if (!podeIrParaEtapa(target)) return;
           state.step = target;
           render();
           scrollToStepTop();
@@ -2001,7 +2004,7 @@
 
       const summaryLeft = `${q.totalGuests} convidados · ${q.hasBuffet ? q.menu.name : "Só locação"}`;
       const summaryRight = q.overCapacity
-        ? "Acima de 120 conv."
+        ? `Acima de ${VENUE_CONFIG.rules.maxGuests} conv.`
         : "Valores no passo 5";
 
       bar.innerHTML = `
@@ -2011,7 +2014,7 @@
         </div>
         <div class="sticky-actions">
           ${state.step > 1 ? `<button type="button" class="btn btn-secondary btn-back-compact" id="sticky-prev">Voltar</button>` : ""}
-          <button type="button" class="btn btn-primary" id="sticky-next" ${q.overCapacity && state.step === 2 ? "disabled" : ""}>${nextLabels[state.step]}</button>
+          <button type="button" class="btn btn-primary" id="sticky-next" ${q.overCapacity && state.step >= 2 ? 'disabled aria-disabled="true"' : ""}>${nextLabels[state.step]}</button>
         </div>
       `;
 
@@ -2024,6 +2027,7 @@
 
       const sNext = document.getElementById("sticky-next");
       if (sNext) sNext.addEventListener("click", () => {
+        if (!podeIrParaEtapa(Math.min(5, state.step + 1))) return;
         state.step = Math.min(5, state.step + 1);
         render();
         scrollToStepTop();
@@ -2185,7 +2189,7 @@
 
         <div class="nav-footer">
           <button type="button" class="btn btn-secondary" id="btn-prev">Voltar</button>
-          <button type="button" class="btn btn-primary" id="btn-next" ${q.overCapacity ? "disabled" : ""}>Escolher cardápio</button>
+          <button type="button" class="btn btn-primary" id="btn-next" ${q.overCapacity ? 'disabled aria-disabled="true"' : ""}>Escolher cardápio</button>
         </div>
       `;
     }
@@ -2644,13 +2648,25 @@
 
       const btnNext = document.getElementById("btn-next");
       if (btnNext) btnNext.addEventListener("click", () => {
+        if (!podeIrParaEtapa(Math.min(5, state.step + 1))) return;
         state.step = Math.min(5, state.step + 1);
         render();
         scrollToStepTop();
       });
     }
 
+    // H2 · trava de lotação (spec seção 3). Acima de rules.maxGuests, nenhuma etapa a partir da 3 é alcançável.
+    function podeIrParaEtapa(alvo) {
+      if (alvo >= 3 && computeQuote().overCapacity) return false;
+      return true;
+    }
+
+    function normalizarEstado() {
+      if (state.step >= 3 && computeQuote().overCapacity) state.step = 2;
+    }
+
     function render() {
+      normalizarEstado();
       renderStepper();
       const container = document.getElementById("step-container");
       if (state.step === 1) container.innerHTML = renderStep1();
