@@ -1,6 +1,6 @@
-# Simulador Colher de Pau · spec v0.1 (14/12/2026)
+# Simulador Colher de Pau · spec v0.2 (14/12/2026)
 
-Autor: Theo (arquiteto). Status: **H1–H3 decididos e liberados**; fase "medir o funil" **aguardando decisão do Gustavo** (ferramenta e custo). Mudança de contrato, de regra de preço ou desta spec passa pelo Theo.
+Autor: Theo (arquiteto). Status: **H1–H3 com gate PASS da Quinn (09:01); H4 e H5 liberados (v0.2, 09:20)**, publicação só depois de H4; fase "medir o funil" **aguardando decisão do Gustavo** (ferramenta e custo). Mudança de contrato, de regra de preço ou desta spec passa pelo Theo.
 
 ## 1. Contexto e objetivo da fase
 
@@ -33,6 +33,7 @@ O `index.html` continua com `VENUE_CONFIG` (dados), `state` (estado), `computeQu
 | `relogio.hoje(): string` | H3 | Data local `"AAAA-MM-DD"`. Objeto `const relogio = { hoje: () => ... }` para os testes trocarem (`relogio.hoje = () => "2027-01-01"`). |
 | `periodosDisponiveis(): Period[]` | H3 | `VENUE_CONFIG.periods` sem os que têm `validaAte < relogio.hoje()`. Sem `validaAte` = sem vencimento. |
 | `periodoDaData(iso: string): string` | H3 | Id do primeiro período disponível com `validaAte >= iso`; se nenhum, o primeiro disponível sem `validaAte`. |
+| `modalidadePelaData(categoryId: string, iso: string): string \| null` | H4 | Sábado (`getDay() === 6` na data local) → `mini-sabado` / `confra-sabado`; outro dia → `mini-semana-dom` / `confra-semana`; outra categoria, `iso` vazio ou inválido → `null`. Usada pelo listener de data e pelo de categoria. Não decide o período 2026 (isso continua em `promo2026ModalityId`). |
 
 Dados novos em `VENUE_CONFIG.periods`: na 2026, `validaAte: "2026-12-31"` e `rotuloValidade: "Promoção Especial 2026"`; na 2027, `rotuloValidade: "Tabela Oficial 2027"` e **sem** `validaAte` (ver P4). O texto de validade do resumo passa a ser montado: `"Valores oficiais atualizados (" + rótulos dos disponíveis unidos por " e " + ")."` Hoje ele sai idêntico ao atual.
 
@@ -66,6 +67,8 @@ Fontes: [plausible.io (preços)](https://plausible.io/#pricing), [goatcounter.co
 - ADR-2 Testes no JavaScriptCore com DOM mínimo próprio. Descartados: Node/jsdom (não há Node no Mac e não instalamos nada) e só teste manual (não dá regressão).
 - ADR-3 Trava de lotação em dois níveis: UI desabilitada **e** guarda no estado (`podeIrParaEtapa` + `normalizarEstado`). Descartado: só desabilitar as abas (qualquer caminho novo reabriria o bug).
 - ADR-4 `validaAte` por período, comparado como texto ISO na data local. Descartado: comparar `Date` com fuso (erro de um dia perto da meia-noite).
+- ADR-6 (14/12, v0.2) Modalidade derivada da data numa função só, `modalidadePelaData(categoryId, iso) → string | null`, usada ao trocar a data **e** ao trocar a categoria (H4). Descartado: recalcular a modalidade dentro de `normalizarEstado()` a cada render (apagaria a escolha manual de modalidade) e só remendar o listener de categoria (duas cópias da regra de sábado).
+- ADR-7 (14/12, v0.2) Motivo do bloqueio das abas só por `title` + `aria-describedby` apontando o aviso existente (H5). Descartado: texto visível novo no desktop (mudança visual sem protótipo aprovado; o aviso da etapa 2 já explica).
 - ADR-5 Branches locais empilhadas `fix/H1…` → `fix/H2…` → `fix/H3…` sobre `chore/setup-fabrica`, porque as três mexem no mesmo arquivo. Merge em `main` e push só com ok do Gustavo.
 
 ## 7. Pendências (perguntas abertas, comportamento atual mantido)

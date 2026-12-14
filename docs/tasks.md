@@ -53,6 +53,40 @@ Critérios de aceite (todos com `relogio.hoje` fixado no teste):
 
 ---
 
+## H4 · Trocar de categoria respeita a data já escolhida (bloqueia publicação)
+
+Origem: gate da Quinn (14/12, 09:01). Com data de sábado já escolhida, clicar em Confraternização (ou Mini Wedding) zera a modalidade para a primeira da lista (dia útil). Bug anterior aos hotfixes, mas H1 só fica correto nos dois sentidos com esta tarefa.
+
+Branch `fix/H4-categoria-respeita-data` (de `chore/run-sh-espacos`, que tem o `run.sh` corrigido e esta tarefa). Arquivos: `index.html`, `tests/h4-categoria-data.test.js`.
+
+Mudança: extrair `modalidadePelaData(categoryId, iso)` (contrato na spec, seção 3) com a regra que hoje está no listener de `#input-date` (mini-wedding e confra-social; outras categorias → `null`). O listener de data passa a usá-la. O listener de `[data-cat]` faz `state.modalityId = modalidadePelaData(cat.id, dataValida) || cat.modalities[0].id`, em que `dataValida` é `state.eventDate` só se houver data e "Ainda estou definindo a data" estiver desmarcado. Escolha manual de modalidade (`[data-mod]`) continua valendo até a próxima troca de data ou de categoria (comportamento atual).
+
+Critérios de aceite (com `relogio.hoje` fixado em `2026-12-14`):
+1. Data `2027-01-16` (sábado) com categoria `casamento`; depois clicar em `confra-social` → `state.modalityId === "confra-sabado"` e `computeQuote().baseRental === 2250`.
+2. Mesma ordem com `2027-01-18` (segunda) → `confra-semana`, `baseRental === 1500`.
+3. Data `2027-01-16`, clicar em `mini-wedding` → `mini-sabado`; depois em `casamento` → `casamento-completo`; depois em `confra-social` → `confra-sabado`.
+4. "Ainda estou definindo a data" marcado (com ou sem data digitada antes) e clicar em `confra-social` → `confra-semana` (primeira da lista, comportamento atual).
+5. Data passada recusada (H3) e clicar em `confra-social` → `confra-semana`.
+6. Período 2026 (data `2026-12-19`): clicar em `confra-social` não muda `promo2026ModalityId` (`2026-sabado`).
+7. No navegador (Quinn, 375 e 1440 px): data de sábado primeiro, categoria depois → etapa 5 mostra "Taxa de locação base" `R$ 2.250,00`.
+8. `sh tests/run.sh` sai 0, com regressão, H1, H2 e H3 verdes.
+
+## H5 · Motivo do bloqueio nas abas desabilitadas (acessibilidade, sem mudança visual)
+
+Origem: gate da Quinn. Em 1440 px, com mais de 120 pessoas, as abas 3–5 ficam apagadas sem dizer por quê. Decisão do Theo: **nenhum texto visível novo** (o aviso "Capacidade máxima excedida" já aparece na etapa 2, que é onde a pessoa fica presa); só o motivo programático.
+
+Branch `fix/H5-motivo-abas` (de `fix/H4-categoria-respeita-data`). Arquivos: `index.html`, `tests/h5-motivo-abas.test.js`.
+
+Mudança: o aviso de lotação da etapa 2 ganha `id="aviso-lotacao"`; abas desabilitadas por lotação ganham `title="Acima de ${rules.maxGuests} pessoas: reduza a lista na etapa 2"` e `aria-describedby="aviso-lotacao"`. Habilitadas não têm nenhum dos dois.
+
+Critérios de aceite:
+1. 125 pessoas, etapa 2: abas 3–5 têm `title` com o número vindo de `rules.maxGuests` e `aria-describedby="aviso-lotacao"`; existe elemento `#aviso-lotacao` na página.
+2. 120 pessoas: nenhuma aba tem `aria-describedby` nem `title` de lotação; `#aviso-lotacao` não existe.
+3. Sem mudança de CSS nem de texto visível (`git diff` de H5 sem alteração em `<style>`).
+4. `sh tests/run.sh` sai 0.
+
+---
+
 ## M1 · Medir o funil (bloqueada: aguarda P7)
 
 Só depois de o Gustavo escolher a ferramenta. Esboço: `registrar(evento)` no-op sem configuração; eventos da spec, seção 5; nenhum dado digitado pelo usuário vai junto; linha de privacidade no rodapé. Critérios de aceite serão fechados com a ferramenta escolhida.
