@@ -5,9 +5,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
 ```json
 {
   "projeto": "colher-de-pau-simulador",
-  "spec": "docs/spec.md v0.3",
+  "spec": "docs/spec.md v0.4",
   "base": "e4b3115",
-  "atualizado": "2026-12-14T10:30-03:00",
+  "atualizado": "2026-12-14T10:20-03:00",
   "tarefas": [
     {
       "id": "S0",
@@ -82,9 +82,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Garçom extra conta só adultos",
       "dono": "bia",
       "branch": "fix/H6-garcom-so-adultos",
-      "status": "review",
+      "status": "done",
       "commit": "32d476e",
-      "gate": null,
+      "gate": "PASS Quinn, 14/12 09:33",
       "testes": "RED: tests/h6-garcom-adultos.test.js 6 falhas de 8 (H6.1b e H6.6 já passavam); calculo-regressao E e G falharam (garçons 4 e 1, esperado 3 e 0). GREEN: run.sh saiu 0 (regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8)",
       "bloqueia_publicacao": true
     },
@@ -93,9 +93,9 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Tabela 2027 só para 2027 (data posterior: consulte a Colher de Pau)",
       "dono": "bia",
       "branch": "fix/H7-tabela-2027",
-      "status": "review",
+      "status": "done",
       "commit": "d3b4d49",
-      "gate": null,
+      "gate": "PASS Quinn, 14/12 09:33",
       "testes": "RED (commit c3a2793): 9 falhas de 9 (dataMaxima inexistente; dateError ainda booleano; 2028 calculava com período 2027). GREEN: run.sh saiu 0 com H7 9/9 e todos os anteriores verdes",
       "bloqueia_publicacao": true
     },
@@ -104,25 +104,43 @@ Fonte da verdade do andamento. Status: `todo`, `doing`, `review` (aguardando gat
       "titulo": "Música sem limite de horário (galeria)",
       "dono": "bia",
       "branch": "fix/H8-musica-salao",
-      "status": "review",
+      "status": "done",
       "commit": "a449a99",
-      "gate": null,
+      "gate": "PASS Quinn, 14/12 09:33",
       "testes": "RED (commit e22b3f0): 2 falhas de 2 ('02h00' e legenda antiga). GREEN: run.sh saiu 0 com H8 2/2; git diff do index.html de H8 muda uma linha"
     },
     {
+      "id": "H7b",
+      "titulo": "Aviso de data sem tabela visível e botão bloqueado com motivo",
+      "dono": "bia",
+      "branch": "fix/H7b-aviso-tabela",
+      "status": "review",
+      "commit": "fac4c20",
+      "origem": "observações do gate Quinn H6-H8; bloqueia publicação",
+      "testes": "RED: H7b.1 falhou: aviso não estava no início do conteúdo, antes do campo de data. GREEN: H7b 3/3; suíte completa: regressão 10/10, H1 6/6, H2 10/10, H3 9/9, H4 9/9, H5 3/3, H6 8/8, H7 9/9, H7b 3/3, H8 2/2."
+    },
+    {
+      "id": "H9",
+      "titulo": "Exibir limite de 6h para confraternização",
+      "dono": "bia",
+      "branch": null,
+      "status": "todo",
+      "origem": "Gustavo confirmou duração máxima de 6h às 09:51; ADR-10"
+    },
+    {
       "id": "M1",
-      "titulo": "Medir o funil",
+      "titulo": "Medir o funil com Umami",
       "dono": null,
       "branch": null,
       "status": "blocked",
-      "bloqueio": "Gustavo escolher ferramenta e custo (spec P7)"
+      "bloqueio": "Configurar site/conta Umami e obter URL do script e site ID; ferramenta decidida por Gustavo: plano grátis, sem cookies"
     }
   ],
-  "pendencias_gustavo": [
-    "P6",
-    "P7"
+  "pendencias_gustavo": [],
+  "pendencias_operacionais": [
+    "M1: configurar Umami e fornecer URL do script e site ID; não iniciar instrumentação até então"
   ],
-  "regras_confirmadas": "P1-P5 respondidas pelo Gustavo em 14/12 09:25 (spec seção 7)",
+  "regras_confirmadas": "P1-P5 respondidas às 09:25; P6 (limite de 6h para confraternização) e P7 (Umami grátis sem cookies) respondidas às 09:51; spec v0.4 seções 2, 5 e 7; ADR-10 e ADR-11",
   "skills_lidas_bia": {
     "data": "2026-12-14",
     "lidas_integralmente": [
@@ -158,4 +176,22 @@ RESULTADO: OK (8 ok, 0 falhas)
 RESULTADO: OK (9 ok, 0 falhas)
 == h8-musica.test.js
 RESULTADO: OK (2 ok, 0 falhas)
+```
+
+## H7b · saída da verificação (commit de código fac4c20)
+
+RED: `sh tests/run.sh tests/h7b-aviso-tabela.test.js` falhou com 1 erro esperado: aviso não estava antes do campo de data; o caso de clique passava porque a guarda de H7 já impedia o avanço.
+GREEN: teste focado: `RESULTADO: OK (3 ok, 0 falhas)`.
+Suíte completa `sh tests/run.sh`, saída 0:
+```text
+== calculo-regressao.test.js: RESULTADO: OK (10 ok, 0 falhas)
+== h1-confra-sabado.test.js: RESULTADO: OK (6 ok, 0 falhas)
+== h2-trava-120.test.js: RESULTADO: OK (10 ok, 0 falhas)
+== h3-validade.test.js: RESULTADO: OK (9 ok, 0 falhas)
+== h4-categoria-data.test.js: RESULTADO: OK (9 ok, 0 falhas)
+== h5-motivo-abas.test.js: RESULTADO: OK (3 ok, 0 falhas)
+== h6-garcom-adultos.test.js: RESULTADO: OK (8 ok, 0 falhas)
+== h7-tabela-2027.test.js: RESULTADO: OK (9 ok, 0 falhas)
+== h7b-aviso-tabela.test.js: RESULTADO: OK (3 ok, 0 falhas)
+== h8-musica.test.js: RESULTADO: OK (2 ok, 0 falhas)
 ```
