@@ -538,13 +538,17 @@
     .stepper-mobile-top { padding: 2px 0 0; }
     .stepper-mobile-top .smt-name { font-size: 14.5px; font-weight: 700; color: var(--forest-dark, var(--forest)); }
     .stepper-mobile-top .smt-of { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); white-space: nowrap; }
-    .seg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .seg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; position: relative; }
     .seg {
       appearance: none; border: 0; background: transparent; padding: 0;
-      min-height: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px;
+      /* Área de toque 44px (WCAG 2.5.5/HIG): a caixa cresce 6px p/ cima e p/ baixo com margem negativa; a linha segue com 32px */
+      min-height: 44px; margin-block: -6px; padding-bottom: 6px;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 5px;
       font-family: inherit; font-size: 11px; font-weight: 700; color: var(--text-muted);
-      cursor: pointer; text-align: left;
+      cursor: pointer; text-align: left; position: relative;
     }
+    /* Área de toque ≥44px: a barra continua fina e a altura da barra de etapas não muda */
+    .seg::before { content: ""; position: absolute; top: -6px; bottom: -6px; left: -3px; right: -3px; }
     .seg-bar { display: block; height: 5px; border-radius: 999px; background: var(--cream-muted); transition: background .2s ease; }
     .seg.done .seg-bar { background: var(--gold); }
     .seg.active .seg-bar { background: var(--coral); }
