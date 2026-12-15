@@ -1,6 +1,6 @@
-# Simulador Colher de Pau · spec v0.5 (14/12/2026)
+# Simulador Colher de Pau · spec v0.6 (15/12/2026)
 
-Autor: Theo (arquiteto). Status: **spec v0.5 (14/12/2026): H1–H5b e H6–H8 com gate PASS; H9 PASS no gate integrado H5b–H9; H7b PASS no gate visual (14/12 16:28); H7c (rolar até o aviso) aberta e não bloqueante; M1 especificada, bloqueada pela URL do script e website ID do Umami**. Publicação do lote atual não está liberada: a aprovação de Gustavo cobre somente H1–H5b. O objetivo é medir o funil; a ferramenta foi escolhida, sem decisão de produto pendente. Não configurar nem publicar o Umami nesta rodada. Mudança de contrato, regra de preço ou desta spec passa pelo Theo.
+Autor: Theo (arquiteto). Status: **spec v0.6 (15/12/2026): H1–H5b e H6–H8 com gate PASS; H9 PASS no gate integrado H5b–H9; H7b PASS no gate visual (14/12 16:28); H7c (rolar até o aviso) aberta e não bloqueante; M1 especificada e desbloqueada (15/12: Gustavo criou o site no Umami Cloud; ver seção 5)**. Publicação do lote atual não está liberada: a aprovação de Gustavo cobre somente H1–H5b. O objetivo é medir o funil; a ferramenta foi escolhida, sem decisão de produto pendente. Ligar o Umami só na branch da M1; publicar só com ok do Gustavo. Mudança de contrato, regra de preço ou desta spec passa pelo Theo.
 
 ## 1. Contexto e objetivo da fase
 
@@ -73,19 +73,38 @@ paths: {}
 - Gate (Quinn): casos independentes derivados de `docs/tasks.md`; navegador em 375 px e 1440 px para H1–H5b, H7 e H7b; teclado e acessibilidade conforme os critérios. O que exige aparelho físico fica registrado, não aprovado.
 - M1 só pode passar com configuração de teste Umami disponível: verificar rede, payload sem propriedades, ausência de cookies/storage e chegada dos eventos ao painel. Sem configuração, validar o caminho no-op.
 
-## 5. Medir o funil (decisão do Gustavo; M1 depende de configuração)
+## 5. Medir o funil (decisão do Gustavo; M1 desbloqueada em 15/12/2026)
 
-Objetivo: estabelecer a linha de base do funil com eventos sem propriedades: `simulador-abriu`, `simulador-configurou`, `simulador-resumo`, `whatsapp-orcamento`, `whatsapp-visita` e `copiar-resumo`. Não enviar nome, data, telefone, quantidade de convidados, preços ou conteúdo digitado. `simulador-configurou` ocorre quando a categoria está escolhida e a pessoa escolheu uma data ou marcou “Ainda estou definindo a data”. `simulador-resumo` ocorre ao entrar na etapa 5; os eventos de WhatsApp correspondem ao clique no botão de orçamento ou visita; `copiar-resumo` ocorre apenas após a cópia funcionar. A trava de 120 pessoas fica fora do funil inicial.
+Objetivo: estabelecer a linha de base do funil com eventos sem propriedades. Lista final (10 eventos, 15/12/2026), cada um no máximo uma vez por carregamento:
 
-Gustavo escolheu Umami, plano grátis e sem cookies, às 09:51. Carregar o tracker somente quando houver configuração válida e desligar o rastreamento automático. O wrapper `registrar(evento: string): void` aceita apenas os nomes da lista, chama `window.umami.track(evento)` sem dados adicionais e não faz nada quando o tracker não está disponível. Registrar cada marco no máximo uma vez por carregamento, usando estado em memória; novo carregamento inicia nova sessão. Sem configuração, nenhuma requisição de analytics é enviada.
+| Evento | Marco |
+|---|---|
+| `simulador-abriu` | página carregada e primeira etapa renderizada (etapa 1) |
+| `simulador-configurou` | categoria escolhida e (data escolhida ou “Ainda estou definindo a data” marcada) |
+| `etapa-2` | primeira entrada na etapa 2 (convidados) |
+| `etapa-3` | primeira entrada na etapa 3 |
+| `etapa-4` | primeira entrada na etapa 4 |
+| `simulador-resumo` | primeira entrada na etapa 5 (resumo) |
+| `copiar-resumo` | só depois de a cópia funcionar |
+| `whatsapp-orcamento` | clique no botão de orçamento (`wa.me`) |
+| `whatsapp-visita` | clique no botão de visita (`wa.me`) |
+| `data-sem-tabela` | o aviso “Ainda não temos tabela de preços para essa data” é exibido (mede demanda além da última tabela) |
 
-A URL do script e o website ID dependem da conta/site Umami e ainda não foram fornecidos. Não inventar nem comitar valores. Esta atualização não configura o Umami nem o publica. O código pode ser preparado desativado até esses dados existirem. A ativação e o envio real dependem da configuração e do gate da Quinn; a publicação do lote continua dependendo do ok do Gustavo.
+Não enviar nome, data, telefone, quantidade de convidados, preços ou conteúdo digitado; o evento `data-sem-tabela` não leva a data recusada. A trava de 120 pessoas e o aviso de data no passado ficam fora do funil inicial. Entrar de novo numa etapa (Voltar/Avançar) não repete o evento.
+
+Gustavo escolheu Umami, plano grátis e sem cookies, às 09:51. Configuração fornecida por ele em 15/12/2026 às 02:27 (valores públicos, não são segredo; podem ir no código): script `https://cloud.umami.is/script.js`, website ID `0996d61c-ed09-4ad3-869f-5e5193676f05`, domínio `colher-de-pau-simulador.netlify.app`.
+
+Carregamento: uma constante de configuração no `index.html` (`ANALYTICS = { scriptUrl, websiteId }`). O simulador injeta o `<script defer>` só quando a URL é `https://cloud.umami.is/script.js` e o ID tem formato UUID; senão, nenhuma requisição é enviada e o orçamento segue normal. Atributos do script: `data-auto-track="false"` (sem pageview nem eventos automáticos por atributo), `data-do-not-track="true"` (respeita o DNT do navegador), `data-exclude-search="true"`, `data-exclude-hash="true"` e `data-domains="colher-de-pau-simulador.netlify.app"` (localhost e previews não poluem a linha de base). Sem `data-tag`, sem `data-before-send` e sem `identify`. O payload padrão do Umami (URL sem query/hash, título, idioma, tela, referrer) é inerente ao tracker e aceito; o que fica proibido é qualquer `data` extra.
+
+Wrapper `registrar(evento: string): void`: aceita só os nomes da tabela; chama `window.umami.track(evento)` sem segundo argumento. Como o script é `defer` e o tracker pode chegar depois do primeiro evento, o wrapper guarda os eventos numa fila em memória (máx. 20), esvazia no `load` do script e descarta no `error` ou se o tracker não existir. Marca um evento como registrado ao enfileirar (estado em memória, nada em storage); novo carregamento inicia nova sessão. Falha, bloqueio por extensão ou exceção do tracker nunca interrompem orçamento, WhatsApp ou cópia (try/catch em volta de cada chamada).
+
+Pontos verificados em 15/12/2026 no script real de `cloud.umami.is` (9,5 KB): ele só lê `localStorage["umami.disabled"]` (opt-out), não grava em `localStorage`, `sessionStorage` nem `document.cookie`; expõe `window.umami.track`; aceita `data-auto-track`, `data-do-not-track`, `data-exclude-search`, `data-exclude-hash` e `data-domains`. Não li a documentação linha a linha nem testei envio real: a chegada ao painel é conferida pela Quinn depois da publicação (critério abaixo). Gustavo ainda não autorizou publicar; o gate da Quinn vem antes.
 
 Aviso no rodapé: “Usamos estatísticas de uso sem cookies para entender como o simulador é utilizado.” A frase não afirma que nenhum dado técnico é coletado. A integração limita-se aos eventos listados, sem propriedades ou identificadores próprios, e não cria cookies nem usa `localStorage`.
 
 Exceção conhecida (15/12/2026, achado da Quinn na produção): o site está no plano grátis do Netlify, que injeta na borda o script `/.netlify/scripts/hud` (selo "Powered by Netlify"). Esse script grava `localStorage["nl-hud:public:v1"]` (`mini` ou `hidden:<epoch>`) quando o visitante interage com o selo. Não é código do simulador, não carrega dado do visitante e não cria cookies, então a frase do rodapé continua verdadeira. A regra "sem `localStorage`" vale para o código do simulador e do Umami, e o teste ignora exatamente essa chave. Qualquer outra chave de `localStorage`, `sessionStorage` ou cookie reprova. Não tentar esconder o selo por CSS/JS: o termo do plano grátis o inclui. Remover o selo exige plano pago, que é decisão do Gustavo e fica fora da M1.
 
-Critérios verificáveis de M1: sem configuração, nenhum pedido de analytics e o orçamento segue funcionando; com configuração, cada evento ocorre uma vez no marco definido; payloads contêm só o nome do evento; nenhuma data, nome, telefone, preço ou entrada do formulário é enviada; a integração não cria cookies nem `localStorage`, com a única exceção de `nl-hud:public:v1`, do selo do Netlify (testar o selo sem interagir e depois minimizando-o: só essa chave pode aparecer); o aviso aparece; falha ou bloqueio do tracker não impede orçamento, WhatsApp ou cópia; Quinn confirma eventos no painel e roda `sh tests/run.sh`.
+Critérios verificáveis de M1: (1) com `ANALYTICS` vazio ou inválido, nenhum pedido de analytics e o orçamento funciona; (2) configurado, cada um dos 10 eventos sai uma vez, no marco da tabela, na ordem do funil, mesmo percorrendo as etapas de ida e volta; (3) a chamada é `umami.track(nome)` sem `data`, e nenhuma data, nome, telefone, preço, quantidade ou texto digitado aparece em qualquer requisição ao Umami (inspecionar corpo das requisições); (4) a integração não cria cookies nem `localStorage`/`sessionStorage`, com a única exceção de `nl-hud:public:v1`, do selo do Netlify (testar o selo sem interagir e depois minimizando-o: só essa chave pode aparecer); (5) o aviso do rodapé aparece; (6) com o script bloqueado ou com `window.umami.track` lançando erro, orçamento, WhatsApp e cópia continuam funcionando; (7) `sh tests/run.sh` verde, incluindo teste de regra de storage e de lista fechada de eventos. Pré-publicação, a Quinn confere (1)–(7) com o tracker simulado ou interceptado na rede. Pós-publicação (com ok do Gustavo), a Quinn confirma no painel do Umami, no site real, que os eventos chegam; testes locais não contam, porque `data-domains` os bloqueia.
 
 A integração deve seguir a documentação oficial de [configuração do tracker](https://docs.umami.is/docs/tracker-configuration) e [eventos customizados](https://docs.umami.is/docs/track-events). A documentação atual identifica eventos customizados desde Umami 2.0; não fixar versão de script hospedado.
 
@@ -101,6 +120,7 @@ A integração deve seguir a documentação oficial de [configuração do tracke
 - ADR-9 (14/12, v0.3) Tabela 2027 só para 2027: `validaAte: "2027-12-31"` na própria tabela, `max` do campo de data vindo de `dataMaxima()`, e data posterior recusada com "consulte a Colher de Pau" e link de WhatsApp, sem calcular. Descartados: só pôr `max="2027-12-31"` fixo no HTML (o teto ficaria fora dos dados e não acompanharia uma Tabela 2028), e calcular 2028 com preço de 2027 e aviso "sujeito a reajuste" (o Gustavo disse que a tabela não vale para 2028; orçamento com preço errado é o que estamos corrigindo). Consequência: a partir de 01/01/2028 sem tabela nova, o simulador não calcula nada (mostra "tabela em atualização"). Risco R-1.
 - ADR-10 (14/12, v0.4) Duração máxima de 6h permanece para `confra-social`, conforme confirmação do Gustavo às 09:51; a música segue sem limite de horário, desde que dentro do salão. Corrigir o seletor de categoria que deixou o aviso de 6h inativo. Alternativa descartada: remover o aviso por interpretar a regra de música como limite do evento; Gustavo confirmou que são regras distintas.
 - ADR-11 (14/12, v0.4) Usar Umami (grátis e sem cookies) para medir o funil, conforme Gustavo às 09:51. Manter M1 bloqueada até configuração do site/conta e definição dos parâmetros operacionais; não comitar segredos nem dados pessoais. Alternativas descartadas: GoatCounter e Plausible, pois a ferramenta foi escolhida pelo Gustavo; Netlify Analytics, por não medir eventos de etapa e conversão.
+- ADR-12 (15/12, v0.6) Eventos da M1: 10 nomes fixos (etapas 2–4 como `etapa-N`, mais `data-sem-tabela`), fila em memória até o tracker carregar, `data-domains` restrito ao domínio de produção, `data-do-not-track` ligado. Alternativas descartadas: pageview automático (envia navegação desnecessária e duplica `simulador-abriu`); eventos com propriedades como categoria ou faixa de convidados (aumenta risco de dado pessoal e não é preciso para a linha de base; reavaliar depois com decisão do Gustavo); chamar `umami.track` sem fila (perde `simulador-abriu` porque o script é `defer`).
 - ADR-5 Branches locais empilhadas `fix/H1…` → `fix/H2…` → `fix/H3…` sobre `chore/setup-fabrica`, porque as três mexem no mesmo arquivo. Merge em `main` e push só com ok do Gustavo.
 
 ## 7. Pendências e riscos
@@ -111,7 +131,7 @@ Gate integrado H5b–H9: o único FAIL era H7b em 375 px (aviso coberto pela bar
 
 Pendência operacional:
 - Selo do Netlify (plano grátis) grava `localStorage` próprio; tratado como exceção na M1, sem decisão pendente. Remover o selo é plano pago, só com decisão do Gustavo.
-- M1 está bloqueada até configurar o site/conta do Umami e fornecer os parâmetros de integração necessários. A escolha da ferramenta já está feita; não há outra decisão de produto pendente para a M1.
+- M1 desbloqueada em 15/12/2026 (site criado no Umami Cloud). Falta implementar (Bia), passar no gate pré-publicação (Quinn) e, só com ok do Gustavo, publicar e conferir no painel.
 
 Riscos:
 - R-1 A Tabela 2028 precisa entrar em `VENUE_CONFIG.periods` antes de 01/01/2028; sem ela o simulador para de calcular (ADR-9). Na prática bem antes: quem planeja um casamento de 2028 em meados de 2027 já cai em "consulte". Sugestão: lembrete para o Gustavo em 01/09/2027 pedir a tabela à Colher de Pau.
