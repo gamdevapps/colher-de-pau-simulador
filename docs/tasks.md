@@ -203,6 +203,8 @@ Critérios de aceite:
 
 Estado: PASS no gate integrado H5b–H9 (14/12/2026). Com H7b em PASS, o lote H1–H9 não tem mais bloqueio técnico; a publicação segue dependendo do ok do Gustavo.
 
-## M1 · Medir o funil (bloqueada até configuração do Umami)
+## M1 · Medir o funil (desbloqueada em 15/12/2026)
 
-Ferramenta decidida por Gustavo: Umami, plano grátis e sem cookies. Bloqueio atual: URL do script e website ID ainda não fornecidos. Não configurar nem publicar o Umami nesta rodada. Implementar `registrar(evento)` como no-op sem configuração, eventos e restrições de dados conforme spec seção 5. Não comitar credenciais. Critérios de aceite: sem configuração nenhuma requisição; configurado, eventos enviados uma vez nos marcos corretos; payload sem dados pessoais; nenhum cookie/localStorage do simulador ou do Umami (exceção: `nl-hud:public:v1`, do selo do Netlify, spec seção 5); aviso no rodapé; confirmação dos eventos no painel Umami e `sh tests/run.sh` verde. Publicação do lote depende do ok do Gustavo.
+Ferramenta decidida por Gustavo: Umami, plano grátis e sem cookies. Configuração fornecida por ele: script `https://cloud.umami.is/script.js`, website ID `0996d61c-ed09-4ad3-869f-5e5193676f05` (públicos; podem ir no código), domínio `colher-de-pau-simulador.netlify.app`. Implementar conforme spec seção 5 (v0.6): constante `ANALYTICS`, injeção do script com os atributos listados, `registrar(evento)` com fila em memória e os 10 eventos da tabela, aviso no rodapé. Sem push na main e sem deploy: Quinn faz o gate; publicar só com ok do Gustavo.
+
+Critérios de aceite (verificáveis): os sete da spec seção 5 (config vazia sem requisição; 10 eventos uma vez cada no marco certo; só o nome do evento, sem `data`; nenhum cookie/storage além de `nl-hud:public:v1`; aviso no rodapé; falha do tracker não quebra o orçamento; `sh tests/run.sh` verde com testes de storage e da lista fechada). Pós-publicação: Quinn confirma os eventos no painel do Umami no site real.
