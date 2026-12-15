@@ -1,5 +1,5 @@
 // M1 · Medir o funil com Umami (docs/spec.md seção 5; docs/tasks.md, M1).
-const EVENTOS = ["simulador-abriu", "simulador-configurou", "simulador-resumo", "whatsapp-orcamento", "whatsapp-visita", "copiar-resumo"];
+const EVENTOS = ["simulador-abriu", "simulador-configurou", "etapa-2", "etapa-3", "etapa-4", "simulador-resumo", "copiar-resumo", "whatsapp-orcamento", "whatsapp-visita", "data-sem-tabela"];
 function novoTracker() {
   const chamadas = [];
   window.umami = { track: function () { chamadas.push(Array.prototype.slice.call(arguments)); } };
@@ -29,11 +29,15 @@ test("M1.2 configurado: um único script, defer, sem rastreio automático, com o
   eq(s.getAttribute("src"), "https://cloud.umami.is/script.js");
   eq(s.getAttribute("data-website-id"), "0996d61c-ed09-4ad3-869f-5e5193676f05");
   eq(s.getAttribute("data-auto-track"), "false");
+  eq(s.getAttribute("data-do-not-track"), "true");
+  eq(s.getAttribute("data-exclude-search"), "true");
+  eq(s.getAttribute("data-exclude-hash"), "true");
+  eq(s.getAttribute("data-domains"), "colher-de-pau-simulador.netlify.app");
   ok(s.defer === true || s.getAttribute("defer") !== null, "sem defer");
   limpa();
 });
 
-test("M1.3 só aceita os 6 nomes da lista; cada um é enviado uma vez, sem propriedades", () => {
+test("M1.3 só aceita os 10 nomes da lista; cada um é enviado uma vez, sem propriedades", () => {
   limpa();
   analytics.iniciar();
   const c = novoTracker();
@@ -42,7 +46,7 @@ test("M1.3 só aceita os 6 nomes da lista; cada um é enviado uma vez, sem propr
   registrar("nome do cliente");
   eq(c.length, 0, "nome fora da lista foi enviado");
   EVENTOS.forEach(e => { registrar(e); registrar(e); });
-  eq(c.length, 6, "esperava 6 envios");
+  eq(c.length, 10, "esperava 10 envios");
   c.forEach((args, i) => { eq(args.length, 1, "payload com propriedades"); eq(args[0], EVENTOS[i]); });
   limpa();
 });
@@ -141,4 +145,55 @@ test("M1.11 rodapé traz o aviso de estatísticas sem cookies", () => {
 test("M1.12 não há credencial: só URL do script e website ID públicos", () => {
   const cfg = JSON.stringify(analytics.config);
   ok(!/key|token|secret|senha/i.test(cfg), "campo suspeito na config");
+});
+
+test("M1.13 URL diferente da esperada ou ID inválido: zero requisição", () => {
+  limpa();
+  const g = analytics.config;
+  analytics.config = { scriptUrl: "https://example.com/script.js", websiteId: g.websiteId };
+  analytics.iniciar();
+  analytics.config = { scriptUrl: g.scriptUrl, websiteId: "nao-e-uuid" };
+  analytics.iniciar();
+  eq(__scriptsAnexados.length, 0);
+  analytics.config = g;
+  limpa();
+});
+
+test("M1.14 etapas 2, 3 e 4: primeira entrada envia; ida e volta não repete", () => {
+  limpa();
+  analytics.iniciar();
+  const c = novoTracker();
+  __scriptsAnexados[0].onload();
+  __reset({ step: 2, dateUndefined: true });
+  render();
+  state.step = 3; render();
+  state.step = 4; render();
+  state.step = 3; render();
+  state.step = 2; render();
+  state.step = 4; render();
+  const nomes = c.map(a => a[0]);
+  ["etapa-2", "etapa-3", "etapa-4"].forEach(e => eq(nomes.filter(n => n === e).length, 1, e));
+  limpa();
+});
+
+test("M1.15 data-sem-tabela sai quando o aviso aparece, uma vez e sem a data", () => {
+  limpa();
+  analytics.iniciar();
+  const c = novoTracker();
+  __scriptsAnexados[0].onload();
+  __reset({ step: 1 });
+  state.dateError = "sem-tabela"; state.dataSemTabela = "2030-05-05";
+  render(); render();
+  const evs = c.filter(a => a[0] === "data-sem-tabela");
+  eq(evs.length, 1);
+  eq(evs[0].length, 1, "enviou propriedades");
+  limpa();
+});
+
+test("M1.16 fila em memória guarda no máximo 20 eventos antes do tracker", () => {
+  limpa();
+  analytics.iniciar();
+  EVENTOS.forEach(registrar);
+  ok(analytics.fila.length <= 20);
+  limpa();
 });

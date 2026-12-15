@@ -2745,13 +2745,14 @@
     // Eventos sem propriedades; cada um sai no máximo uma vez por carregamento (estado só em memória).
     const analytics = {
       config: { scriptUrl: "https://cloud.umami.is/script.js", websiteId: "0996d61c-ed09-4ad3-869f-5e5193676f05" },
-      eventos: ["simulador-abriu", "simulador-configurou", "simulador-resumo", "whatsapp-orcamento", "whatsapp-visita", "copiar-resumo"],
+      eventos: ["simulador-abriu", "simulador-configurou", "etapa-2", "etapa-3", "etapa-4", "simulador-resumo", "copiar-resumo", "whatsapp-orcamento", "whatsapp-visita", "data-sem-tabela"],
+      dominio: "colher-de-pau-simulador.netlify.app",
       estado: "off",   // off | carregando | pronto | falhou
       enviados: {},
       fila: [],
       configValida() {
         const c = this.config;
-        return Boolean(c && /^https:\/\//.test(c.scriptUrl || "") && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c.websiteId || ""));
+        return Boolean(c && c.scriptUrl === "https://cloud.umami.is/script.js" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c.websiteId || ""));
       },
       reiniciar() { this.estado = "off"; this.enviados = {}; this.fila = []; },
       iniciar() {
@@ -2763,6 +2764,10 @@
           s.setAttribute("src", this.config.scriptUrl);
           s.setAttribute("data-website-id", this.config.websiteId);
           s.setAttribute("data-auto-track", "false");
+          s.setAttribute("data-do-not-track", "true");
+          s.setAttribute("data-exclude-search", "true");
+          s.setAttribute("data-exclude-hash", "true");
+          s.setAttribute("data-domains", this.dominio);
           s.onload = () => { this.estado = "pronto"; const f = this.fila; this.fila = []; f.forEach(e => this.enviar(e)); };
           s.onerror = () => { this.estado = "falhou"; this.fila = []; };
           this.estado = "carregando";
@@ -2780,7 +2785,7 @@
       if (analytics.enviados[evento]) return;
       analytics.enviados[evento] = true;
       if (analytics.estado === "pronto") analytics.enviar(evento);
-      else analytics.fila.push(evento);
+      else if (analytics.fila.length < 20) analytics.fila.push(evento);
     }
 
     // H3 · relógio lido a cada chamada (testes trocam relogio.hoje).
@@ -2863,7 +2868,11 @@
       renderMobileStickyBar();
       bindEvents();
       if (!state.dateError && (state.dateUndefined || state.eventDate) && state.categoryId) registrar("simulador-configurou");
+      if (state.step === 2) registrar("etapa-2");
+      if (state.step === 3) registrar("etapa-3");
+      if (state.step === 4) registrar("etapa-4");
       if (state.step === 5) registrar("simulador-resumo");
+      if (state.step === 1 && state.dateError === "sem-tabela") registrar("data-sem-tabela");
     }
 
     function syncHostBadgeClearance() {
