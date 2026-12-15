@@ -20,6 +20,7 @@ for f in "$@"; do
   echo "== $(basename "$f")"
   {
     printf 'globalThis.__STATIC_HTML = readFile(%s).split("<script>")[0];\n' "\"$ROOT/index.html\""
+    printf 'globalThis.__APP_SOURCE = readFile(%s);\n' "\"$TMP/app.js\""
     cat "$ROOT/tests/jsc/dom-stub.js" "$TMP/app.js" "$ROOT/tests/jsc/lib.js" "$f"
     printf '\n__summary();\n'
   } > "$TMP/bundle.js"

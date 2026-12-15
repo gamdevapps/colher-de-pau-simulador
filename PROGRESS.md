@@ -241,3 +241,12 @@ Suíte completa `sh tests/run.sh`, saída 0:
 == h8-musica.test.js: RESULTADO: OK (2 ok, 0 falhas)
 == h9-limite-confra.test.js: RESULTADO: OK (3 ok, 0 falhas)
 ```
+
+
+## M1 · Umami (15/12/2026) · branch feat/m1-umami (base docs/m1-selo-netlify 7779734)
+Estado: em review, aguardando gate da Quinn. Sem push e sem deploy.
+- `analytics` + `registrar(evento)` no index.html; script do Umami injetado só com configuração válida (`data-auto-track="false"`); 6 eventos da spec, sem propriedades, uma vez por carregamento; evento anterior ao onload espera na fila; onerror descarta.
+- Marcos: abriu (carregamento), configurou (data escolhida ou "ainda estou definindo"), resumo (etapa 5), whatsapp-orcamento/visita (clique via `data-evento`), copiar-resumo (após writeText funcionar).
+- Rodapé com o aviso da spec. Nenhum localStorage/sessionStorage/cookie no nosso código (teste M1.10).
+- `sh tests/run.sh`: verde, 85 testes (73 + 12 novos em tests/m1-umami.test.js). RED registrado antes da implementação (12 falhas).
+- Não conferido: eventos chegando ao painel Umami (só em produção; não enviei eventos reais para não sujar as estatísticas), selo do Netlify/storage no navegador real, Safari/iPhone.

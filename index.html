@@ -1377,6 +1377,11 @@
       min-height: 20px;
     }
 
+    .site-footer-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+    }
+
     .site-footer {
       text-align: center;
       padding: 20px 16px 32px;
@@ -1429,7 +1434,10 @@
 
   <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Resumo rápido e navegação"></div>
 
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer">
+    <div id="site-footer"></div>
+    <p class="site-footer-note" id="aviso-estatisticas">Usamos estatísticas de uso sem cookies para entender como o simulador é utilizado.</p>
+  </footer>
 
   <script>
     // =========================================================================
@@ -2017,7 +2025,7 @@
           </div>
           <div class="sticky-actions">
             <button type="button" class="btn btn-secondary btn-back-compact" id="sticky-prev">Ajustar</button>
-            <a href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Enviar no WhatsApp</a>
+            <a data-evento="whatsapp-orcamento" href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Enviar no WhatsApp</a>
           </div>
         `;
         const sPrev = document.getElementById("sticky-prev");
@@ -2436,10 +2444,10 @@
             Sinal para reserva: <strong>${brl(q.depositAmount)}</strong> (${VENUE_CONFIG.rules.depositPercent}% da locação na assinatura do contrato). Bebidas são cobradas à parte por consumo real ao final do evento.
           </div>
           <div class="cta-stack" style="margin-top:16px;">
-            <a href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <a data-evento="whatsapp-orcamento" href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
               💬 Enviar no WhatsApp ${VENUE_CONFIG.brand.whatsappDisplay}
             </a>
-            <a href="${waVisitUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="background:rgba(255,255,255,0.12); color:var(--cream); border-color:rgba(246,242,234,0.32);">
+            <a data-evento="whatsapp-visita" href="${waVisitUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="background:rgba(255,255,255,0.12); color:var(--cream); border-color:rgba(246,242,234,0.32);">
               📅 Agendar visita ao espaço
             </a>
           </div>
@@ -2515,10 +2523,10 @@
         </div>
 
         <div class="cta-stack">
-          <a href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <a data-evento="whatsapp-orcamento" href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             💬 Enviar Resumo no WhatsApp ${VENUE_CONFIG.brand.whatsappDisplay}
           </a>
-          <a href="${waVisitUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-visit">
+          <a data-evento="whatsapp-visita" href="${waVisitUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-visit">
             📅 Solicitar Agendamento de Visita
           </a>
         </div>
@@ -2694,11 +2702,19 @@
           try {
             await navigator.clipboard.writeText(text);
             feedback.textContent = "Resumo copiado para a área de transferência!";
+            registrar("copiar-resumo");
           } catch {
             feedback.textContent = "Não foi possível copiar automaticamente. Use o botão do WhatsApp acima.";
           }
         });
       }
+
+      [container, document.getElementById("mobile-sticky-bar")].forEach(raiz => {
+        if (!raiz) return;
+        raiz.querySelectorAll("[data-evento]").forEach(a => {
+          a.addEventListener("click", () => registrar(a.getAttribute("data-evento")));
+        });
+      });
 
       const btnRestart = document.getElementById("btn-restart");
       if (btnRestart) {
@@ -2723,6 +2739,48 @@
         render();
         scrollToStepTop();
       });
+    }
+
+    // M1 · medir o funil (Umami, sem cookies). URL do script e website ID são públicos.
+    // Eventos sem propriedades; cada um sai no máximo uma vez por carregamento (estado só em memória).
+    const analytics = {
+      config: { scriptUrl: "https://cloud.umami.is/script.js", websiteId: "0996d61c-ed09-4ad3-869f-5e5193676f05" },
+      eventos: ["simulador-abriu", "simulador-configurou", "simulador-resumo", "whatsapp-orcamento", "whatsapp-visita", "copiar-resumo"],
+      estado: "off",   // off | carregando | pronto | falhou
+      enviados: {},
+      fila: [],
+      configValida() {
+        const c = this.config;
+        return Boolean(c && /^https:\/\//.test(c.scriptUrl || "") && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c.websiteId || ""));
+      },
+      reiniciar() { this.estado = "off"; this.enviados = {}; this.fila = []; },
+      iniciar() {
+        if (!this.configValida() || this.estado !== "off") return;
+        try {
+          const s = document.createElement("script");
+          s.defer = true;
+          s.setAttribute("defer", "");
+          s.setAttribute("src", this.config.scriptUrl);
+          s.setAttribute("data-website-id", this.config.websiteId);
+          s.setAttribute("data-auto-track", "false");
+          s.onload = () => { this.estado = "pronto"; const f = this.fila; this.fila = []; f.forEach(e => this.enviar(e)); };
+          s.onerror = () => { this.estado = "falhou"; this.fila = []; };
+          this.estado = "carregando";
+          document.head.appendChild(s);
+        } catch { this.estado = "falhou"; this.fila = []; }
+      },
+      enviar(evento) {
+        try { if (window.umami && typeof window.umami.track === "function") window.umami.track(evento); } catch { /* medir nunca atrapalha o orçamento */ }
+      }
+    };
+
+    function registrar(evento) {
+      if (analytics.eventos.indexOf(evento) === -1) return;
+      if (analytics.estado !== "carregando" && analytics.estado !== "pronto") return;
+      if (analytics.enviados[evento]) return;
+      analytics.enviados[evento] = true;
+      if (analytics.estado === "pronto") analytics.enviar(evento);
+      else analytics.fila.push(evento);
     }
 
     // H3 · relógio lido a cada chamada (testes trocam relogio.hoje).
@@ -2804,6 +2862,8 @@
       else container.innerHTML = renderStep5();
       renderMobileStickyBar();
       bindEvents();
+      if (!state.dateError && (state.dateUndefined || state.eventDate) && state.categoryId) registrar("simulador-configurou");
+      if (state.step === 5) registrar("simulador-resumo");
     }
 
     function syncHostBadgeClearance() {
@@ -2815,6 +2875,8 @@
     new MutationObserver(syncHostBadgeClearance).observe(document.documentElement, { childList: true, subtree: true });
 
     renderStaticShowcase();
+    analytics.iniciar();
+    registrar("simulador-abriu");
     render();
   </script>
 </body>

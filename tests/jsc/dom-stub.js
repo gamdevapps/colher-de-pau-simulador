@@ -88,9 +88,16 @@
       registry.set(id, el);
       return el;
     },
+    // M1: <head> e createElement mínimos; os <script> anexados ficam em __scriptsAnexados.
+    head: { appendChild(n) { globalThis.__scriptsAnexados.push(n); return n; } },
+    createElement(tag) {
+      const attrs = {};
+      return { tagName: String(tag).toUpperCase(), __attrs: attrs, setAttribute(n, v) { attrs[n] = String(v); }, getAttribute(n) { return n in attrs ? attrs[n] : null; } };
+    },
     querySelector() { return null; },
     querySelectorAll() { return []; }
   };
+  globalThis.__scriptsAnexados = [];
   globalThis.window = globalThis;
   globalThis.scrollTo = function () {};
   globalThis.requestAnimationFrame = function (fn) { fn(); return 0; };
