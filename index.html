@@ -547,8 +547,6 @@
       font-family: inherit; font-size: 11px; font-weight: 700; color: var(--text-muted);
       cursor: pointer; text-align: left; position: relative;
     }
-    /* Área de toque ≥44px: a barra continua fina e a altura da barra de etapas não muda */
-    .seg::before { content: ""; position: absolute; top: -6px; bottom: -6px; left: -3px; right: -3px; }
     .seg-bar { display: block; height: 5px; border-radius: 999px; background: var(--cream-muted); transition: background .2s ease; }
     .seg.done .seg-bar { background: var(--gold); }
     .seg.active .seg-bar { background: var(--coral); }
