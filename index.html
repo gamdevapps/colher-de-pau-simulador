@@ -437,12 +437,15 @@
     }
 
     /* Abas fixas por etapa: o cliente sempre sabe em que passo está */
-    .stepper-mobile {
-      display: none;
+    .stepper-mobile { display: flex; }
+    .stepper { display: none; }
+    @media (min-width: 640px) {
+      .stepper-mobile { display: none; }
+      .stepper { display: grid; }
     }
 
     .stepper {
-      display: grid;
+      display: none;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       align-items: stretch;
       gap: 0;
@@ -473,6 +476,7 @@
     }
 
     @media (min-width: 640px) {
+      .stepper { display: grid; }
       .step-pill {
         flex-direction: row;
         gap: 8px;
@@ -528,6 +532,38 @@
       background: var(--gold);
       color: var(--forest-dark);
     }
+
+    /* Etapas no celular: uma linha com nome inteiro + 5 segmentos tocáveis (sem rótulo cortado) */
+    .stepper-mobile { gap: 0; }
+    .stepper-mobile-top { padding: 2px 0 0; }
+    .stepper-mobile-top .smt-name { font-size: 14.5px; font-weight: 700; color: var(--forest-dark, var(--forest)); }
+    .stepper-mobile-top .smt-of { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); white-space: nowrap; }
+    .seg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .seg {
+      appearance: none; border: 0; background: transparent; padding: 0;
+      min-height: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px;
+      font-family: inherit; font-size: 11px; font-weight: 700; color: var(--text-muted);
+      cursor: pointer; text-align: left;
+    }
+    .seg-bar { display: block; height: 5px; border-radius: 999px; background: var(--cream-muted); transition: background .2s ease; }
+    .seg.done .seg-bar { background: var(--gold); }
+    .seg.active .seg-bar { background: var(--coral); }
+    .seg.active { color: var(--forest-dark, var(--forest)); }
+    .seg:disabled { opacity: .45; cursor: not-allowed; }
+    .seg:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+    /* Menos rolagem na etapa 1 (celular): só o cartão escolhido mostra a descrição */
+    @media (max-width: 639px) {
+      .step-kicker { display: none; }
+      .step-header { margin-bottom: 14px; }
+      .step-title { font-size: 24px; }
+      .step-desc { font-size: 13.5px; margin-top: 6px; }
+      .options-grid.compact .option-card:not(.selected) .option-meta { display: none; }
+      .options-grid.compact .option-card { padding: 12px 14px; min-height: 52px; }
+    }
+    @keyframes step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    #step-container.anim { animation: step-in .22s ease-out; }
+    @media (prefers-reduced-motion: reduce) { #step-container.anim { animation: none; } }
 
     /* Main Layout */
     .main-container {
@@ -1962,13 +1998,26 @@
       if (mobileEl) {
         mobileEl.innerHTML = `
           <div class="stepper-mobile-top">
-            <span>Passo ${state.step} de ${STEPS.length}: ${currentStepObj.title}</span>
-            <span class="stepper-mobile-count tabular">${pct}%</span>
+            <span class="smt-name">${currentStepObj.title}</span>
+            <span class="smt-of tabular">Etapa ${state.step} de ${STEPS.length}</span>
           </div>
-          <div class="progress-track" role="progressbar" aria-valuenow="${state.step}" aria-valuemin="1" aria-valuemax="${STEPS.length}">
-            <div class="progress-fill" style="width:${pct}%"></div>
+          <div class="seg-row" role="group" aria-label="Ir para a etapa">
+            ${STEPS.map(s => {
+              const cls = s.id === state.step ? "active" : (s.id < state.step ? "done" : "");
+              const trava = !podeIrParaEtapa(s.id) ? ' disabled aria-disabled="true" aria-describedby="aviso-lotacao"' : "";
+              return `<button type="button" class="seg ${cls}" data-go-step="${s.id}" aria-label="Etapa ${s.id}: ${s.title}" ${s.id === state.step ? 'aria-current="step"' : ""}${trava}><span class="seg-bar"></span></button>`;
+            }).join("")}
           </div>
         `;
+        mobileEl.querySelectorAll("[data-go-step]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const target = Number(btn.getAttribute("data-go-step"));
+            if (!podeIrParaEtapa(target)) return;
+            state.step = target;
+            render();
+            scrollToStepTop();
+          });
+        });
       }
 
       const el = document.getElementById("stepper");
@@ -2113,7 +2162,7 @@
 
         <div class="subsection-title">2. Período / Tabela</div>
         ${periodosDisponiveis().length === 0 ? "" : `
-        <div class="options-grid cols-2">
+        <div class="options-grid cols-2 compact">
           ${periodosDisponiveis().map(p => `
             <button type="button" class="option-card ${p.id === state.period ? "selected" : ""}" data-period="${p.id}">
               <span class="tag-gold">${p.badge}</span>
@@ -2124,7 +2173,7 @@
         </div>`}
 
         <div class="subsection-title">3. Tipo de Evento</div>
-        <div class="options-grid cols-2">
+        <div class="options-grid cols-2 compact">
           ${VENUE_CONFIG.eventCategories.map(cat => `
             <button type="button" class="option-card ${cat.id === selectedCat.id ? "selected" : ""}" data-cat="${cat.id}">
               <span class="tag-gold">${cat.badge}</span>
@@ -2135,7 +2184,7 @@
         </div>
 
         <div class="subsection-title">4. Modalidade / Dia da Semana</div>
-        <div class="options-grid cols-2">
+        <div class="options-grid cols-2 compact">
           ${modalityOptions.map(mod => `
             <button type="button" class="option-card ${mod.id === selectedMod.id ? "selected" : ""}" data-mod="${mod.id}">
               <div class="option-title">${mod.label}</div>
@@ -2802,9 +2851,14 @@
       else if (state.step === 3) container.innerHTML = renderStep3();
       else if (state.step === 4) container.innerHTML = renderStep4();
       else container.innerHTML = renderStep5();
+      if (container.classList && lastRenderedStep !== state.step) {
+        container.classList.remove("anim"); void container.offsetWidth; container.classList.add("anim");
+      }
+      lastRenderedStep = state.step;
       renderMobileStickyBar();
       bindEvents();
     }
+    let lastRenderedStep = null;
 
     function syncHostBadgeClearance() {
       const badge = document.getElementById("nl-badge-frame") || document.querySelector('iframe[src*="netlify"]');
