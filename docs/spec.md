@@ -83,7 +83,9 @@ A URL do script e o website ID dependem da conta/site Umami e ainda não foram f
 
 Aviso no rodapé: “Usamos estatísticas de uso sem cookies para entender como o simulador é utilizado.” A frase não afirma que nenhum dado técnico é coletado. A integração limita-se aos eventos listados, sem propriedades ou identificadores próprios, e não cria cookies nem usa `localStorage`.
 
-Critérios verificáveis de M1: sem configuração, nenhum pedido de analytics e o orçamento segue funcionando; com configuração, cada evento ocorre uma vez no marco definido; payloads contêm só o nome do evento; nenhuma data, nome, telefone, preço ou entrada do formulário é enviada; a integração não cria cookies nem `localStorage`; o aviso aparece; falha ou bloqueio do tracker não impede orçamento, WhatsApp ou cópia; Quinn confirma eventos no painel e roda `sh tests/run.sh`.
+Exceção conhecida (15/12/2026, achado da Quinn na produção): o site está no plano grátis do Netlify, que injeta na borda o script `/.netlify/scripts/hud` (selo "Powered by Netlify"). Esse script grava `localStorage["nl-hud:public:v1"]` (`mini` ou `hidden:<epoch>`) quando o visitante interage com o selo. Não é código do simulador, não carrega dado do visitante e não cria cookies, então a frase do rodapé continua verdadeira. A regra "sem `localStorage`" vale para o código do simulador e do Umami, e o teste ignora exatamente essa chave. Qualquer outra chave de `localStorage`, `sessionStorage` ou cookie reprova. Não tentar esconder o selo por CSS/JS: o termo do plano grátis o inclui. Remover o selo exige plano pago, que é decisão do Gustavo e fica fora da M1.
+
+Critérios verificáveis de M1: sem configuração, nenhum pedido de analytics e o orçamento segue funcionando; com configuração, cada evento ocorre uma vez no marco definido; payloads contêm só o nome do evento; nenhuma data, nome, telefone, preço ou entrada do formulário é enviada; a integração não cria cookies nem `localStorage`, com a única exceção de `nl-hud:public:v1`, do selo do Netlify (testar o selo sem interagir e depois minimizando-o: só essa chave pode aparecer); o aviso aparece; falha ou bloqueio do tracker não impede orçamento, WhatsApp ou cópia; Quinn confirma eventos no painel e roda `sh tests/run.sh`.
 
 A integração deve seguir a documentação oficial de [configuração do tracker](https://docs.umami.is/docs/tracker-configuration) e [eventos customizados](https://docs.umami.is/docs/track-events). A documentação atual identifica eventos customizados desde Umami 2.0; não fixar versão de script hospedado.
 
@@ -108,6 +110,7 @@ Confirmadas pelo Gustavo: P1–P5 em 14/12 às 09:25; às 09:51, P6: confraterni
 Gate integrado H5b–H9: o único FAIL era H7b em 375 px (aviso coberto pela barra fixa); a correção passou no gate visual da Quinn em 14/12 às 16:28 (375 px e 320 px, Chromium emulado; Safari e iPhone real não conferidos). H9 passou no gate integrado. Pendência nova, não bloqueante: H7c, rolar até o aviso ao recusar a data. O ok de publicação já concedido por Gustavo abrange apenas H1–H5b; o lote H1–H9 não tem mais bloqueio técnico, mas a ponta atual não está liberada sem novo ok dele.
 
 Pendência operacional:
+- Selo do Netlify (plano grátis) grava `localStorage` próprio; tratado como exceção na M1, sem decisão pendente. Remover o selo é plano pago, só com decisão do Gustavo.
 - M1 está bloqueada até configurar o site/conta do Umami e fornecer os parâmetros de integração necessários. A escolha da ferramenta já está feita; não há outra decisão de produto pendente para a M1.
 
 Riscos:
