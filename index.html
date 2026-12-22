@@ -1844,6 +1844,8 @@
       clientName: ""
     };
 
+    const escapeHtml = (txt) => String(txt).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
     const brl = (val) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
     function getSelectedPeriod() {
@@ -2416,7 +2418,7 @@
         <div class="form-grid">
           <div class="field">
             <label for="input-name">Seu nome (opcional)</label>
-            <input type="text" id="input-name" placeholder="Ex.: Maria Clara" value="${state.clientName}" />
+            <input type="text" id="input-name" placeholder="Ex.: Maria Clara" value="${escapeHtml(state.clientName)}" />
           </div>
         </div>
 
