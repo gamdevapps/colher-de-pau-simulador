@@ -3,7 +3,7 @@
 // Uso: PLAYWRIGHT_PATH=... node tests/e2e/etapas-mobile-toque.js [pastaDeCapturas]
 const path = require("path");
 const pw = require(process.env.PLAYWRIGHT_PATH || "playwright");
-const url = "file://" + path.resolve(__dirname, "../../index.html");
+const url = "file://" + path.resolve(__dirname, "../../completo.html");
 const outDir = process.argv[2];
 let falhas = 0;
 const check = (ok, msg, extra) => { if (!ok) falhas++; console.log(ok ? "OK  " : "FAIL", msg, extra === undefined ? "" : JSON.stringify(extra)); };

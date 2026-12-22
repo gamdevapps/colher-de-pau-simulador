@@ -250,3 +250,14 @@ Estado: em review, aguardando gate da Quinn. Sem push e sem deploy.
 - Rodapé com o aviso da spec. Nenhum localStorage/sessionStorage/cookie no nosso código (teste M1.10).
 - `sh tests/run.sh`: verde, 85 testes (73 + 12 novos em tests/m1-umami.test.js). RED registrado antes da implementação (12 falhas).
 - Não conferido: eventos chegando ao painel Umami (só em produção; não enviei eventos reais para não sujar as estatísticas), selo do Netlify/storage no navegador real, Safari/iPhone.
+
+## C1 · Simulador conversacional (22/12/2026) · branch feat/simulador-conversacional (base 705db27)
+Estado: PR em rascunho, aguardando ok do Gustavo para o merge (o merge publica no Netlify). Gustavo autorizou push e PR em 22/12 ("pode fazer no mesmo": a conversa fica no endereço atual).
+- `index.html` agora é a conversa: apresentação do espaço em tela cheia com "Pular apresentação", depois uma pergunta por tela, sem rolagem, só avançar/voltar. Sem R$ nas perguntas; o valor aparece na proposta final (total, ≈ por convidado, economia, "como chegamos nesse valor", WhatsApp de orçamento e de visita). Escolha do molho da massa incluída (vai no WhatsApp). Rolha de bebida/chopp tem tela própria.
+- `completo.html` é a página antiga inteira (todas as etapas numa página), linkada na primeira tela da conversa como alternativa. Os testes antigos rodam nela.
+- `nucleo.js`: única cópia de VENUE_CONFIG, state, computeQuote, buildWhatsAppText, datas e analytics, carregada pelas duas páginas. Mudou preço, tabela ou regra (ex.: 2028)? Mude em `nucleo.js` (antes estava inline no index.html).
+- Preservado: URL do site, texto do WhatsApp (idêntico), os 10 eventos do Umami (o caminho `/` agora mede a conversa e `/completo.html` a versão antiga), aviso de estatísticas, espaço para o selo do Netlify.
+- Fotos, nome da marca e textos da apresentação ficam em `CONVERSA` no topo do script do `index.html`; imagens em `assets/conversa/`. Marca: "Colher de Pau · Espaço de Eventos". Fotos do casamento do Gustavo mantêm a marca do fotógrafo (liberadas por ele em 22/12).
+- Testes: `tests/conversa-fluxo.test.js` (14) e `tests/estrutura-paginas.test.js` (4). `tests/run.sh` monta cada página como nucleo.js + script inline; `conversa-*.test.js` roda no index.html, os demais no completo.html. O stub ganhou `document.addEventListener`. Os e2e em `tests/e2e` apontam para completo.html.
+- Verificação: suíte completa verde no JavaScriptCore emulado por Node (sem macOS aqui); única falha, M1.9 (`navigator.clipboard` do Node), é do emulador. Conferido em Chromium 375x667 e 1280x800: sem rolagem da página, sem erro de script. Falta rodar `sh tests/run.sh` no Mac e abrir no iPhone/Safari.
+- Não conferido: eventos no painel Umami; direitos de uso das fotos do estúdio além da liberação do Gustavo.

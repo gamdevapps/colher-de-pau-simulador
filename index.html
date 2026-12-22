@@ -3,2948 +3,693 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Simulador de Eventos | Colher de Pau – Gastronomia e Eventos</title>
+  <title>Simulador de Eventos | Colher de Pau · Espaço de Eventos</title>
+  <meta name="description" content="Monte a proposta do seu evento no Colher de Pau, em Tubarão/SC, respondendo uma pergunta por vez. Casa inteira para até 120 convidados." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --forest: #0B3D2C;
-      --forest-dark: #072A1E;
-      --forest-light: #14523C;
-      --cream: #F6F2EA;
-      --cream-card: #FFFDF9;
-      --cream-muted: #ECE5D8;
-      --coral: #E26347;
-      --coral-hover: #C95136;
-      --gold: #C69C53;
-      --gold-soft: #F2E7D0;
-      --text: #1B2620;
-      --text-muted: #536159;
-      --border: #E2DACB;
-      --border-strong: #CEC3AF;
-      --success-bg: #E8F2EC;
-      --success-text: #0B3D2C;
-      --warn-bg: #FDF3EA;
-      --warn-border: #E5B48F;
-      --warn-text: #853810;
-      --danger-bg: #FDECEB;
-      --danger-text: #9E261C;
-      --radius: 18px;
-      --radius-sm: 12px;
-      --shadow: 0 8px 28px rgba(11, 61, 44, 0.05);
-      --shadow-soft: 0 2px 10px rgba(11, 61, 44, 0.04);
-    }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      min-width: 0;
-    }
+:root{--forest:#0B3D2C;--forest-dark:#072A1E;--cream:#F6F2EA;--card:#FFFDF9;--muted:#ECE5D8;--coral:#E26347;--coral-h:#C95136;--gold:#C69C53;--gold-soft:#F2E7D0;--text:#1B2620;--text2:#536159;--border:#E2DACB;--ok:#E8F2EC}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--forest-dark);color:var(--text);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.app{height:100dvh;display:grid;grid-template-rows:minmax(110px,24dvh) 1fr;max-width:1100px;margin:0 auto;position:relative}
+.hero{position:relative;overflow:hidden;background:var(--forest-dark)}
+.hero .foto{position:absolute;inset:0;background-size:cover;background-position:center;background-color:var(--forest-dark)}
+
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,42,30,.55),rgba(7,42,30,.15) 45%,rgba(7,42,30,.55))}
+.logo{position:absolute;left:16px;top:12px;z-index:2;height:58px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+.brand{position:absolute;left:18px;top:14px;z-index:2;color:#fff;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:700;letter-spacing:.2px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.brand small{display:block;font:600 10px 'DM Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;opacity:.85}
+
+.panel{background:var(--cream);border-radius:22px 22px 0 0;margin-top:-20px;position:relative;z-index:3;display:flex;flex-direction:column;min-height:0;padding:16px 18px calc(12px + env(safe-area-inset-bottom))}
+.prog{display:flex;gap:5px;margin-bottom:12px}
+.prog i{flex:1;height:4px;border-radius:9px;background:var(--muted);transition:background .3s}
+.prog i.d{background:var(--forest)}
+.prog i.c{background:var(--coral)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateX(var(--dx,14px))}to{opacity:1;transform:none}}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(25px,6.4vw,32px);line-height:1.08;color:var(--forest);font-weight:700}
+.sub{color:var(--text2);margin-top:5px;font-size:14px}
+.body{flex:1;min-height:0;overflow-y:auto;padding:12px 2px 6px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin}
+.body>*{flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:12px;transition:.15s;min-height:104px}
+.tile:hover{border-color:var(--forest)}
+.tile.sel{border-color:var(--forest);background:var(--ok);box-shadow:0 0 0 2px var(--forest) inset}
+.tile .ic{font-size:26px}
+.tile b{color:var(--forest);font-size:14.5px;line-height:1.2}
+.tile span.d{color:var(--text2);font-size:12px;line-height:1.3}
+.foot{display:flex;gap:10px;align-items:center;padding-top:8px}
+.btn{border-radius:14px;padding:13px 18px;font-weight:700;font-size:15px;transition:.15s}
+.btn.p{background:var(--coral);color:#fff;flex:1;box-shadow:0 6px 16px rgba(226,99,71,.28)}
+.btn.p:hover{background:var(--coral-h)}
+.btn.p:disabled{background:#d9cfc0;color:#fff;box-shadow:none;cursor:not-allowed}
+.btn.g{background:transparent;color:var(--forest);border:1.5px solid var(--forest)}
+.btn.s{background:var(--forest);color:#fff;flex:1}
+.back{color:var(--text2);font-weight:600;padding:12px 6px;font-size:14px}
+.back:disabled{visibility:hidden}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:11px 13px;transition:.15s}
+.opt:hover{border-color:var(--forest)}
+.opt.sel{border-color:var(--forest);background:var(--ok);box-shadow:0 0 0 2px var(--forest) inset}
+.opt .ic{font-size:24px;width:34px;text-align:center;flex:none}
+.opt b{display:block;color:var(--forest);font-size:15px}
+.opt span.d{display:block;color:var(--text2);font-size:12.5px;line-height:1.35}
+.opt .bd{display:inline-block;background:var(--gold-soft);color:#7a5a1f;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:99px;margin-bottom:3px}
+.field{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:11px 13px}
+.field label{font-size:12px;color:var(--text2);font-weight:600;display:block;margin-bottom:3px}
+.field input[type=date],.field input[type=text]{width:100%;border:0;background:transparent;font:600 18px 'DM Sans',sans-serif;color:var(--forest);outline:none}
+.chk{display:flex;gap:9px;align-items:center;color:var(--text2);font-size:14px;padding:2px 2px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--forest)}
+.pills{display:flex;gap:8px}
+.pill{flex:1;text-align:center;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:10px;font-weight:600;color:var(--forest)}
+.pill.sel{background:var(--forest);color:#fff;border-color:var(--forest)}
+.note{border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4}
+.note.w{background:#FDF3EA;border:1px solid #E5B48F;color:#853810}
+.note.e{background:#FDECEB;color:#9E261C}
+.note.i{background:var(--ok);color:var(--forest)}
+.note a{color:inherit;font-weight:700}
+.step-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:9px 12px}
+.step-row b{color:var(--forest)}
+.step-row small{display:block;color:var(--text2);font-size:12px}
+.ctr{display:flex;align-items:center;gap:12px}
+.ctr button{width:38px;height:38px;border-radius:50%;background:var(--forest);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}
+.ctr button:disabled{background:#d9cfc0;cursor:not-allowed}
+.ctr output{min-width:30px;text-align:center;font:700 22px 'DM Sans';color:var(--forest)}
+.meter{background:var(--card);border:1.5px dashed var(--gold);border-radius:14px;padding:10px 12px}
+.meter .bar{height:7px;border-radius:9px;background:var(--muted);margin-top:7px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--coral));border-radius:9px;transition:width .35s}
+.meter p{font-size:13px;color:var(--text)}
+.menu{display:block}
+.menu .hl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--text2);font-size:12.5px;margin-top:2px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--border);background:var(--card);border-radius:99px;padding:7px 12px;font-size:13.5px;font-weight:600;color:var(--forest)}
+.chip.sel{background:var(--forest);color:#fff;border-color:var(--forest)}
+.chip small{font-weight:500;opacity:.75}
+.load{align-items:center;justify-content:center;text-align:center;gap:14px}
+.load li{list-style:none;color:var(--text2);opacity:0;animation:in .4s ease forwards}
+.load li b{color:var(--forest)}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--muted);border-top-color:var(--coral);animation:sp 1s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(1turn)}}
+.total{background:var(--forest);color:#fff;border-radius:18px;padding:11px 14px;text-align:center;position:relative;overflow:hidden}
+.total small{font-size:12px;letter-spacing:.8px;text-transform:uppercase;opacity:.8;font-weight:600}
+.total .v{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(38px,11vw,48px);font-weight:700;line-height:1.05;color:#fff}
+.total .pp{font-size:13.5px;opacity:.92}
+.save{display:inline-block;margin-top:7px;background:var(--gold);color:var(--forest-dark);font-weight:700;font-size:12.5px;padding:4px 11px;border-radius:99px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{background:var(--card);border:1px solid var(--border);border-radius:99px;padding:3px 10px;font-size:12.5px;color:var(--forest);font-weight:600}
+.inc{display:flex;gap:2px 10px;flex-wrap:wrap;font-size:12px;color:var(--text2)}
+.inc span::before{content:"✓ ";color:var(--forest);font-weight:700}
+.link{color:var(--forest);font-weight:700;text-decoration:underline;font-size:13.5px;text-align:center;padding:4px}
+.sheet{position:absolute;inset:0;z-index:10;background:rgba(7,42,30,.6);display:flex;align-items:flex-end;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet .in{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px;max-height:88dvh;overflow:auto}
+.sheet h2{font-family:'Cormorant Garamond',Georgia,serif;color:var(--forest);font-size:24px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.row small{display:block;color:var(--text2);font-size:12px}
+.row.t{border:0;font-weight:700;color:var(--forest);font-size:16px}
+.row .neg{color:#1f7a4f;font-weight:700}
+.fine{font-size:12px;color:var(--text2);margin-top:8px;line-height:1.4}
+@media(max-width:859px){.app.compacto{grid-template-rows:minmax(56px,11dvh) 1fr}.app.compacto .logo{height:40px;top:8px}.app.compacto .panel{margin-top:-16px;padding-top:12px}.app.compacto .prog{margin-bottom:8px}.app.compacto h1{font-size:25px}}
+@media(min-width:860px){
+ body{background:var(--forest-dark)}
+ .app{grid-template-rows:none;grid-template-columns:1.05fr 1fr;height:100dvh}
+ .hero{min-height:0}
+ .panel{border-radius:0;margin:0;padding:34px 44px 24px}
+ .logo{height:72px;left:28px;top:22px}
+ h1{font-size:38px}
+ .sub{font-size:16px}
+ .sheet{align-items:center;justify-content:center}
+ .sheet .in{max-width:460px;border-radius:22px}
+}
+@media(max-height:640px){.app{grid-template-rows:minmax(70px,15dvh) 1fr}h1{font-size:23px}.body{gap:7px;padding-top:8px}.opt{padding:8px 12px}.opt .ic{font-size:20px}.total .v{font-size:34px}}
+
+.intro{position:fixed;inset:0;z-index:50;background:var(--forest-dark);color:#fff;overflow:hidden;touch-action:pan-y}
+.intro[hidden]{display:none}
+.intro .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity .7s,transform 6s ease-out}
+.intro .sl.on{opacity:1;transform:scale(1)}
+.intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,42,30,.6) 0,rgba(7,42,30,0) 28%,rgba(7,42,30,.35) 40%,rgba(7,42,30,.94) 100%);pointer-events:none}
+.intro .top{position:absolute;z-index:3;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.intro .barras{display:flex;gap:4px}
+.intro .barras i{flex:1;height:3px;border-radius:9px;background:rgba(255,255,255,.35)}
+.intro .barras i.d{background:#fff}
+.intro .pular{position:absolute;z-index:4;right:12px;top:calc(26px + env(safe-area-inset-top));background:rgba(7,42,30,.55);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
+.intro .lg{position:absolute;z-index:3;left:16px;top:calc(26px + env(safe-area-inset-top));height:52px;width:auto}
+.intro .txt{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 22px calc(18px + env(safe-area-inset-bottom));max-width:620px}
+.intro .k{text-shadow:0 1px 6px rgba(0,0,0,.6);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:6px}
+.intro h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(30px,8.4vw,44px);line-height:1.04;font-weight:700;margin-bottom:8px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.intro p{font-size:15.5px;line-height:1.45;opacity:.95;min-height:3.9em}
+.intro ul{list-style:none;margin-top:4px}
+.intro li{font-size:14.5px;padding:2px 0}
+.intro li::before{content:"✓ ";color:var(--gold);font-weight:700}
+.intro .nav{display:flex;gap:10px;margin-top:14px;align-items:center}
+.intro .nav .btn.p{flex:1}
+.intro .pv{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);color:#fff;font-size:20px;flex:none}
+.intro .pv:disabled{opacity:.3;cursor:default}
+.again,.rever{color:var(--forest);font-weight:600;font-size:13px;text-decoration:underline;text-align:center;padding:2px}
+@media(min-width:860px){.intro .txt{left:56px;bottom:40px;padding:0}.intro .top{padding-left:56px;padding-right:56px}.intro .lg{left:56px}.intro .pular{right:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.rever{background:none;border:0;color:#fff;opacity:.85;padding:4px 0;margin-top:10px;font-weight:600;font-size:13px;text-decoration:underline}
+.again{display:block;width:100%}
+.mini{display:flex;gap:8px}.mini button{border:1px solid var(--border);background:var(--card);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--forest)}
+.sheet{position:fixed}
+.note{margin-top:0}
+.intro .sl.on{transition:opacity .7s,transform 6s ease-out}
+
+body.has-host-badge .app,body.has-host-badge .intro{height:calc(100dvh - 96px)}
+.chips{gap:6px}.chip{padding:5px 10px;font-size:13px}.mini{align-items:center;flex-wrap:wrap}.mini span{flex:1 1 100%;font-size:13px;color:var(--text2)}.chk{font-size:13px}
+
+.body>.btn{flex:none}
 
-    html, body {
-      overflow-x: clip;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--cream);
-      color: var(--text);
-      line-height: 1.6;
-      font-size: 15px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, .display-serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    h3 {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--coral);
-      outline-offset: 2px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    /* Hero Editorial com Foto Real */
-    .hero {
-      position: relative;
-      background-color: var(--forest-dark);
-      color: var(--cream);
-      overflow: hidden;
-      border-bottom: 2px solid var(--gold);
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0.36;
-      transform: scale(1.02);
-    }
-
-    .hero-overlay {
-      position: relative;
-      z-index: 1;
-      background: linear-gradient(180deg, rgba(7, 42, 30, 0.72) 0%, rgba(11, 61, 44, 0.90) 100%);
-      padding: 32px 16px 40px;
-    }
-
-    @media (min-width: 640px) {
-      .hero-overlay {
-        padding: 48px 24px 56px;
-      }
-    }
-
-    .hero-inner {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--gold-soft);
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(6px);
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(198, 156, 83, 0.38);
-    }
-
-    .hero-title {
-      font-size: clamp(32px, 6vw, 52px);
-      font-weight: 700;
-      margin-top: 18px;
-      line-height: 1.08;
-      max-width: 780px;
-      color: var(--cream);
-    }
-
-    .hero-sub {
-      font-size: 15.5px;
-      line-height: 1.6;
-      color: rgba(246, 242, 234, 0.90);
-      margin-top: 14px;
-      max-width: 660px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 16px;
-      margin-top: 24px;
-      align-items: center;
-    }
-
-    .hero-cta {
-      background: var(--coral);
-      color: #fff;
-      min-height: 48px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.18s ease, transform 0.15s ease;
-    }
-
-    .hero-cta:hover {
-      background: var(--coral-hover);
-      transform: translateY(-1px);
-    }
-
-    .hero-pill-note {
-      font-size: 13px;
-      color: var(--gold-soft);
-    }
-
-    /* Vitrine do Espaço (Diferenciais + Fotos) */
-    .showcase {
-      max-width: 980px;
-      width: 100%;
-      margin: 24px auto 0;
-      padding: 0 16px;
-    }
-
-    @media (min-width: 640px) {
-      .showcase {
-        margin: 36px auto 0;
-        padding: 0 24px;
-      }
-    }
-
-    .showcase-header {
-      margin-bottom: 16px;
-    }
-
-    .showcase-kicker {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--coral);
-      margin-bottom: 4px;
-    }
-
-    .showcase-title {
-      font-size: clamp(26px, 4vw, 34px);
-      color: var(--forest);
-      line-height: 1.12;
-    }
-
-    .showcase-sub {
-      font-size: 14.5px;
-      color: var(--text-muted);
-      margin-top: 6px;
-      max-width: 640px;
-    }
-
-    .gallery-grid {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px;
-      scrollbar-width: thin;
-    }
-
-    .gallery-card {
-      flex: 0 0 78%;
-      scroll-snap-align: start;
-      background: var(--cream-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-    }
-
-    @media (min-width: 640px) {
-      .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        overflow-x: visible;
-        padding-bottom: 0;
-      }
-
-      .gallery-card {
-        flex: none;
-      }
-    }
-
-    @media (min-width: 960px) {
-      .gallery-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
-      }
-    }
-
-    .gallery-img-wrap {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: var(--cream-muted);
-    }
-
-    .gallery-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .gallery-card:hover .gallery-img-wrap img {
-      transform: scale(1.03);
-    }
-
-    .gallery-caption {
-      padding: 14px;
-    }
-
-    .gallery-caption strong {
-      display: block;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--forest);
-      line-height: 1.3;
-    }
-
-    .gallery-caption span {
-      display: block;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.45;
-    }
-
-    .diff-strip {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .diff-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 960px) {
-      .diff-strip {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .diff-item {
-      background: var(--cream-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      font-size: 13px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .diff-icon {
-      font-size: 18px;
-      line-height: 1.2;
-      flex-shrink: 0;
-    }
-
-    .diff-item strong {
-      display: block;
-      color: var(--forest);
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .diff-item span {
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    /* Stepper Responsivo (Compacto no Mobile, Completo no Desktop) */
-    .stepper-wrap {
-      background: rgba(255, 253, 249, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      margin-top: 28px;
-    }
-
-    .stepper-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px 16px;
-    }
-
-    @media (min-width: 640px) {
-      .stepper-inner {
-        padding: 12px 24px;
-      }
-    }
-
-    .stepper-mobile {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .stepper-mobile-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--forest);
-    }
-
-    .stepper-mobile-count {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--coral);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 5px;
-      background: var(--cream-muted);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--forest);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    /* Abas fixas por etapa: o cliente sempre sabe em que passo está */
-    .stepper-mobile { display: flex; }
-    .stepper { display: none; }
-    @media (min-width: 640px) {
-      .stepper-mobile { display: none; }
-      .stepper { display: grid; }
-    }
-
-    .stepper {
-      display: none;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      align-items: stretch;
-      gap: 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .step-pill {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      min-height: 56px;
-      min-width: 0;
-      padding: 8px 2px 0;
-      margin-bottom: -1px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1.2;
-      text-align: center;
-      color: var(--text-muted);
-      background: transparent;
-      border: 0;
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
-      transition: color 0.18s ease, border-color 0.18s ease;
-    }
-
-    @media (min-width: 640px) {
-      .stepper { display: grid; }
-      .step-pill {
-        flex-direction: row;
-        gap: 8px;
-        font-size: 13.5px;
-        min-height: 60px;
-      }
-    }
-
-    .step-pill:hover {
-      color: var(--forest);
-    }
-    .step-pill:disabled { opacity: .45; cursor: not-allowed; }
-
-    .step-pill:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: -2px;
-    }
-
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--cream-muted);
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .step-label {
-      overflow-wrap: anywhere;
-    }
-
-    .step-pill.active {
-      color: var(--forest-dark, var(--forest));
-      font-weight: 700;
-      border-bottom-color: var(--coral);
-    }
-
-    .step-pill.active .step-num {
-      background: var(--coral);
-      color: #fff;
-    }
-
-    .step-pill.done {
-      color: var(--forest);
-    }
-
-    .step-pill.done .step-num {
-      background: var(--gold);
-      color: var(--forest-dark);
-    }
-
-    /* Etapas no celular: uma linha com nome inteiro + 5 segmentos tocáveis (sem rótulo cortado) */
-    .stepper-mobile { gap: 0; }
-    .stepper-mobile-top { padding: 2px 0 0; }
-    .stepper-mobile-top .smt-name { font-size: 14.5px; font-weight: 700; color: var(--forest-dark, var(--forest)); }
-    .stepper-mobile-top .smt-of { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); white-space: nowrap; }
-    .seg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; position: relative; }
-    .seg {
-      appearance: none; border: 0; background: transparent; padding: 0;
-      /* Área de toque 44px (WCAG 2.5.5/HIG): a caixa cresce 6px p/ cima e p/ baixo com margem negativa; a linha segue com 32px */
-      min-height: 44px; margin-block: -6px; padding-bottom: 6px;
-      display: flex; flex-direction: column; justify-content: flex-end; gap: 5px;
-      font-family: inherit; font-size: 11px; font-weight: 700; color: var(--text-muted);
-      cursor: pointer; text-align: left; position: relative;
-    }
-    .seg-bar { display: block; height: 5px; border-radius: 999px; background: var(--cream-muted); transition: background .2s ease; }
-    .seg.done .seg-bar { background: var(--gold); }
-    .seg.active .seg-bar { background: var(--coral); }
-    .seg.active { color: var(--forest-dark, var(--forest)); }
-    .seg:disabled { opacity: .45; cursor: not-allowed; }
-    .seg:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
-
-    /* Menos rolagem na etapa 1 (celular): só o cartão escolhido mostra a descrição */
-    @media (max-width: 639px) {
-      .step-kicker { display: none; }
-      .step-header { margin-bottom: 14px; }
-      .step-title { font-size: 24px; }
-      .step-desc { font-size: 13.5px; margin-top: 6px; }
-      .options-grid.compact .option-card:not(.selected) .option-meta { display: none; }
-      .options-grid.compact .option-card { padding: 12px 14px; min-height: 52px; }
-    }
-    @keyframes step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    #step-container.anim { animation: step-in .22s ease-out; }
-    @media (prefers-reduced-motion: reduce) { #step-container.anim { animation: none; } }
-
-    /* Main Layout */
-    .main-container {
-      max-width: 980px;
-      width: 100%;
-      margin: 20px auto 32px;
-      padding: 0 16px;
-      flex: 1;
-    }
-
-    @media (min-width: 640px) {
-      .main-container {
-        margin: 28px auto 48px;
-        padding: 0 24px;
-      }
-    }
-
-    .card {
-      background: var(--cream-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 18px;
-      box-shadow: var(--shadow);
-    }
-
-    @media (min-width: 640px) {
-      .card {
-        padding: 32px 36px;
-      }
-    }
-
-    .step-header {
-      margin-bottom: 22px;
-    }
-
-    .step-kicker {
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--coral);
-      margin-bottom: 6px;
-    }
-
-    .step-title {
-      font-size: clamp(26px, 4.5vw, 36px);
-      color: var(--forest);
-      line-height: 1.1;
-    }
-
-    .step-desc {
-      font-size: 14.5px;
-      color: var(--text-muted);
-      margin-top: 8px;
-      line-height: 1.6;
-    }
-
-    /* Alerts / Banners */
-    .notice {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 13.5px;
-      line-height: 1.55;
-      margin-bottom: 18px;
-      border: 1px solid transparent;
-    }
-
-    .notice-info {
-      background: var(--success-bg);
-      color: var(--success-text);
-      border-color: rgba(11, 61, 44, 0.14);
-    }
-
-    .notice-warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: var(--warn-border);
-    }
-
-    .notice-danger {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border-color: rgba(158, 38, 28, 0.25);
-    }
-
-    .notice-icon {
-      font-size: 17px;
-      line-height: 1.3;
-      flex-shrink: 0;
-    }
-
-    /* Grids & Option Cards */
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .options-grid.cols-2 {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-      }
-    }
-
-    @media (min-width: 960px) {
-      .options-grid.cols-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .option-card {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      border-radius: var(--radius-sm);
-      padding: 16px 18px;
-      min-height: 44px;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      position: relative;
-      width: 100%;
-    }
-
-    .option-card:hover {
-      border-color: var(--gold);
-    }
-
-    .option-card.selected {
-      border-color: var(--forest);
-      background: #F4F9F6;
-      box-shadow: 0 0 0 1px var(--forest);
-    }
-
-    .option-card.selected::after {
-      content: "✓";
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--forest);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .option-title {
-      font-weight: 600;
-      font-size: 15.5px;
-      color: var(--forest);
-      padding-right: 30px;
-      line-height: 1.35;
-    }
-
-    .option-price {
-      font-weight: 700;
-      font-size: 15.5px;
-      color: var(--coral);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .option-meta {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .tag-gold {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      color: #624616;
-      width: fit-content;
-      line-height: 1.3;
-    }
-
-    .subsection-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--forest);
-      margin: 24px 0 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    /* Guest Counter Rows */
-    .counter-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .counter-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      flex-wrap: wrap;
-    }
-
-    .counter-info strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--forest);
-    }
-
-    .counter-info span {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .counter-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-qty {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--cream);
-      color: var(--forest);
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease;
-    }
-
-    .btn-qty:hover {
-      background: var(--cream-muted);
-    }
-
-    .qty-input {
-      width: 64px;
-      height: 44px;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--forest);
-      background: #fff;
-      font-family: inherit;
-    }
-
-    .live-stats {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    @media (min-width: 480px) {
-      .live-stats {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-    }
-
-    .stat-box {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-    }
-
-    .stat-box small {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .stat-box strong {
-      display: block;
-      margin-top: 2px;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--forest);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Menu Cards with Photo Banner */
-    .photo-feature-strip {
-      display: grid;
-      grid-template-columns: 1fr;
-      margin-bottom: 18px;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-    }
-
-    @media (min-width: 640px) {
-      .photo-feature-strip {
-        grid-template-columns: 240px 1fr;
-      }
-    }
-
-    .photo-feature-strip img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      display: block;
-    }
-
-    @media (min-width: 640px) {
-      .photo-feature-strip img {
-        height: 100%;
-        aspect-ratio: auto;
-      }
-    }
-
-    .photo-feature-body {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
-
-    .photo-feature-body strong {
-      color: var(--forest);
-      font-size: 15.5px;
-      font-weight: 600;
-    }
-
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .menu-dishes {
-      margin-top: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--text);
-    }
-
-    .menu-dishes p + p {
-      margin-top: 6px;
-    }
-
-    .sauce-picker {
-      margin-top: 16px;
-      padding: 16px;
-      background: var(--cream);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-    }
-
-    .pill-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .choice-pill {
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .choice-pill.selected {
-      background: var(--forest);
-      color: #fff;
-      border-color: var(--forest);
-    }
-
-    /* Drinks Grid */
-    .drinks-toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .btn-mini {
-      min-height: 44px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--cream);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--forest);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease;
-    }
-
-    .btn-mini:hover {
-      background: var(--cream-muted);
-    }
-
-    .drinks-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .drinks-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 960px) {
-      .drinks-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .drink-chip {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      border-radius: var(--radius-sm);
-      min-height: 48px;
-      padding: 10px 14px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      text-align: left;
-      transition: all 0.15s ease;
-      width: 100%;
-    }
-
-    .drink-chip.selected {
-      border-color: var(--forest);
-      background: #F4F9F6;
-      font-weight: 600;
-    }
-
-    .drink-price {
-      color: var(--coral);
-      font-weight: 700;
-      white-space: nowrap;
-      font-size: 13.5px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .checkbox-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      min-height: 48px;
-      padding: 14px 16px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      font-size: 14px;
-      line-height: 1.45;
-    }
-
-    .checkbox-card input {
-      margin-top: 2px;
-      accent-color: var(--forest);
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .form-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .field label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--forest);
-      margin-bottom: 6px;
-    }
-
-    .field input[type="date"],
-    .field input[type="text"],
-    .field select,
-    .field textarea {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 16px;
-      background: #fff;
-      color: var(--text);
-    }
-
-    .field-check-inline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 44px;
-      margin-top: 8px;
-      font-weight: 500;
-      font-size: 14px;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .field-check-inline input {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--forest);
-      flex-shrink: 0;
-    }
-
-    /* Summary */
-    .summary-hero {
-      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
-      color: var(--cream);
-      border-radius: var(--radius-sm);
-      padding: 24px 20px;
-      margin-bottom: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .summary-hero {
-        padding: 28px;
-      }
-    }
-
-    .summary-hero-label {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--gold-soft);
-      font-weight: 600;
-    }
-
-    .summary-hero-total {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(34px, 7vw, 48px);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.08;
-      margin: 6px 0 8px;
-    }
-
-    .summary-hero-note {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: rgba(246, 242, 234, 0.92);
-    }
-
-    .summary-block {
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: var(--radius-sm);
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .summary-block h3 {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--forest);
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--cream-muted);
-      padding-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .kv-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding: 6px 0;
-      font-size: 14px;
-      flex-wrap: wrap;
-    }
-
-    .kv-row > :last-child {
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
-
-    .kv-row.total-line {
-      border-top: 1px dashed var(--border);
-      margin-top: 8px;
-      padding-top: 12px;
-      font-weight: 700;
-      color: var(--forest);
-      font-size: 15.5px;
-    }
-
-    .discount-pill {
-      display: inline-block;
-      background: var(--success-bg);
-      color: var(--success-text);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .inclusions-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-
-    @media (min-width: 640px) {
-      .inclusions-list {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .inclusions-list li::before {
-      content: "✓ ";
-      color: var(--forest);
-      font-weight: 700;
-    }
-
-    /* Desktop Navigation & CTA Buttons */
-    .nav-footer {
-      display: none;
-    }
-
-    @media (min-width: 640px) {
-      .nav-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-top: 28px;
-        padding-top: 20px;
-        border-top: 1px solid var(--border);
-      }
-    }
-
-    /* Sticky Bottom Bar no Mobile */
-    .mobile-sticky-bar {
-      position: sticky;
-      bottom: 0;
-      z-index: 30;
-      background: rgba(255, 253, 249, 0.97);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -6px 20px rgba(11, 61, 44, 0.08);
-      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    @media (min-width: 640px) {
-      .mobile-sticky-bar {
-        display: none;
-      }
-    }
-
-    body.has-host-badge .mobile-sticky-bar {
-      bottom: 96px;
-      margin: 0 12px 10px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(11, 61, 44, 0.16);
-    }
-
-    body.has-host-badge footer {
-      padding-bottom: 112px;
-    }
-
-    .sticky-summary-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .sticky-summary-value {
-      font-weight: 700;
-      color: var(--forest);
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sticky-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .sticky-actions .btn {
-      flex: 1;
-      min-height: 46px;
-      padding: 10px 14px;
-      font-size: 14px;
-    }
-
-    .sticky-actions .btn-back-compact {
-      flex: 0 0 auto;
-      min-width: 88px;
-    }
-
-    .btn {
-      min-height: 46px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--coral);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--coral-hover);
-    }
-
-    .btn-secondary {
-      background: var(--cream);
-      color: var(--forest);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--cream-muted);
-    }
-
-    .btn-whatsapp {
-      background: #1B8A4B;
-      color: #fff;
-      width: 100%;
-    }
-
-    .btn-whatsapp:hover {
-      background: #15723D;
-    }
-
-    .btn-visit {
-      background: var(--forest);
-      color: var(--cream);
-      width: 100%;
-    }
-
-    .btn-visit:hover {
-      background: var(--forest-dark);
-    }
-
-    .cta-stack {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    @media (min-width: 640px) {
-      .cta-stack {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .copy-feedback {
-      font-size: 13px;
-      color: var(--forest);
-      font-weight: 600;
-      text-align: center;
-      margin-top: 8px;
-      min-height: 20px;
-    }
-
-    .site-footer-note {
-      margin: 8px 0 0;
-      font-size: 12px;
-    }
-
-    .site-footer {
-      text-align: center;
-      padding: 20px 16px 32px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
   </style>
 </head>
 <body>
+  <!-- Versão conversacional do simulador: uma pergunta por tela, sem rolagem. O cálculo é o mesmo do index.html
+       (bloco "NÚCLEO" abaixo, conferido por tests/conversa-paridade.test.js). -->
+  <div class="intro" id="intro" role="region" aria-label="Apresentação do espaço">
+    <div id="slides"></div>
+    <div class="top"><div class="barras" id="barras"></div></div>
+    <img class="lg" id="logo-intro" src="assets/conversa/logo.png" alt="Colher de Pau · Espaço de Eventos" />
+    <button type="button" class="pular" id="pular">Pular apresentação →</button>
+    <div class="txt" id="intro-texto" aria-live="polite"></div>
+  </div>
 
-  <header class="hero">
-    <div class="hero-bg" id="hero-bg"></div>
-    <div class="hero-overlay">
-      <div class="hero-inner">
-        <div class="brand-row">
-          <span class="brand-badge" id="badge-location">Desde 2014 · Tubarão/SC</span>
-          <span class="brand-badge" id="capacity-badge">Eventos fechados · Até 120 pessoas</span>
-        </div>
-        <h1 class="hero-title" id="hero-title">Calcule o orçamento do seu evento exclusivo em Tubarão/SC</h1>
-        <p class="hero-sub" id="hero-sub">Casa inteira reservada para até 120 convidados, com cerimônia ao ar livre, deck, salão climatizado e buffet próprio. Escolha seu formato e veja os valores com desconto ao final.</p>
-        <div class="hero-actions">
-          <button type="button" class="hero-cta" id="btn-start-sim">Calcular meu orçamento</button>
-          <span class="hero-pill-note">Grátis e sem cadastro · Descontos aplicados no resumo</span>
-        </div>
-      </div>
+  <div class="app" id="app">
+    <div class="hero" aria-hidden="true">
+      <div class="foto" id="topo-foto"></div>
+      <img class="logo" id="logo-topo" src="assets/conversa/logo.png" alt="Colher de Pau · Espaço de Eventos" />
     </div>
-  </header>
+    <main class="panel">
+      <div class="prog" id="progresso" aria-hidden="true"></div>
+      <div class="stage" id="palco" aria-live="polite"></div>
+    </main>
+  </div>
+  <noscript><p style="padding:24px;font-family:sans-serif">Este simulador precisa de JavaScript. Fale com a gente pelo WhatsApp: (48) 99828-2753.</p></noscript>
 
-  <section class="showcase" aria-label="Conheça o espaço">
-    <div class="showcase-header">
-      <div class="showcase-kicker">Ambientes &amp; Estrutura</div>
-      <h2 class="showcase-title">Conheça os ambientes e diferenciais da casa</h2>
-      <p class="showcase-sub">Estrutura completa no Bairro São Bernardo para casamentos, formaturas, aniversários e confraternizações.</p>
-    </div>
-
-    <div class="gallery-grid" id="gallery-grid"></div>
-    <div class="diff-strip" id="diff-strip"></div>
-  </section>
-
-  <nav class="stepper-wrap" id="simulador-inicio" aria-label="Etapas da simulação">
-    <div class="stepper-inner">
-      <div class="stepper-mobile" id="stepper-mobile"></div>
-      <div class="stepper" id="stepper"></div>
-    </div>
-  </nav>
-
-  <main class="main-container">
-    <section class="card" id="step-container"></section>
-  </main>
-
-  <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Resumo rápido e navegação"></div>
-
-  <footer class="site-footer">
-    <div id="site-footer"></div>
-    <p class="site-footer-note" id="aviso-estatisticas">Usamos estatísticas de uso sem cookies para entender como o simulador é utilizado.</p>
-  </footer>
-
+  <script src="nucleo.js"></script>
   <script>
     // =========================================================================
-    // BLOCO DE CONFIGURAÇÃO JSON (Reutilizável para outros espaços de eventos)
+    // CONVERSA · FOTOS, NOME E TEXTOS (para trocar foto ou nome, mexa só aqui)
     // =========================================================================
-    const VENUE_CONFIG = {
-      brand: {
-        name: "Colher de Pau – Gastronomia e Eventos",
-        city: "Tubarão/SC",
-        address: "Rua Manoel Medeiros Filho, s/n, casa 12, Residencial Recanto das Águas, bairro São Bernardo, Tubarão/SC",
-        whatsappNumber: "5548998282753",
-        whatsappDisplay: "(48) 99828-2753",
-        since: "2014",
-        heroImage: "./assets/foto-1.jpg",
-        heroTitle: "Calcule o orçamento do seu evento exclusivo em Tubarão/SC",
-        heroSubtitle: "Casa inteira reservada para até 120 convidados, com cerimônia ao ar livre, deck, salão climatizado e buffet próprio. Escolha seu formato e veja os valores com desconto ao final.",
-        exclusivityNotice: "Atendemos exclusivamente eventos fechados no nosso espaço próprio (até 120 pessoas). Não funcionamos como restaurante aberto ao público e não realizamos buffet externo."
+    // Cada foto é um arquivo em assets/conversa/. Para trocar, substitua o arquivo
+    // (mesmo nome) ou aponte o campo para outro arquivo. Nada abaixo mexe no cálculo.
+    const CONVERSA = {
+      marca: {
+        nome: "Colher de Pau",
+        complemento: "Espaço de Eventos",
+        cidade: "Tubarão/SC",
+        logo: "assets/conversa/logo.png"
       },
-      gallery: [
-        {
-          image: "./assets/foto-2.jpg",
-          title: "Cerimônia ao Ar Livre",
-          subtitle: "Jardim arborizado com iluminação cênica para momentos inesquecíveis."
-        },
-        {
-          image: "./assets/foto-3.jpg",
-          title: "Deck & Móveis Rústicos",
-          subtitle: "Recepção acolhedora com cristaleiras, aparadores e decoração da casa."
-        },
-        {
-          image: "./assets/foto-4.jpg",
-          title: "Salão Climatizado & Balada",
-          subtitle: "Ambiente interno preparado para festa, DJ e pista, com música sempre dentro do salão."
-        },
-        {
-          image: "./assets/foto-5.jpg",
-          title: "Gastronomia Própria",
-          subtitle: "Buffet preparado na hora com louças premium e equipe dedicada."
-        }
-      ],
-      differentials: [
-        {
-          icon: "🏡",
-          title: "Espaço 100% Exclusivo",
-          text: "Apenas um evento por data, com estacionamento e privacidade total."
-        },
-        {
-          icon: "🪑",
-          title: "Estrutura & Decoração",
-          text: "Mesas, cadeiras, móveis rústicos, trilhos e itens decorativos inclusos."
-        },
-        {
-          icon: "🍽️",
-          title: "Louças & Equipe Base",
-          text: "Louças premium (com buffet), 2 garçons de cortesia e limpeza completa."
-        },
-        {
-          icon: "🤝",
-          title: "Assessoria Própria",
-          text: "Acompanhamento do planejamento ao dia do evento + apoio a fornecedores."
-        }
-      ],
-      photosByContext: {
-        buffet: {
-          image: "./assets/foto-5.jpg",
-          title: "Buffet preparado exclusivamente na nossa cozinha",
-          text: "Ao contratar o buffet da casa, você já conta com louças premium (pratos, talheres, taças e copos) e descontos automáticos na locação acima de 60 e 80 buffets."
-        },
-        drinks: {
-          image: "./assets/foto-6.jpg",
-          title: "Bar próprio com pagamento apenas pelo consumo real",
-          text: "Sem pacotes fechados por pessoa que encarecem o evento: você escolhe o que liberar e acerta somente o que for consumido."
-        }
+      fotos: {
+        entrada: "assets/conversa/entrada-noite.jpg",
+        cerimonia: "assets/conversa/cerimonia-lago.jpg",
+        deck: "assets/conversa/deck.jpg",
+        salao: "assets/conversa/salao.jpg",
+        buffet: "assets/conversa/buffet.jpg",
+        bar: "assets/conversa/bar.jpg",
+        aerea: "assets/conversa/vista-aerea.jpg",
+        balanco: "assets/conversa/balanco.jpg",
+        jardim: "assets/conversa/deck-arvore.jpg"
       },
-      rules: {
-        maxGuests: 120,
-        minBuffetGuests: 20,
-        extraWaitersThreshold: 50,
-        extraWaitersStep: 20,
-        extraWaiterUnitPrice: 150,
-        extraWaitersNote: "Acima de 50 adultos, é obrigatório contratar +1 garçom a cada 20 adultos a mais (51–70 = +1, 71–90 = +2, 91–110 = +3, 111–120 = +4), no valor de R$ 150,00 cada. Bebês e crianças até 10 anos não contam.",
-        childHalfPriceRate: 0.5,
-        childFreeMaxAge: 5,
-        childHalfMinAge: 6,
-        childHalfMaxAge: 10,
-        corkageBottleFee: 30,
-        corkageChoppPerLiterFee: 5,
-        eventMaxHours: 6,
-        ambientSound: "Sonorização ambiente com conexão via Bluetooth",
-        depositPercent: 30
+      // Foto do topo em cada pergunta.
+      fotoPorEtapa: { tipo: "cerimonia", formato: "deck", data: "entrada", convidados: "salao", menu: "buffet", molho: "buffet", bebidas: "bar", rolha: "bar", nome: "deck", carregando: "aerea", proposta: "cerimonia" },
+      // Apresentação em tela cheia, antes das perguntas. A última tela tem lista (li) e o botão final.
+      apresentacao: [
+        { foto: "entrada", k: "Bem-vindo", t: "Colher de Pau", p: "Era uma casa, hoje é o seu espaço de eventos. Mais de 10 anos realizando celebrações em Tubarão/SC, com o aconchego e o clima familiar de sempre." },
+        { foto: "jardim", k: "Espaço 100% exclusivo", t: "A casa inteira é só sua", p: "Realizamos apenas um evento por dia, com estacionamento e privacidade total. Eventos fechados, para até 120 pessoas." },
+        { foto: "aerea", k: "Vista aérea", t: "Casa, jardim e lago", p: "Uma casa cercada de palmeiras, com estacionamento no local e um lago que faz parte do cenário da cerimônia." },
+        { foto: "cerimonia", k: "Cerimônia ao ar livre", t: "Um cenário para o grande momento", p: "Jardim arborizado, palmeiras e o lago, com iluminação cênica para momentos inesquecíveis." },
+        { foto: "deck", k: "Deck & móveis rústicos", t: "Uma recepção que acolhe", p: "Recepção acolhedora, com móveis rústicos, cristaleiras, aparadores e decoração da casa." },
+        { foto: "salao", k: "Salão climatizado", t: "Conforto para a festa toda", p: "Ambiente interno climatizado, preparado para jantar, festa, DJ e pista, com música sempre dentro do salão." },
+        { foto: "buffet", k: "Gastronomia própria", t: "Buffet preparado na hora", p: "Preparado na nossa cozinha, com louças premium e equipe dedicada. Nossos clientes sempre elogiam os cardápios e as bebidas." },
+        { foto: "bar", k: "Bar próprio", t: "Você paga só o que for consumido", p: "Sem pacotes fechados por pessoa que encarecem o evento: você escolhe o que liberar e acerta somente o que for consumido." },
+        { foto: "balanco", k: "O que já vem com a casa", t: "Você cuida da festa, a gente do resto", li: ["Espaço com serviço completo", "Decoração da casa já inclusa: menos gasto com decoradora", "Limpeza antes e depois do evento", "Louça inclusa nos eventos com o nosso buffet", "2 garçons de cortesia e assessoria até o dia"], ultima: true }
+      ],
+      // Linha curta de diferenciais na proposta.
+      diferenciais: ["Casa inteira só para o seu evento", "Decoração da casa inclusa", "Limpeza antes e depois", "Louça inclusa com o nosso buffet"],
+      tipos: {
+        "casamento": { icone: "💍", curto: "Cerimônia, jantar e balada" },
+        "mini-wedding": { icone: "🥂", curto: "Intimista, sem balada" },
+        "formatura": { icone: "🎓", curto: "Individual ou compartilhada" },
+        "confra-social": { icone: "🎉", curto: "Aniversário, confra, chá" }
       },
-      periods: [
-        {
-          id: "2026",
-          validaAte: "2026-12-31",
-          rotuloValidade: "Promoção Especial 2026",
-          label: "Ainda em 2026 (Promoção Especial)",
-          badge: "Condição Promocional 2026",
-          description: "Tarifa única promocional de locação por dia da semana para qualquer tipo de evento em 2026, com 10% (>60) e 20% (>80) de desconto na locação.",
-          modalities: [
-            {
-              id: "2026-semana",
-              label: "Segunda a Sexta ou Domingo",
-              rentalPrice: 1000,
-              discounts: [
-                { minBuffets: 81, rate: 0.20, label: "20% (>80 buffets)" },
-                { minBuffets: 61, rate: 0.10, label: "10% (>60 buffets)" }
-              ],
-              note: "Qualquer evento realizado de segunda a sexta ou domingo em 2026."
-            },
-            {
-              id: "2026-sabado",
-              label: "Sábado",
-              rentalPrice: 1500,
-              discounts: [
-                { minBuffets: 81, rate: 0.20, label: "20% (>80 buffets)" },
-                { minBuffets: 61, rate: 0.10, label: "10% (>60 buffets)" }
-              ],
-              note: "Qualquer evento realizado aos sábados em 2026."
-            }
-          ]
-        },
-        {
-          id: "2027",
-          validaAte: "2027-12-31",
-          rotuloValidade: "Tabela Oficial 2027",
-          label: "Eventos em 2027 (Tabela Oficial)",
-          badge: "Tabela Oficial 2027",
-          description: "Valores oficiais por tipo de evento e modalidade para reservas em 2027."
-        }
-      ],
-      eventCategories: [
-        {
-          id: "casamento",
-          name: "Casamento Completo",
-          description: "Cerimônia no jardim, recepção no deck e festa com balada no salão climatizado.",
-          badge: "Experiência completa",
-          modalities: [
-            {
-              id: "casamento-completo",
-              label: "Com balada (qualquer dia da semana)",
-              rentalPrice: 3500,
-              discounts: [
-                { minBuffets: 81, rate: 0.10, label: "10% (>80 buffets)" },
-                { minBuffets: 61, rate: 0.05, label: "5% (>60 buffets)" }
-              ],
-              note: "Inclui área de cerimônia ao ar livre, deck aconchegante e salão climatizado para a balada."
-            }
-          ]
-        },
-        {
-          id: "mini-wedding",
-          name: "Mini-Wedding",
-          description: "Formato intimista ou casamento civil, sem balada.",
-          badge: "Intimista · Sem balada",
-          modalities: [
-            {
-              id: "mini-semana-dom",
-              label: "Segunda a Sexta ou Domingo",
-              rentalPrice: 2500,
-              discounts: [
-                { minBuffets: 81, rate: 0.15, label: "15% (>80 buffets)" },
-                { minBuffets: 61, rate: 0.10, label: "10% (>60 buffets)" }
-              ],
-              note: "Clima acolhedor para almoços ou jantares comemorativos (exceto sábados)."
-            },
-            {
-              id: "mini-sabado",
-              label: "Sábado",
-              rentalPrice: 3200,
-              discounts: [
-                { minBuffets: 81, rate: 0.15, label: "15% (>80 buffets)" },
-                { minBuffets: 61, rate: 0.10, label: "10% (>60 buffets)" }
-              ],
-              note: "Formato intimista aos sábados, sem balada."
-            }
-          ]
-        },
-        {
-          id: "formatura",
-          name: "Formatura",
-          description: "Possibilidade de unir 2 ou 3 formandos no mesmo evento (até 120 convidados no total).",
-          badge: "Individual ou compartilhada",
-          modalities: [
-            {
-              id: "formatura-jantar",
-              label: "Recepção e jantar (sem balada)",
-              rentalPrice: 2200,
-              discounts: [
-                { minBuffets: 81, rate: 0.15, label: "15% (>80 buffets)" },
-                { minBuffets: 61, rate: 0.10, label: "10% (>60 buffets)" }
-              ],
-              note: "Ideal para celebrar a colação com jantar especial para família e amigos."
-            },
-            {
-              id: "formatura-completo",
-              label: "Completo (recepção + balada)",
-              rentalPrice: 2700,
-              discounts: [
-                { minBuffets: 81, rate: 0.15, label: "15% (>80 buffets)" },
-                { minBuffets: 61, rate: 0.10, label: "10% (>60 buffets)" }
-              ],
-              note: "Jantar + ambiente interno climatizado para baile e DJ."
-            }
-          ]
-        },
-        {
-          id: "confra-social",
-          name: "Confraternização / Aniversário / Chá",
-          description: "Confraternizações, aniversários, bodas, Chá de Bebê e Chá de Casa Nova.",
-          badge: "Social & Corporativo",
-          modalities: [
-            {
-              id: "confra-semana",
-              label: "Qualquer dia (exceto sábados)",
-              rentalPrice: 1500,
-              discounts: [
-                { minBuffets: 90, rate: 0.20, label: "20% (90+ buffets)" },
-                { minBuffets: 70, rate: 0.15, label: "15% (70+ buffets)" },
-                { minBuffets: 50, rate: 0.10, label: "10% (50+ buffets)" }
-              ],
-              note: "Uso completo dos ambientes de segunda a sexta ou domingo."
-            },
-            {
-              id: "confra-sabado",
-              label: "Sábado",
-              rentalPrice: 2250,
-              discounts: [
-                { minBuffets: 90, rate: 0.20, label: "20% (90+ buffets)" },
-                { minBuffets: 70, rate: 0.15, label: "15% (70+ buffets)" },
-                { minBuffets: 50, rate: 0.10, label: "10% (50+ buffets)" }
-              ],
-              note: "Disponibilidade para sábados."
-            }
-          ]
-        }
-      ],
-      menus: [
-        {
-          id: "menu-01",
-          name: "Menu 01",
-          pricePerPerson: 90,
-          badge: "Mais completo · Com Churrasco",
-          hasPastaChoice: true,
-          mains: [
-            "Churrasco completo (bovino, suíno e linguiça)",
-            "Strogonoff de frango",
-            "Cuca de legumes",
-            "Arroz branco e Arroz piamontês",
-            "Massa penne (molho pomodoro ou molho branco)",
-            "Farofa, Batata palha, Salpicão e Maionese",
-            "Mix de folhas verdes com lascas de manga",
-            "Tomate com manjericão e cebolas"
-          ],
-          desserts: ["Mousse de Maracujá", "Mousse de Limão", "Pudim de leite"]
-        },
-        {
-          id: "menu-02",
-          name: "Menu 02",
-          pricePerPerson: 80,
-          badge: "Clássico da Casa",
-          hasPastaChoice: true,
-          mains: [
-            "Frango gratinado com molho de mostarda e creme de cebola",
-            "Filé ao molho madeira c/ champignon",
-            "Strogonoff de frango",
-            "Cuca de legumes",
-            "Arroz branco e Arroz piamontês",
-            "Massa penne (molho pomodoro ou molho branco)",
-            "Farofa, Batata palha e Maionese",
-            "Mix de folhas verdes",
-            "Tomate com manjericão e cebolas"
-          ],
-          desserts: ["Mousse de Limão", "Pudim de leite"]
-        },
-        {
-          id: "menu-03",
-          name: "Menu 03",
-          pricePerPerson: 70,
-          badge: "Essencial",
-          hasPastaChoice: true,
-          mains: [
-            "Pernil suíno no forno",
-            "Filé ao molho madeira c/ champignon",
-            "Strogonoff de frango",
-            "Cuca de legumes",
-            "Arroz branco",
-            "Massa penne (molho pomodoro ou molho branco)",
-            "Farofa, Batata palha e Maionese",
-            "Mix de folhas verdes com manga",
-            "Tomate com manjericão e cebolas"
-          ],
-          desserts: ["Mousse de Limão", "Pudim de leite"]
-        },
-        {
-          id: "somente-locacao",
-          name: "Somente Locação do Espaço",
-          pricePerPerson: 0,
-          badge: "Sem buffet da casa",
-          hasPastaChoice: false,
-          mains: [
-            "Contratação apenas do espaço (sem serviço de buffet da casa).",
-            "Atenção: louças premium são inclusas somente com contratação de buffet.",
-            "Não é autorizado uso da cozinha por equipe externa nem fritar na hora; entradinhas prontas, salgadinhos, docinhos e bolos são permitidos."
-          ],
-          desserts: []
-        }
-      ],
-      drinks: [
-        { id: "agua", name: "Água", price: 3, alcoholic: false },
-        { id: "refri", name: "Refri lata", price: 5, alcoholic: false },
-        { id: "tonica", name: "Água tônica", price: 5, alcoholic: false },
-        { id: "suco", name: "Suco de laranja", price: 5, alcoholic: false },
-        { id: "baly", name: "Energético Baly", price: 9, alcoholic: false },
-        { id: "redbull", name: "Red Bull", price: 14, alcoholic: false },
-        { id: "vodka", name: "Dose de Vodka", price: 10, alcoholic: true },
-        { id: "campari", name: "Dose de Campari", price: 10, alcoholic: true },
-        { id: "vinho-taca", name: "Taça Vinho Colonial", price: 12, alcoholic: true },
-        { id: "red-label", name: "Dose de Red Label", price: 12, alcoholic: true },
-        { id: "cerveja-600", name: "Cerveja 600ml", price: 14, alcoholic: true },
-        { id: "caip-vinho", name: "Caipirinha de Vinho", price: 20, alcoholic: true },
-        { id: "caip-vodka", name: "Caipirinha de Vodka", price: 20, alcoholic: true },
-        { id: "gin-tonica", name: "Gin Tônica", price: 22, alcoholic: true },
-        { id: "gin-tropical", name: "Gin Tropical", price: 25, alcoholic: true }
-      ],
-      inclusions: [
-        { text: "Uso completo do espaço (área de cerimônia, deck, salão climatizado e estacionamento)", always: true },
-        { text: "Mesas e cadeiras para até 120 convidados", always: true },
-        { text: "Louças premium (pratos, talheres, taças e copos) — somente com buffet contratado", always: false },
-        { text: "2 garçons profissionais de cortesia (acima de 50 adultos: +1 garçom a cada 20 adultos a mais, R$ 150,00/cada)", always: true },
-        { text: "Limpeza completa antes e após o evento", always: true },
-        { text: "Móveis rústicos (cristaleiras, aparadores, biombos) e itens de decoração da casa", always: true },
-        { text: "Assessoria personalizada do planejamento ao dia do evento + suporte a fornecedores", always: true }
+      molhos: [
+        { nome: "Molho pomodoro", desc: "Tomate fresco e manjericão." },
+        { nome: "Molho branco", desc: "Cremoso, no estilo da casa." }
       ]
     };
 
     // =========================================================================
-    // ESTADO E LÓGICA DO SIMULADOR
+    // CONVERSA · ESTADO DA TELA (o cálculo usa só o `state` e as funções acima)
     // =========================================================================
-    const STEPS = [
-      { id: 1, title: "Evento" },
-      { id: 2, title: "Convidados" },
-      { id: 3, title: "Gastronomia" },
-      { id: 4, title: "Bebidas & Data" },
-      { id: 5, title: "Resumo & Valores" }
-    ];
+    // Pontos de partida da conversa (o valor só aparece no final).
+    Object.assign(state, { period: "2027", categoryId: "casamento", modalityId: "casamento-completo", adults: 50, childrenHalf: 0, childrenFree: 0, menuId: "menu-01", selectedDrinks: [] });
 
-    const state = {
-      step: 1,
-      period: "2027",
-      promo2026ModalityId: "2026-sabado",
-      categoryId: "casamento",
-      modalityId: "casamento-completo",
-      adults: 60,
-      childrenHalf: 5,
-      childrenFree: 3,
-      menuId: "menu-01",
-      pastaSauce: "Molho pomodoro",
-      selectedDrinks: ["agua", "refri", "suco", "cerveja-600", "caip-vodka"],
-      corkageBottles: false,
-      corkageChopp: false,
-      eventDate: "",
-      dateUndefined: false,
-      dateError: "",
-      dataSemTabela: "",
-      clientName: ""
-    };
+    const ui = { intro: true, slide: 0, etapa: "tipo", dir: 1, tipoOk: false, menuOk: false, sabado: null, carregando: false, folha: false };
 
-    const escapeHtml = (txt) => String(txt).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const el = (id) => document.getElementById(id);
+    const foto = (chave) => CONVERSA.fotos[chave] || "";
+    const primeiroNome = () => (state.clientName || "").trim().split(/\s+/)[0] || "";
+    const ehSabado = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).getDay() === 6; };
+    const temEscolhaDeSabado = () => state.dateUndefined && (state.categoryId === "mini-wedding" || state.categoryId === "confra-social");
 
-    const brl = (val) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-
-    function getSelectedPeriod() {
-      return VENUE_CONFIG.periods.find(p => p.id === state.period) || VENUE_CONFIG.periods[1];
+    function etapas() {
+      const a = ["tipo"];
+      if (ui.tipoOk && state.categoryId === "formatura") a.push("formato");
+      a.push("data", "convidados", "menu");
+      if (ui.menuOk && getSelectedMenu().hasPastaChoice) a.push("molho");
+      a.push("bebidas", "rolha", "nome", "proposta");
+      return a;
     }
 
-    function getSelectedCategory() {
-      return VENUE_CONFIG.eventCategories.find(c => c.id === state.categoryId) || VENUE_CONFIG.eventCategories[0];
-    }
-
-    function getSelectedModality() {
-      if (state.period === "2026") {
-        const p = getSelectedPeriod();
-        return p.modalities.find(m => m.id === state.promo2026ModalityId) || p.modalities[0];
-      }
+    // Data e modalidade andam juntas, como na página completa (H3, H4, H7).
+    function aplicarModalidade() {
       const cat = getSelectedCategory();
-      return cat.modalities.find(m => m.id === state.modalityId) || cat.modalities[0];
-    }
-
-    function getSelectedMenu() {
-      return VENUE_CONFIG.menus.find(m => m.id === state.menuId) || VENUE_CONFIG.menus[0];
-    }
-
-    function computeQuote() {
-      const periodObj = getSelectedPeriod();
-      const category = getSelectedCategory();
-      const modality = getSelectedModality();
-      const menu = getSelectedMenu();
-      const hasBuffet = menu.pricePerPerson > 0;
-
-      const totalGuests = state.adults + state.childrenHalf + state.childrenFree;
-      const rawBuffetEquivalent = state.adults + (state.childrenHalf * VENUE_CONFIG.rules.childHalfPriceRate);
-      const effectiveBuffetCount = hasBuffet
-        ? Math.max(VENUE_CONFIG.rules.minBuffetGuests, rawBuffetEquivalent)
-        : 0;
-      const minBuffetApplied = hasBuffet && rawBuffetEquivalent < VENUE_CONFIG.rules.minBuffetGuests;
-
-      let appliedDiscount = null;
-      if (hasBuffet && modality.discounts) {
-        const sorted = [...modality.discounts].sort((a, b) => b.minBuffets - a.minBuffets);
-        appliedDiscount = sorted.find(d => effectiveBuffetCount >= d.minBuffets) || null;
-      }
-
-      const baseRental = modality.rentalPrice;
-      const discountAmount = appliedDiscount ? baseRental * appliedDiscount.rate : 0;
-      const finalRental = baseRental - discountAmount;
-      const depositAmount = finalRental * (VENUE_CONFIG.rules.depositPercent / 100);
-
-      const buffetSubtotal = hasBuffet ? effectiveBuffetCount * menu.pricePerPerson : 0;
-
-      const extraWaitersBase = state.adults;
-      const extraWaitersCount = extraWaitersBase > VENUE_CONFIG.rules.extraWaitersThreshold
-        ? Math.ceil((extraWaitersBase - VENUE_CONFIG.rules.extraWaitersThreshold) / VENUE_CONFIG.rules.extraWaitersStep)
-        : 0;
-      const extraWaitersRequired = extraWaitersCount > 0;
-      const extraWaitersSubtotal = extraWaitersCount * VENUE_CONFIG.rules.extraWaiterUnitPrice;
-
-      const totalEstimated = finalRental + buffetSubtotal + extraWaitersSubtotal;
-      const overCapacity = totalGuests > VENUE_CONFIG.rules.maxGuests;
-
-      return {
-        periodObj,
-        category,
-        modality,
-        menu,
-        hasBuffet,
-        totalGuests,
-        rawBuffetEquivalent,
-        effectiveBuffetCount,
-        minBuffetApplied,
-        appliedDiscount,
-        baseRental,
-        discountAmount,
-        finalRental,
-        depositAmount,
-        buffetSubtotal,
-        extraWaitersBase,
-        extraWaitersCount,
-        extraWaitersRequired,
-        extraWaitersSubtotal,
-        totalEstimated,
-        overCapacity
-      };
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO
-    // =========================================================================
-    function renderStaticShowcase() {
-      document.getElementById("hero-bg").style.backgroundImage = `url('${VENUE_CONFIG.brand.heroImage}')`;
-      document.getElementById("badge-location").textContent = `Desde ${VENUE_CONFIG.brand.since} · ${VENUE_CONFIG.brand.city}`;
-      document.getElementById("capacity-badge").textContent = `Eventos fechados · Até ${VENUE_CONFIG.rules.maxGuests} pessoas`;
-      document.getElementById("hero-title").textContent = VENUE_CONFIG.brand.heroTitle;
-      document.getElementById("hero-sub").textContent = VENUE_CONFIG.brand.heroSubtitle;
-
-      document.getElementById("gallery-grid").innerHTML = VENUE_CONFIG.gallery.map(item => `
-        <article class="gallery-card">
-          <div class="gallery-img-wrap">
-            <img src="${item.image}" alt="${item.title}" loading="lazy" />
-          </div>
-          <div class="gallery-caption">
-            <strong>${item.title}</strong>
-            <span>${item.subtitle}</span>
-          </div>
-        </article>
-      `).join("");
-
-      document.getElementById("diff-strip").innerHTML = VENUE_CONFIG.differentials.map(d => `
-        <div class="diff-item">
-          <span class="diff-icon">${d.icon}</span>
-          <div>
-            <strong>${d.title}</strong>
-            <span>${d.text}</span>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("site-footer").textContent =
-        `${VENUE_CONFIG.brand.name} · ${VENUE_CONFIG.brand.address} · WhatsApp ${VENUE_CONFIG.brand.whatsappDisplay}`;
-
-      document.getElementById("btn-start-sim").addEventListener("click", () => {
-        document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
-      });
-    }
-
-    function scrollToStepTop() {
-      requestAnimationFrame(() => {
-        // Usa a posição de layout (offsetTop), não o retângulo: a barra de abas é sticky
-        // e, quando fixa, o retângulo dela fica em 0 e a página não subiria.
-        const targetEl = document.getElementById("simulador-inicio") || document.getElementById("step-container");
-        if (targetEl) {
-          let y = 0;
-          for (let n = targetEl; n; n = n.offsetParent) y += n.offsetTop;
-          window.scrollTo({ top: Math.max(0, y - 8), behavior: "instant" });
-        } else {
-          window.scrollTo(0, 0);
-        }
-      });
-    }
-
-    // H7c: ao recusar a data, traz o aviso para a área visível (abaixo da barra de etapas
-    // sticky e acima da barra fixa do rodapé) e move o foco para ele.
-    function revelarAviso(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (el.focus) el.focus({ preventScroll: true });
-      if (!el.getBoundingClientRect) return;
-      const topBar = document.querySelector(".stepper-wrap");
-      const bottomBar = document.getElementById("mobile-sticky-bar");
-      const topH = topBar && topBar.offsetHeight ? topBar.offsetHeight : 0;
-      const botH = bottomBar && bottomBar.offsetHeight ? bottomBar.offsetHeight : 0;
-      const r = el.getBoundingClientRect();
-      if (r.top < topH + 8 || r.bottom > window.innerHeight - botH - 8) {
-        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - topH - 12), behavior: "instant" });
-      }
-    }
-
-    function renderStepper() {
-      const currentStepObj = STEPS.find(s => s.id === state.step) || STEPS[0];
-      const pct = Math.round((state.step / STEPS.length) * 100);
-      const mobileEl = document.getElementById("stepper-mobile");
-      if (mobileEl) {
-        mobileEl.innerHTML = `
-          <div class="stepper-mobile-top">
-            <span class="smt-name">${currentStepObj.title}</span>
-            <span class="smt-of tabular">Etapa ${state.step} de ${STEPS.length}</span>
-          </div>
-          <div class="seg-row" role="group" aria-label="Ir para a etapa">
-            ${STEPS.map(s => {
-              const cls = s.id === state.step ? "active" : (s.id < state.step ? "done" : "");
-              const trava = !podeIrParaEtapa(s.id) ? ' disabled aria-disabled="true" aria-describedby="aviso-lotacao"' : "";
-              return `<button type="button" class="seg ${cls}" data-go-step="${s.id}" aria-label="Etapa ${s.id}: ${s.title}" ${s.id === state.step ? 'aria-current="step"' : ""}${trava}><span class="seg-bar"></span></button>`;
-            }).join("")}
-          </div>
-        `;
-        mobileEl.querySelectorAll("[data-go-step]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const target = Number(btn.getAttribute("data-go-step"));
-            if (!podeIrParaEtapa(target)) return;
-            state.step = target;
-            render();
-            scrollToStepTop();
-          });
-        });
-      }
-
-      const el = document.getElementById("stepper");
-      el.innerHTML = STEPS.map(s => {
-        const cls = s.id === state.step ? "active" : (s.id < state.step ? "done" : "");
-        // H5: o motivo do bloqueio vai só pro leitor de tela (title + aria-describedby), sem texto visível novo.
-        const travada = !podeIrParaEtapa(s.id)
-          ? `disabled aria-disabled="true" title="Acima de ${VENUE_CONFIG.rules.maxGuests} pessoas: reduza a lista na etapa 2" aria-describedby="aviso-lotacao"`
-          : "";
-        return `
-          <button type="button" class="step-pill ${cls}" data-go-step="${s.id}" ${travada}>
-            <span class="step-num">${s.id < state.step ? "✓" : s.id}</span>
-            <span class="step-label">${s.title}</span>
-          </button>
-        `;
-      }).join("");
-
-      el.querySelectorAll("[data-go-step]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const target = Number(btn.getAttribute("data-go-step"));
-          if (!podeIrParaEtapa(target)) return;
-          state.step = target;
-          render();
-          scrollToStepTop();
-        });
-      });
-    }
-
-    function renderMobileStickyBar() {
-      const bar = document.getElementById("mobile-sticky-bar");
-      if (!bar) return;
-      const q = computeQuote();
-      const nextLabels = {
-        1: "Definir convidados",
-        2: "Escolher cardápio",
-        3: "Bebidas e data",
-        4: "Ver orçamento"
-      };
-
-      if (state.step === 5) {
-        const waQuoteUrl = `https://wa.me/${VENUE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppText("quote"))}`;
-        bar.innerHTML = `
-          <div class="sticky-summary-line">
-            <span>Total estimado (${q.totalGuests} conv.)</span>
-            <span class="sticky-summary-value">${brl(q.totalEstimated)}</span>
-          </div>
-          <div class="sticky-actions">
-            <button type="button" class="btn btn-secondary btn-back-compact" id="sticky-prev">Ajustar</button>
-            <a data-evento="whatsapp-orcamento" href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Enviar no WhatsApp</a>
-          </div>
-        `;
-        const sPrev = document.getElementById("sticky-prev");
-        if (sPrev) sPrev.addEventListener("click", () => {
-          state.step = 4;
-          render();
-          document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
-        });
+      const data = !state.dateUndefined && state.eventDate ? state.eventDate : "";
+      if (data) {
+        state.period = periodoDaData(data) || state.period;
+        if (state.period === "2026") state.promo2026ModalityId = ehSabado(data) ? "2026-sabado" : "2026-semana";
+        else state.modalityId = modalidadePelaData(cat.id, data) || state.modalityId;
         return;
       }
-
-      const summaryLeft = `${q.totalGuests} convidados · ${q.hasBuffet ? q.menu.name : "Só locação"}`;
-      const summaryRight = q.overCapacity
-        ? `Acima de ${VENUE_CONFIG.rules.maxGuests} conv.`
-        : "Valores no passo 5";
-      const semTabela = periodosDisponiveis().length === 0 && state.step === 1;
-      const bloqueioSemTabela = semTabela
-        ? 'disabled aria-disabled="true" aria-describedby="aviso-tabela-indisponivel"'
-        : "";
-
-      bar.innerHTML = `
-        <div class="sticky-summary-line">
-          <span>${summaryLeft}</span>
-          <span class="sticky-summary-value">${summaryRight}</span>
-        </div>
-        <div class="sticky-actions">
-          ${state.step > 1 ? `<button type="button" class="btn btn-secondary btn-back-compact" id="sticky-prev">Voltar</button>` : ""}
-          <button type="button" class="btn btn-primary" id="sticky-next" ${q.overCapacity && state.step >= 2 ? 'disabled aria-disabled="true"' : bloqueioSemTabela}>${nextLabels[state.step]}</button>
-        </div>
-      `;
-
-      const sPrev = document.getElementById("sticky-prev");
-      if (sPrev) sPrev.addEventListener("click", () => {
-        state.step = Math.max(1, state.step - 1);
-        render();
-        scrollToStepTop();
-      });
-
-      const sNext = document.getElementById("sticky-next");
-      if (sNext) sNext.addEventListener("click", () => {
-        if (!podeIrParaEtapa(Math.min(5, state.step + 1))) return;
-        state.step = Math.min(5, state.step + 1);
-        render();
-        scrollToStepTop();
-      });
+      const disp = periodosDisponiveis();
+      state.period = disp.some(p => p.id === "2027") ? "2027" : (disp[0] ? disp[0].id : state.period);
+      if (cat.id === "mini-wedding") state.modalityId = ui.sabado ? "mini-sabado" : "mini-semana-dom";
+      else if (cat.id === "confra-social") state.modalityId = ui.sabado ? "confra-sabado" : "confra-semana";
     }
 
-    function renderStep1() {
-      const selectedPeriod = getSelectedPeriod();
-      const selectedCat = getSelectedCategory();
-      const selectedMod = getSelectedModality();
-      const modalityOptions = state.period === "2026" ? selectedPeriod.modalities : selectedCat.modalities;
-
-      return `
-        <div class="step-header">
-          <div class="step-kicker">Etapa 1 de 5</div>
-          <h2 class="step-title">Quando e qual será o seu evento?</h2>
-          <p class="step-desc">Escolha o período, o tipo de celebração e o dia. Os valores detalhados com descontos aparecem no resumo final.</p>
-        </div>
-
-        ${state.dateError === "sem-tabela" ? `
-          <div class="notice notice-danger" id="aviso-data-sem-tabela" tabindex="-1" role="alert">
-            <span class="notice-icon">⚠️</span>
-            <div>Ainda não temos tabela de preços para essa data (valores até ${dataParaBR(dataMaxima())}). <a href="${waTabelaUrl(`Olá! Gostaria de saber os valores para um evento em ${dataParaBR(state.dataSemTabela)}.`)}" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a></div>
-          </div>` : ""}
-        ${periodosDisponiveis().length === 0 ? `
-          <div class="notice notice-danger" id="aviso-tabela-indisponivel" role="alert">
-            <span class="notice-icon">⚠️</span>
-            <div>Tabela de preços em atualização. Fale com a Colher de Pau pelo <a href="${waTabelaUrl("Olá! Gostaria de saber os valores para um evento.")}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</div>
-          </div>` : ""}
-
-        <div class="notice notice-info">
-          <span class="notice-icon">🏡</span>
-          <div><strong>Atendimento exclusivo:</strong> ${VENUE_CONFIG.brand.exclusivityNotice}</div>
-        </div>
-
-        <div class="subsection-title">1. Data estimada do evento</div>
-        <div class="form-grid" style="margin-bottom: 18px;">
-          <div class="field">
-            <label for="input-date">Data estimada do evento</label>
-            <input type="date" id="input-date" min="${relogio.hoje()}" ${dataMaxima() ? `max="${dataMaxima()}"` : ""} value="${state.eventDate}" ${state.dateUndefined ? "disabled" : ""} />
-            ${state.dateError === "passado" ? `
-            <div class="notice notice-danger" role="alert">
-              <span class="notice-icon">⚠️</span>
-              <div>Escolha uma data a partir de hoje.</div>
-            </div>` : ""}
-            <label class="field-check-inline">
-              <input type="checkbox" id="chk-date-undef" ${state.dateUndefined ? "checked" : ""} />
-              Ainda estou definindo a data
-            </label>
-          </div>
-        </div>
-
-        <div class="subsection-title">2. Período / Tabela</div>
-        ${periodosDisponiveis().length === 0 ? "" : `
-        <div class="options-grid cols-2 compact">
-          ${periodosDisponiveis().map(p => `
-            <button type="button" class="option-card ${p.id === state.period ? "selected" : ""}" data-period="${p.id}">
-              <span class="tag-gold">${p.badge}</span>
-              <div class="option-title">${p.label}</div>
-              <div class="option-meta">${p.description}</div>
-            </button>
-          `).join("")}
-        </div>`}
-
-        <div class="subsection-title">3. Tipo de Evento</div>
-        <div class="options-grid cols-2 compact">
-          ${VENUE_CONFIG.eventCategories.map(cat => `
-            <button type="button" class="option-card ${cat.id === selectedCat.id ? "selected" : ""}" data-cat="${cat.id}">
-              <span class="tag-gold">${cat.badge}</span>
-              <div class="option-title">${cat.name}</div>
-              <div class="option-meta">${cat.description}</div>
-            </button>
-          `).join("")}
-        </div>
-
-        <div class="subsection-title">4. Modalidade / Dia da Semana</div>
-        <div class="options-grid cols-2 compact">
-          ${modalityOptions.map(mod => `
-            <button type="button" class="option-card ${mod.id === selectedMod.id ? "selected" : ""}" data-mod="${mod.id}">
-              <div class="option-title">${mod.label}</div>
-              <div class="option-meta">${mod.note}</div>
-              <span class="tag-gold">Desconto progressivo com buffet: ${mod.discounts.map(d => d.label).reverse().join(" · ")}</span>
-            </button>
-          `).join("")}
-        </div>
-
-        <div class="nav-footer">
-          <span></span>
-          <button type="button" class="btn btn-primary" id="btn-next" ${periodosDisponiveis().length === 0 ? 'disabled aria-disabled="true" aria-describedby="aviso-tabela-indisponivel"' : ""}>Definir convidados</button>
-        </div>
-      `;
+    function mudarData(val) {
+      state.dateError = "";
+      state.dataSemTabela = "";
+      if (val && val < relogio.hoje()) { state.eventDate = ""; state.dateError = "passado"; }
+      else if (val && periodoDaData(val) === null) { state.eventDate = ""; state.dateError = "sem-tabela"; state.dataSemTabela = val; }
+      else { state.eventDate = val; if (val) state.dateUndefined = false; }
+      aplicarModalidade();
     }
 
-    function renderStep2() {
-      const q = computeQuote();
-      return `
-        <div class="step-header">
-          <div class="step-kicker">Etapa 2 de 5</div>
-          <h2 class="step-title">Quantos convidados você espera?</h2>
-          <p class="step-desc">Crianças de 6 a 10 anos têm 50% de desconto no buffet e até 5 anos são cortesia.</p>
-        </div>
-
-        <div class="counter-list">
-          <div class="counter-row">
-            <div class="counter-info">
-              <strong>Adultos e jovens (11+ anos)</strong>
-              <span>Valor integral do buffet</span>
-            </div>
-            <div class="counter-controls">
-              <button type="button" class="btn-qty" data-delta="-5" data-field="adults">−5</button>
-              <button type="button" class="btn-qty" data-delta="-1" data-field="adults">−</button>
-              <input type="number" min="0" max="120" class="qty-input" data-input="adults" value="${state.adults}" aria-label="Adultos" />
-              <button type="button" class="btn-qty" data-delta="1" data-field="adults">+</button>
-              <button type="button" class="btn-qty" data-delta="5" data-field="adults">+5</button>
-            </div>
-          </div>
-
-          <div class="counter-row">
-            <div class="counter-info">
-              <strong>Crianças de 6 a 10 anos</strong>
-              <span>Pagam 50% do valor do buffet</span>
-            </div>
-            <div class="counter-controls">
-              <button type="button" class="btn-qty" data-delta="-1" data-field="childrenHalf">−</button>
-              <input type="number" min="0" max="120" class="qty-input" data-input="childrenHalf" value="${state.childrenHalf}" aria-label="Crianças de 6 a 10 anos" />
-              <button type="button" class="btn-qty" data-delta="1" data-field="childrenHalf">+</button>
-            </div>
-          </div>
-
-          <div class="counter-row">
-            <div class="counter-info">
-              <strong>Crianças até 5 anos</strong>
-              <span>Grátis no buffet (contam na lotação máxima de 120 pessoas)</span>
-            </div>
-            <div class="counter-controls">
-              <button type="button" class="btn-qty" data-delta="-1" data-field="childrenFree">−</button>
-              <input type="number" min="0" max="120" class="qty-input" data-input="childrenFree" value="${state.childrenFree}" aria-label="Crianças até 5 anos" />
-              <button type="button" class="btn-qty" data-delta="1" data-field="childrenFree">+</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="live-stats">
-          <div class="stat-box">
-            <small>Lotação total no espaço</small>
-            <strong>${q.totalGuests} / ${VENUE_CONFIG.rules.maxGuests} pessoas</strong>
-          </div>
-          <div class="stat-box">
-            <small>Equivalente em buffets</small>
-            <strong>${q.rawBuffetEquivalent.toString().replace(".", ",")} buffets</strong>
-          </div>
-        </div>
-
-        <div style="margin-top: 16px;">
-          ${q.overCapacity ? `
-            <div class="notice notice-danger" id="aviso-lotacao">
-              <span class="notice-icon">⚠️</span>
-              <div><strong>Capacidade máxima excedida:</strong> O espaço comporta até <strong>${VENUE_CONFIG.rules.maxGuests} pessoas</strong> em contrato. Reduza a lista para prosseguir.</div>
-            </div>
-          ` : ""}
-
-          ${q.rawBuffetEquivalent < VENUE_CONFIG.rules.minBuffetGuests ? `
-            <div class="notice notice-warn">
-              <span class="notice-icon">🍽️</span>
-              <div><strong>Mínimo para buffet (${VENUE_CONFIG.rules.minBuffetGuests} pessoas):</strong> Se optar por buffet da casa, será considerado o mínimo contratual de ${VENUE_CONFIG.rules.minBuffetGuests} buffets. Para grupos menores, você também pode escolher <em>Somente Locação</em> na próxima etapa.</div>
-            </div>
-          ` : ""}
-
-          ${q.extraWaitersRequired ? `
-            <div class="notice notice-warn">
-              <span class="notice-icon">🤵</span>
-              <div><strong>Garçons adicionais (+${q.extraWaitersCount} para ${q.extraWaitersBase} adultos):</strong> ${VENUE_CONFIG.rules.extraWaitersNote}</div>
-            </div>
-          ` : ""}
-        </div>
-
-        <div class="nav-footer">
-          <button type="button" class="btn btn-secondary" id="btn-prev">Voltar</button>
-          <button type="button" class="btn btn-primary" id="btn-next" ${q.overCapacity ? 'disabled aria-disabled="true"' : ""}>Escolher cardápio</button>
-        </div>
-      `;
+    function podeAvancar() {
+      switch (ui.etapa) {
+        case "tipo": return ui.tipoOk;
+        case "data":
+          if (state.dateUndefined) return !temEscolhaDeSabado() || ui.sabado !== null;
+          return Boolean(state.eventDate) && !state.dateError;
+        case "convidados": return state.adults >= 1 && computeQuote().totalGuests <= VENUE_CONFIG.rules.maxGuests;
+        case "menu": return ui.menuOk;
+        default: return true;
+      }
     }
 
-    function renderStep3() {
-      const selectedMenu = getSelectedMenu();
-      const q = computeQuote();
-      const photoInfo = VENUE_CONFIG.photosByContext.buffet;
-
-      return `
-        <div class="step-header">
-          <div class="step-kicker">Etapa 3 de 5</div>
-          <h2 class="step-title">Escolha o Cardápio ou Somente Locação</h2>
-          <p class="step-desc">Compare os pratos de cada menu. No resumo final mostraremos o valor por pessoa, o subtotal e o desconto aplicado na locação.</p>
-        </div>
-
-        <div class="photo-feature-strip">
-          <img src="${photoInfo.image}" alt="${photoInfo.title}" loading="lazy" />
-          <div class="photo-feature-body">
-            <strong>${photoInfo.title}</strong>
-            <span style="color:var(--text-muted);">${photoInfo.text}</span>
-          </div>
-        </div>
-
-        <div class="menu-list">
-          ${VENUE_CONFIG.menus.map(menu => `
-            <button type="button" class="option-card ${menu.id === selectedMenu.id ? "selected" : ""}" data-menu="${menu.id}">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-right:28px;">
-                <span class="option-title" style="padding-right:0;">${menu.name}</span>
-                <span class="tag-gold">${menu.badge}</span>
-              </div>
-              <div class="menu-dishes">
-                <p><strong>${menu.pricePerPerson > 0 ? "Pratos principais e acompanhamentos:" : "Condições:"}</strong> ${menu.mains.join(" · ")}</p>
-                ${menu.desserts.length ? `<p><strong>Sobremesas:</strong> ${menu.desserts.join(" · ")}</p>` : ""}
-              </div>
-            </button>
-          `).join("")}
-        </div>
-
-        ${selectedMenu.hasPastaChoice ? `
-          <div class="sauce-picker">
-            <strong style="font-size:13.5px; color:var(--forest);">Preferência de molho para a Massa Penne:</strong>
-            <div class="pill-row">
-              ${["Molho pomodoro", "Molho branco"].map(sauce => `
-                <button type="button" class="choice-pill ${state.pastaSauce === sauce ? "selected" : ""}" data-sauce="${sauce}">${sauce}</button>
-              `).join("")}
-            </div>
-          </div>
-        ` : ""}
-
-        ${q.minBuffetApplied ? `
-          <div class="notice notice-warn" style="margin-top:14px;">
-            <span class="notice-icon">ℹ️</span>
-            <div>Como o equivalente informado é ${q.rawBuffetEquivalent.toString().replace(".", ",")}, o cálculo do buffet aplica o mínimo contratual de <strong>${VENUE_CONFIG.rules.minBuffetGuests} pessoas</strong>.</div>
-          </div>
-        ` : ""}
-
-        <div class="nav-footer">
-          <button type="button" class="btn btn-secondary" id="btn-prev">Voltar</button>
-          <button type="button" class="btn btn-primary" id="btn-next">Bebidas e data</button>
-        </div>
-      `;
+    function ir(delta) {
+      const lista = etapas();
+      const i = Math.max(0, Math.min(lista.length - 1, lista.indexOf(ui.etapa) + delta));
+      const antes = ui.etapa;
+      ui.dir = delta;
+      ui.etapa = lista[i];
+      ui.carregando = false;
+      ui.folha = false;
+      if (antes === "data" && delta > 0 && podeAvancarDe("data")) registrar("simulador-configurou");
+      render();
     }
+    const podeAvancarDe = (e) => { const a = ui.etapa; ui.etapa = e; const r = podeAvancar(); ui.etapa = a; return r; };
 
-    function renderStep4() {
-      const photoDrinks = VENUE_CONFIG.photosByContext.drinks;
-      return `
-        <div class="step-header">
-          <div class="step-kicker">Etapa 4 de 5</div>
-          <h2 class="step-title">Bebidas Liberadas</h2>
-          <p class="step-desc">Seleção ilustrativa para personalizarmos a sua proposta.</p>
-        </div>
-
-        <div class="photo-feature-strip">
-          <img src="${photoDrinks.image}" alt="${photoDrinks.title}" loading="lazy" />
-          <div class="photo-feature-body">
-            <strong>${photoDrinks.title}</strong>
-            <span style="color:var(--text-muted);">${photoDrinks.text}</span>
-          </div>
-        </div>
-
-        <div class="drinks-toolbar">
-          <button type="button" class="btn-mini" id="btn-drinks-all">Selecionar todas</button>
-          <button type="button" class="btn-mini" id="btn-drinks-nonalc">Somente sem álcool</button>
-          <button type="button" class="btn-mini" id="btn-drinks-clear">Limpar seleção</button>
-        </div>
-
-        <div class="drinks-grid">
-          ${VENUE_CONFIG.drinks.map(d => {
-            const isSel = state.selectedDrinks.includes(d.id);
-            return `
-              <button type="button" class="drink-chip ${isSel ? "selected" : ""}" data-drink="${d.id}">
-                <span>${isSel ? "✓ " : ""}${d.name}</span>
-                <span class="drink-price">${brl(d.price)}</span>
-              </button>
-            `;
-          }).join("")}
-        </div>
-
-        <div class="subsection-title">Rolha e Chopp Externo (Opcional)</div>
-        <div class="options-grid">
-          <label class="checkbox-card">
-            <input type="checkbox" id="chk-corkage-bottle" ${state.corkageBottles ? "checked" : ""} />
-            <div>
-              <strong>Pretendo levar bebidas extras (Taxa de rolha: ${brl(VENUE_CONFIG.rules.corkageBottleFee)} / garrafa ou unidade)</strong>
-            </div>
-          </label>
-          <label class="checkbox-card">
-            <input type="checkbox" id="chk-corkage-chopp" ${state.corkageChopp ? "checked" : ""} />
-            <div>
-              <strong>Pretendo levar Chopp externo (Rolha: ${brl(VENUE_CONFIG.rules.corkageChoppPerLiterFee)} por litro)</strong>
-            </div>
-          </label>
-        </div>
-
-        <div class="subsection-title">Identificação (Opcional)</div>
-        <div class="form-grid">
-          <div class="field">
-            <label for="input-name">Seu nome (opcional)</label>
-            <input type="text" id="input-name" placeholder="Ex.: Maria Clara" value="${escapeHtml(state.clientName)}" />
-          </div>
-        </div>
-
-        <div class="nav-footer">
-          <button type="button" class="btn btn-secondary" id="btn-prev">Voltar</button>
-          <button type="button" class="btn btn-primary" id="btn-next">Ver orçamento</button>
-        </div>
-      `;
-    }
-
-    function buildWhatsAppText(mode) {
-      const q = computeQuote();
-      const dateStr = state.dateUndefined || !state.eventDate
-        ? "A definir"
-        : state.eventDate.split("-").reverse().join("/");
-      const drinksNames = state.selectedDrinks.length
-        ? state.selectedDrinks.map(id => VENUE_CONFIG.drinks.find(d => d.id === id)?.name).filter(Boolean).join(", ")
-        : "Nenhuma selecionada ainda";
-
-      const lines = [
-        mode === "visit"
-          ? `Olá, equipe Colher de Pau! Gostaria de *agendar uma visita* para conhecer o espaço. Segue a simulação do meu evento:`
-          : `Olá, equipe Colher de Pau! Fiz uma simulação no site e gostaria de confirmar disponibilidade e orçamento:`,
-        state.clientName ? `*Nome:* ${state.clientName}` : null,
-        `*Período:* ${q.periodObj.label}`,
-        `*Evento:* ${q.category.name} — ${q.modality.label}`,
-        `*Data desejada:* ${dateStr}`,
-        state.categoryId === "confra-social" ? `*Duração máxima do evento:* ${VENUE_CONFIG.rules.eventMaxHours}h` : null,
-        `*Convidados:* ${q.totalGuests} pessoas (${state.adults} adultos, ${state.childrenHalf} crianças 6–10 anos [50%], ${state.childrenFree} crianças até 5 anos [grátis])`,
-        "",
-        `*Locação do Espaço:* ${brl(q.finalRental)}${q.appliedDiscount ? ` (com desconto de ${q.appliedDiscount.label} aplicado sobre ${brl(q.baseRental)})` : ""}`,
-        `*Sinal para reserva (${VENUE_CONFIG.rules.depositPercent}% da locação):* ${brl(q.depositAmount)} na assinatura do contrato`,
-        q.hasBuffet
-          ? `*Buffet:* ${q.menu.name} (${brl(q.menu.pricePerPerson)}/pessoa · ${state.pastaSauce}) — ${q.effectiveBuffetCount.toString().replace(".", ",")} buffets${q.minBuffetApplied ? ` (mín. ${VENUE_CONFIG.rules.minBuffetGuests})` : ""} = *${brl(q.buffetSubtotal)}*`
-          : `*Buffet:* Somente locação do espaço`,
-        q.extraWaitersRequired
-          ? `*Garçons extras:* +${q.extraWaitersCount} garçom(ns) × ${brl(VENUE_CONFIG.rules.extraWaiterUnitPrice)} = *${brl(q.extraWaitersSubtotal)}*`
-          : null,
-        `*Total Estimado (Locação + Buffet${q.extraWaitersRequired ? " + Garçons extras" : ""}):* *${brl(q.totalEstimated)}*`,
-        "",
-        `*Bebidas liberadas (por consumo real):* ${drinksNames}`,
-        state.corkageBottles ? `• Pretendo levar bebidas extras (rolha R$ 30/un)` : null,
-        state.corkageChopp ? `• Pretendo levar chopp externo (rolha R$ 5/litro)` : null,
-        "",
-        mode === "visit"
-          ? "Quais dias e horários vocês têm disponíveis para visita?"
-          : "Aguardo a confirmação de disponibilidade da data!"
-      ].filter(line => line !== null);
-
-      return lines.join("\n");
-    }
-
-    function renderStep5() {
-      const q = computeQuote();
-      const dateStr = state.dateUndefined || !state.eventDate
-        ? "A definir"
-        : state.eventDate.split("-").reverse().join("/");
-      const drinksSelectedObjs = state.selectedDrinks
-        .map(id => VENUE_CONFIG.drinks.find(d => d.id === id))
-        .filter(Boolean);
-
-      const waQuoteUrl = `https://wa.me/${VENUE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppText("quote"))}`;
-      const waVisitUrl = `https://wa.me/${VENUE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppText("visit"))}`;
-
-      return `
-        <div class="step-header">
-          <div class="step-kicker">Etapa 5 de 5</div>
-          <h2 class="step-title">Resumo do seu orçamento</h2>
-          <p class="step-desc">${textoDeValidade()}</p>
-        </div>
-
-        <div class="summary-hero">
-          <div class="summary-hero-label">Total Estimado (Locação + Buffet${q.extraWaitersRequired ? " + Garçons Extras" : ""})</div>
-          <div class="summary-hero-total">${brl(q.totalEstimated)}</div>
-          <div class="summary-hero-note">
-            Sinal para reserva: <strong>${brl(q.depositAmount)}</strong> (${VENUE_CONFIG.rules.depositPercent}% da locação na assinatura do contrato). Bebidas são cobradas à parte por consumo real ao final do evento.
-          </div>
-          <div class="cta-stack" style="margin-top:16px;">
-            <a data-evento="whatsapp-orcamento" href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-              💬 Enviar no WhatsApp ${VENUE_CONFIG.brand.whatsappDisplay}
-            </a>
-            <a data-evento="whatsapp-visita" href="${waVisitUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="background:rgba(255,255,255,0.12); color:var(--cream); border-color:rgba(246,242,234,0.32);">
-              📅 Agendar visita ao espaço
-            </a>
-          </div>
-          <div style="font-size:12px; color:rgba(246,242,234,0.82); margin-top:8px;">
-            Abre o WhatsApp com o resumo pronto — você revisa antes de enviar.
-          </div>
-        </div>
-
-        <div class="summary-block">
-          <h3>Evento & Convidados</h3>
-          <div class="kv-row"><span>Período / Tabela</span><strong>${q.periodObj.label}</strong></div>
-          <div class="kv-row"><span>Tipo e modalidade</span><strong>${q.category.name} · ${q.modality.label}</strong></div>
-          <div class="kv-row"><span>Data desejada</span><strong>${dateStr}</strong></div>
-          <div class="kv-row"><span>Adultos (11+ anos)</span><span>${state.adults}</span></div>
-          <div class="kv-row"><span>Crianças 6–10 anos (50%)</span><span>${state.childrenHalf}</span></div>
-          <div class="kv-row"><span>Crianças até 5 anos (grátis)</span><span>${state.childrenFree}</span></div>
-          <div class="kv-row total-line"><span>Lotação total</span><span>${q.totalGuests} / ${VENUE_CONFIG.rules.maxGuests} pessoas</span></div>
-        </div>
-
-        <div class="summary-block">
-          <h3>Locação, Buffet & Equipe</h3>
-          <div class="kv-row"><span>Taxa de locação base</span><span>${brl(q.baseRental)}</span></div>
-          ${q.appliedDiscount ? `
-            <div class="kv-row">
-              <span>Desconto por volume <span class="discount-pill">${q.appliedDiscount.label}</span></span>
-              <span style="color:var(--forest); font-weight:700;">− ${brl(q.discountAmount)}</span>
-            </div>
-          ` : `
-            <div class="kv-row">
-              <span>Desconto por volume na locação</span>
-              <span style="color:var(--text-muted);">${q.hasBuffet ? "Não atingido" : "Aplicável apenas com buffet"}</span>
-            </div>
-          `}
-          <div class="kv-row"><span><strong>Locação final</strong></span><strong>${brl(q.finalRental)}</strong></div>
-          <div class="kv-row"><span>Sinal na assinatura (${VENUE_CONFIG.rules.depositPercent}% da locação)</span><strong>${brl(q.depositAmount)}</strong></div>
-          <div class="kv-row">
-            <span>Buffet (${q.menu.name}${q.menu.hasPastaChoice ? ` · ${state.pastaSauce}` : ""})</span>
-            <span>${q.hasBuffet ? `${q.effectiveBuffetCount.toString().replace(".", ",")} × ${brl(q.menu.pricePerPerson)}${q.minBuffetApplied ? ` (mín. ${VENUE_CONFIG.rules.minBuffetGuests})` : ""}` : "Não contratado"}</span>
-          </div>
-          <div class="kv-row"><span>Subtotal do buffet</span><strong>${brl(q.buffetSubtotal)}</strong></div>
-          <div class="kv-row">
-            <span>Garçons extras (acima de 50 adultos)</span>
-            <span>${q.extraWaitersRequired ? `+${q.extraWaitersCount} × ${brl(VENUE_CONFIG.rules.extraWaiterUnitPrice)}` : "Não necessário (2 inclusos)"}</span>
-          </div>
-          ${q.extraWaitersRequired ? `
-            <div class="kv-row"><span>Subtotal garçons extras</span><strong>${brl(q.extraWaitersSubtotal)}</strong></div>
-          ` : ""}
-          <div class="kv-row total-line"><span>Total estimado</span><span>${brl(q.totalEstimated)}</span></div>
-        </div>
-
-        <div class="summary-block">
-          <h3>Bebidas Liberadas (Por Consumo Real)</h3>
-          <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:8px;">
-            ${drinksSelectedObjs.length
-              ? drinksSelectedObjs.map(d => `${d.name} (${brl(d.price)})`).join(" · ")
-              : "Nenhuma bebida selecionada na simulação."}
-          </p>
-          ${state.corkageBottles ? `<p style="font-size:13px;">• Bebidas extras de fora: rolha de ${brl(VENUE_CONFIG.rules.corkageBottleFee)}/unidade.</p>` : ""}
-          ${state.corkageChopp ? `<p style="font-size:13px;">• Chopp externo: rolha de ${brl(VENUE_CONFIG.rules.corkageChoppPerLiterFee)}/litro.</p>` : ""}
-        </div>
-
-        <div class="summary-block">
-          <h3>O Que Está Incluso na Casa</h3>
-          <ul class="inclusions-list">
-            ${VENUE_CONFIG.inclusions
-              .filter(item => item.always || q.hasBuffet)
-              .map(item => `<li>${item.text}</li>`)
-              .join("")}
-          </ul>
-          <p style="font-size:12.5px; color:var(--text-muted); margin-top:10px;">
-            Reserva mediante sinal mínimo de ${VENUE_CONFIG.rules.depositPercent}% da locação · ${state.categoryId === "confra-social" ? `Duração máxima de ${VENUE_CONFIG.rules.eventMaxHours}h · ` : ""}${VENUE_CONFIG.rules.ambientSound}.
-          </p>
-        </div>
-
-        <div class="cta-stack">
-          <a data-evento="whatsapp-orcamento" href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-            💬 Enviar Resumo no WhatsApp ${VENUE_CONFIG.brand.whatsappDisplay}
-          </a>
-          <a data-evento="whatsapp-visita" href="${waVisitUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-visit">
-            📅 Solicitar Agendamento de Visita
-          </a>
-        </div>
-
-        <div style="text-align:center; margin-top:12px;">
-          <button type="button" class="btn-mini" id="btn-copy-summary">📋 Copiar resumo em texto</button>
-          <div class="copy-feedback" id="copy-feedback"></div>
-        </div>
-
-        <div class="nav-footer">
-          <button type="button" class="btn btn-secondary" id="btn-prev">Ajustar dados</button>
-          <button type="button" class="btn btn-secondary" id="btn-restart">Nova simulação</button>
-        </div>
-      `;
-    }
-
-    function bindEvents() {
-      const container = document.getElementById("step-container");
-
-      container.querySelectorAll("[data-period]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.period = btn.getAttribute("data-period");
-          render();
-        });
-      });
-
-      container.querySelectorAll("[data-cat]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.categoryId = btn.getAttribute("data-cat");
-          const cat = getSelectedCategory();
-          // H4: a data já escolhida (se houver e não estiver "definindo") manda na modalidade.
-          const dataValida = !state.dateUndefined && state.eventDate ? state.eventDate : "";
-          state.modalityId = modalidadePelaData(cat.id, dataValida) || cat.modalities[0].id;
-          render();
-        });
-      });
-
-      container.querySelectorAll("[data-mod]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const modId = btn.getAttribute("data-mod");
-          if (state.period === "2026") {
-            state.promo2026ModalityId = modId;
-          } else {
-            state.modalityId = modId;
-          }
-          render();
-        });
-      });
-
-      container.querySelectorAll("[data-delta]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const field = btn.getAttribute("data-field");
-          const delta = Number(btn.getAttribute("data-delta"));
-          state[field] = Math.max(0, Math.min(120, (Number(state[field]) || 0) + delta));
-          render();
-        });
-      });
-
-      container.querySelectorAll("[data-input]").forEach(inp => {
-        inp.addEventListener("change", () => {
-          const field = inp.getAttribute("data-input");
-          state[field] = Math.max(0, Math.min(120, Math.floor(Number(inp.value) || 0)));
-          render();
-        });
-      });
-
-      container.querySelectorAll("[data-menu]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.menuId = btn.getAttribute("data-menu");
-          render();
-        });
-      });
-
-      container.querySelectorAll("[data-sauce]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.pastaSauce = btn.getAttribute("data-sauce");
-          render();
-        });
-      });
-
-      container.querySelectorAll("[data-drink]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-drink");
-          if (state.selectedDrinks.includes(id)) {
-            state.selectedDrinks = state.selectedDrinks.filter(x => x !== id);
-          } else {
-            state.selectedDrinks.push(id);
-          }
-          render();
-        });
-      });
-
-      const btnAll = document.getElementById("btn-drinks-all");
-      if (btnAll) btnAll.addEventListener("click", () => {
-        state.selectedDrinks = VENUE_CONFIG.drinks.map(d => d.id);
-        render();
-      });
-
-      const btnNonAlc = document.getElementById("btn-drinks-nonalc");
-      if (btnNonAlc) btnNonAlc.addEventListener("click", () => {
-        state.selectedDrinks = VENUE_CONFIG.drinks.filter(d => !d.alcoholic).map(d => d.id);
-        render();
-      });
-
-      const btnClear = document.getElementById("btn-drinks-clear");
-      if (btnClear) btnClear.addEventListener("click", () => {
-        state.selectedDrinks = [];
-        render();
-      });
-
-      const chkBottle = document.getElementById("chk-corkage-bottle");
-      if (chkBottle) chkBottle.addEventListener("change", (e) => { state.corkageBottles = e.target.checked; });
-
-      const chkChopp = document.getElementById("chk-corkage-chopp");
-      if (chkChopp) chkChopp.addEventListener("change", (e) => { state.corkageChopp = e.target.checked; });
-
-      const inpDate = document.getElementById("input-date");
-      if (inpDate) inpDate.addEventListener("change", (e) => {
-        const val = e.target.value;
-        // H3: data anterior a hoje é recusada; o período não muda.
-        if (val && val < relogio.hoje()) {
-          state.eventDate = "";
-          state.dateError = "passado";
-          state.dataSemTabela = "";
-          render();
-          return;
+    // Ações vindas dos botões (data-a / data-v). Os testes chamam `acao` direto.
+    function acao(nome, valor) {
+      switch (nome) {
+        case "voltar": ir(-1); return;
+        case "avancar":
+          if (!podeAvancar()) return;
+          if (ui.etapa === "nome") { montarProposta(); return; }
+          ir(1); return;
+        case "tipo": {
+          state.categoryId = valor;
+          state.modalityId = getSelectedCategory().modalities[0].id;
+          ui.tipoOk = true;
+          ui.sabado = null;
+          aplicarModalidade();
+          ir(1); return;
         }
-        // H7: data depois da última tabela vigente é recusada sem calcular.
-        if (val && periodoDaData(val) === null) {
-          state.eventDate = "";
-          state.dateError = "sem-tabela";
-          state.dataSemTabela = val;
-          render();
-          revelarAviso("aviso-data-sem-tabela");
-          return;
+        case "formato": state.modalityId = valor; ir(1); return;
+        case "indefinida": {
+          state.dateUndefined = Boolean(valor);
+          if (state.dateUndefined) { state.eventDate = ""; state.dateError = ""; state.dataSemTabela = ""; }
+          ui.sabado = null;
+          aplicarModalidade();
+          render(); return;
         }
-        state.eventDate = val;
-        state.dateError = "";
-        state.dataSemTabela = "";
-        if (val) {
-          state.dateUndefined = false;
-          const parts = val.split("-").map(Number);
-          if (parts.length === 3) {
-            const [y, m, d] = parts;
-            state.period = periodoDaData(val);
-            const isSaturday = new Date(y, m - 1, d).getDay() === 6;
-            if (state.period === "2026") {
-              state.promo2026ModalityId = isSaturday ? "2026-sabado" : "2026-semana";
-            } else {
-              state.modalityId = modalidadePelaData(state.categoryId, val) || state.modalityId;
-            }
-          }
+        case "data": mudarData(valor); render(); return;
+        case "sabado": ui.sabado = valor === "1"; aplicarModalidade(); render(); return;
+        case "mais": case "menos": {
+          const campo = valor;
+          const limite = VENUE_CONFIG.rules.maxGuests;
+          const total = state.adults + state.childrenHalf + state.childrenFree;
+          if (nome === "mais" && total >= limite) return;
+          const minimo = campo === "adults" ? 1 : 0;
+          state[campo] = Math.max(minimo, state[campo] + (nome === "mais" ? 1 : -1));
+          render(); return;
         }
-        render();
-      });
-
-      const chkDateUndef = document.getElementById("chk-date-undef");
-      if (chkDateUndef) chkDateUndef.addEventListener("change", (e) => {
-        state.dateUndefined = e.target.checked;
-        state.dateError = "";
-        state.dataSemTabela = "";
-        render();
-      });
-
-      const inpName = document.getElementById("input-name");
-      if (inpName) inpName.addEventListener("input", (e) => { state.clientName = e.target.value; });
-
-      const btnCopy = document.getElementById("btn-copy-summary");
-      if (btnCopy) {
-        btnCopy.addEventListener("click", async () => {
-          const text = buildWhatsAppText("quote");
-          const feedback = document.getElementById("copy-feedback");
-          try {
-            await navigator.clipboard.writeText(text);
-            feedback.textContent = "Resumo copiado para a área de transferência!";
-            registrar("copiar-resumo");
-          } catch {
-            feedback.textContent = "Não foi possível copiar automaticamente. Use o botão do WhatsApp acima.";
-          }
-        });
+        case "menu": state.menuId = valor; ui.menuOk = true; ir(1); return;
+        case "molho": state.pastaSauce = valor; ir(1); return;
+        case "bebida": {
+          state.selectedDrinks = state.selectedDrinks.includes(valor) ? state.selectedDrinks.filter(x => x !== valor) : state.selectedDrinks.concat(valor);
+          render(); return;
+        }
+        case "bebidas-todas": state.selectedDrinks = VENUE_CONFIG.drinks.map(d => d.id); render(); return;
+        case "bebidas-sem-alcool": state.selectedDrinks = VENUE_CONFIG.drinks.filter(d => !d.alcoholic).map(d => d.id); render(); return;
+        case "bebidas-limpar": state.selectedDrinks = []; render(); return;
+        case "rolha-garrafa": state.corkageBottles = !state.corkageBottles; render(); return;
+        case "rolha-chopp": state.corkageChopp = !state.corkageChopp; render(); return;
+        case "nome": state.clientName = String(valor || ""); return;
+        case "detalhes": ui.folha = true; render(); return;
+        case "fechar": ui.folha = false; render(); return;
+        case "rever": apresentar(0); return;
       }
+    }
 
-      [container, document.getElementById("mobile-sticky-bar")].forEach(raiz => {
-        if (!raiz) return;
-        raiz.querySelectorAll("[data-evento]").forEach(a => {
-          a.addEventListener("click", () => registrar(a.getAttribute("data-evento")));
-        });
-      });
+    function montarProposta() {
+      ui.dir = 1;
+      ui.etapa = "proposta";
+      ui.carregando = true;
+      render();
+      setTimeout(() => { ui.carregando = false; render(); contar(); }, 1400);
+    }
 
-      const btnRestart = document.getElementById("btn-restart");
-      if (btnRestart) {
-        btnRestart.addEventListener("click", () => {
-          state.step = 1;
-          render();
-          scrollToStepTop();
-        });
+    // =========================================================================
+    // CONVERSA · TELAS
+    // =========================================================================
+    const num = (n) => String(n).replace(".", ",");
+    const pct = (r) => Math.round(r * 100);
+    const waUrl = (mode) => `https://wa.me/${VENUE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppText(mode))}`;
+
+    function rodape(rotuloAvancar, extra) {
+      const primeira = etapas().indexOf(ui.etapa) === 0;
+      return `<div class="foot"><button type="button" class="back" data-a="voltar" ${primeira ? "disabled" : ""}>← Voltar</button>${extra || ""}<button type="button" class="btn p" data-a="avancar" ${podeAvancar() ? "" : "disabled"}>${rotuloAvancar || "Continuar"}</button></div>`;
+    }
+
+    function telaTipo() {
+      return `<div class="view"><h1>Vamos montar a sua festa?</h1><p class="sub">Leva cerca de 1 minuto e não tem compromisso. Que tipo de celebração vem aí?</p>
+        <div class="body"><div class="grid2">${VENUE_CONFIG.eventCategories.map(c => {
+          const t = CONVERSA.tipos[c.id] || { icone: "✨", curto: c.badge };
+          return `<button type="button" class="tile ${ui.tipoOk && state.categoryId === c.id ? "sel" : ""}" data-a="tipo" data-v="${c.id}"><span class="ic" aria-hidden="true">${t.icone}</span><b>${escapeHtml(c.id === "confra-social" ? "Confraternização" : c.name.replace(" Completo", ""))}</b><span class="d">${escapeHtml(t.curto)}</span></button>`;
+        }).join("")}</div></div>
+        ${rodape("Continuar", "")}<button type="button" class="again" data-a="rever">▶ Ver apresentação do espaço</button><a class="again" href="completo.html">Prefere ver todas as opções numa página só? Abrir versão completa</a></div>`;
+    }
+
+    function telaFormato() {
+      const cat = VENUE_CONFIG.eventCategories.find(c => c.id === "formatura");
+      const icones = { "formatura-jantar": "🍽️", "formatura-completo": "🪩" };
+      return `<div class="view"><h1>E como será a formatura?</h1><p class="sub">Escolha o formato que combina com a turma.</p><div class="body">
+        ${cat.modalities.map(m => `<button type="button" class="opt ${state.modalityId === m.id ? "sel" : ""}" data-a="formato" data-v="${m.id}"><span class="ic" aria-hidden="true">${icones[m.id] || "🎓"}</span><span><b>${escapeHtml(m.label)}</b><span class="d">${escapeHtml(m.note)}</span></span></button>`).join("")}
+        </div>${rodape()}</div>`;
+    }
+
+    function telaData() {
+      let aviso = "";
+      if (state.dateError === "passado") aviso = `<div class="note e" role="alert">Escolha uma data a partir de hoje.</div>`;
+      if (state.dateError === "sem-tabela") aviso = `<div class="note w" role="alert">Ainda não temos tabela de preços para essa data (valores até ${dataParaBR(dataMaxima())}). <a target="_blank" rel="noopener noreferrer" href="${waTabelaUrl(`Olá! Gostaria de saber os valores para um evento em ${dataParaBR(state.dataSemTabela)}.`)}">Consultar pelo WhatsApp</a></div>`;
+      const sabado = temEscolhaDeSabado() ? `<div><p class="sub" style="margin:0 0 6px">Para acertar o valor da locação: vai ser num sábado?</p><div class="pills"><button type="button" class="pill ${ui.sabado === true ? "sel" : ""}" data-a="sabado" data-v="1">Sábado</button><button type="button" class="pill ${ui.sabado === false ? "sel" : ""}" data-a="sabado" data-v="0">Outro dia</button></div></div>` : "";
+      const max = dataMaxima();
+      return `<div class="view"><h1>Já tem uma data em mente?</h1><p class="sub">Fazemos um único evento por dia: a casa inteira é sua.</p><div class="body">
+        <div class="field"><label for="campo-data">Data do evento</label><input type="date" id="campo-data" min="${relogio.hoje()}" ${max ? `max="${max}"` : ""} value="${state.eventDate}" ${state.dateUndefined ? "disabled" : ""} /></div>${aviso}
+        <label class="chk"><input type="checkbox" id="campo-indefinida" ${state.dateUndefined ? "checked" : ""} /> Ainda estou definindo a data</label>${sabado}</div>${rodape()}</div>`;
+    }
+
+    function medidor() {
+      const mod = getSelectedModality();
+      const faixas = [...(mod.discounts || [])].sort((a, b) => a.minBuffets - b.minBuffets);
+      if (!faixas.length) return "";
+      const eq = state.adults + state.childrenHalf * VENUE_CONFIG.rules.childHalfPriceRate;
+      const proxima = faixas.find(f => eq < f.minBuffets);
+      const atual = [...faixas].reverse().find(f => eq >= f.minBuffets);
+      const topo = faixas[faixas.length - 1].minBuffets;
+      let txt;
+      if (!proxima) txt = `🎉 Você alcançou o maior desconto: <b>${pct(atual.rate)}% na locação</b> com o buffet da casa.`;
+      else {
+        const falta = Math.ceil(proxima.minBuffets - eq);
+        txt = `${atual ? `Você já tem <b>${pct(atual.rate)}% de desconto</b> na locação. ` : ""}Com mais <b>${falta} ${falta === 1 ? "pessoa" : "pessoas"}</b> você desbloqueia <b>${pct(proxima.rate)}% de desconto</b> na locação (com buffet da casa).`;
       }
-
-      const btnPrev = document.getElementById("btn-prev");
-      if (btnPrev) btnPrev.addEventListener("click", () => {
-        state.step = Math.max(1, state.step - 1);
-        render();
-        scrollToStepTop();
-      });
-
-      const btnNext = document.getElementById("btn-next");
-      if (btnNext) btnNext.addEventListener("click", () => {
-        if (!podeIrParaEtapa(Math.min(5, state.step + 1))) return;
-        state.step = Math.min(5, state.step + 1);
-        render();
-        scrollToStepTop();
-      });
+      return `<div class="meter"><p>${txt}</p><div class="bar"><i style="width:${Math.min(100, eq / topo * 100)}%"></i></div></div>`;
     }
 
-    // M1 · medir o funil (Umami, sem cookies). URL do script e website ID são públicos.
-    // Eventos sem propriedades; cada um sai no máximo uma vez por carregamento (estado só em memória).
-    const analytics = {
-      config: { scriptUrl: "https://cloud.umami.is/script.js", websiteId: "0996d61c-ed09-4ad3-869f-5e5193676f05" },
-      eventos: ["simulador-abriu", "simulador-configurou", "etapa-2", "etapa-3", "etapa-4", "simulador-resumo", "copiar-resumo", "whatsapp-orcamento", "whatsapp-visita", "data-sem-tabela"],
-      dominio: "colher-de-pau-simulador.netlify.app",
-      estado: "off",   // off | carregando | pronto | falhou
-      enviados: {},
-      fila: [],
-      configValida() {
-        const c = this.config;
-        return Boolean(c && c.scriptUrl === "https://cloud.umami.is/script.js" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c.websiteId || ""));
-      },
-      reiniciar() { this.estado = "off"; this.enviados = {}; this.fila = []; },
-      iniciar() {
-        if (!this.configValida() || this.estado !== "off") return;
-        try {
-          const s = document.createElement("script");
-          s.defer = true;
-          s.setAttribute("defer", "");
-          s.setAttribute("src", this.config.scriptUrl);
-          s.setAttribute("data-website-id", this.config.websiteId);
-          s.setAttribute("data-auto-track", "false");
-          s.setAttribute("data-do-not-track", "true");
-          s.setAttribute("data-exclude-search", "true");
-          s.setAttribute("data-exclude-hash", "true");
-          s.setAttribute("data-domains", this.dominio);
-          s.onload = () => { this.estado = "pronto"; const f = this.fila; this.fila = []; f.forEach(e => this.enviar(e)); };
-          s.onerror = () => { this.estado = "falhou"; this.fila = []; };
-          this.estado = "carregando";
-          document.head.appendChild(s);
-        } catch { this.estado = "falhou"; this.fila = []; }
-      },
-      enviar(evento) {
-        try { if (window.umami && typeof window.umami.track === "function") window.umami.track(evento); } catch { /* medir nunca atrapalha o orçamento */ }
-      }
-    };
-
-    function registrar(evento) {
-      if (analytics.eventos.indexOf(evento) === -1) return;
-      if (analytics.estado !== "carregando" && analytics.estado !== "pronto") return;
-      if (analytics.enviados[evento]) return;
-      analytics.enviados[evento] = true;
-      if (analytics.estado === "pronto") analytics.enviar(evento);
-      else if (analytics.fila.length < 20) analytics.fila.push(evento);
+    function contador(campo, rotulo, sub, valor) {
+      const total = state.adults + state.childrenHalf + state.childrenFree;
+      const min = campo === "adults" ? 1 : 0;
+      return `<div class="step-row"><div><b>${rotulo}</b><small>${sub}</small></div><div class="ctr"><button type="button" data-a="menos" data-v="${campo}" aria-label="Menos ${rotulo.toLowerCase()}" ${valor <= min ? "disabled" : ""}>−</button><output aria-live="polite">${valor}</output><button type="button" data-a="mais" data-v="${campo}" aria-label="Mais ${rotulo.toLowerCase()}" ${total >= VENUE_CONFIG.rules.maxGuests ? "disabled" : ""}>+</button></div></div>`;
     }
 
-    // H3 · relógio lido a cada chamada (testes trocam relogio.hoje).
-    const relogio = {
-      hoje: () => {
-        const d = new Date();
-        const p2 = (n) => String(n).padStart(2, "0");
-        return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
-      }
-    };
-
-    function periodosDisponiveis() {
-      const hoje = relogio.hoje();
-      return VENUE_CONFIG.periods.filter(p => !p.validaAte || p.validaAte >= hoje);
+    function telaConvidados() {
+      const total = state.adults + state.childrenHalf + state.childrenFree;
+      const r = VENUE_CONFIG.rules;
+      return `<div class="view"><h1>Quantas pessoas vão celebrar com você?</h1><p class="sub">Pode ser um número aproximado, dá para ajustar depois.</p><div class="body">
+        ${contador("adults", "Adultos", `a partir de ${r.childHalfMaxAge + 1} anos`, state.adults)}
+        ${contador("childrenHalf", `Crianças de ${r.childHalfMinAge} a ${r.childHalfMaxAge}`, "pagam metade do buffet", state.childrenHalf)}
+        ${contador("childrenFree", `Crianças até ${r.childFreeMaxAge} anos`, "não pagam buffet", state.childrenFree)}
+        ${total >= r.maxGuests ? `<div class="note i">A casa comporta até ${r.maxGuests} convidados.</div>` : ""}${medidor()}</div>${rodape()}</div>`;
     }
 
-    // H4 (spec seção 3, ADR-6): modalidade que a data impõe. Só mini-wedding e confra-social têm regra de sábado.
-    function modalidadePelaData(categoryId, iso) {
-      const parts = String(iso || "").split("-").map(Number);
-      if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return null;
-      const [y, m, d] = parts;
-      const isSaturday = new Date(y, m - 1, d).getDay() === 6;
-      if (categoryId === "mini-wedding") return isSaturday ? "mini-sabado" : "mini-semana-dom";
-      if (categoryId === "confra-social") return isSaturday ? "confra-sabado" : "confra-semana";
-      return null;
+    function telaMenu() {
+      const menus = VENUE_CONFIG.menus;
+      return `<div class="view"><h1>O que vai à mesa?</h1><p class="sub">Buffet preparado na hora, na nossa cozinha, com louça premium. Toque para escolher.</p><div class="body">
+        ${menus.filter(m => m.pricePerPerson > 0).map(m => `<button type="button" class="opt menu ${ui.menuOk && state.menuId === m.id ? "sel" : ""}" data-a="menu" data-v="${m.id}"><span><b>${escapeHtml(m.name)} <span class="bd">${escapeHtml(m.badge)}</span></b><span class="hl">${escapeHtml(m.mains.slice(0, 3).join(" · "))}</span><span class="hl">Sobremesas: ${escapeHtml(m.desserts.join(", "))}</span></span></button>`).join("")}
+        ${menus.filter(m => m.pricePerPerson === 0).map(m => `<button type="button" class="opt ${ui.menuOk && state.menuId === m.id ? "sel" : ""}" data-a="menu" data-v="${m.id}"><span><b>Prefiro só o espaço</b><span class="d">Sem buffet da casa. Louça premium só vem com o nosso buffet.</span></span></button>`).join("")}
+        </div>${rodape()}</div>`;
     }
 
-    // H7 (ADR-9): null quando nenhum período disponível cobre a data.
-    function periodoDaData(iso) {
-      const disponiveis = periodosDisponiveis();
-      const comValidade = disponiveis.find(p => p.validaAte && p.validaAte >= iso);
-      if (comValidade) return comValidade.id;
-      const semValidade = disponiveis.find(p => !p.validaAte);
-      return semValidade ? semValidade.id : null;
+    function telaMolho() {
+      return `<div class="view"><h1>Qual molho para a massa penne?</h1><p class="sub">Todos os menus levam massa penne. Qual molho você prefere?</p><div class="body">
+        ${CONVERSA.molhos.map(m => `<button type="button" class="opt ${state.pastaSauce === m.nome ? "sel" : ""}" data-a="molho" data-v="${escapeHtml(m.nome)}"><span class="ic" aria-hidden="true">🍝</span><span><b>${escapeHtml(m.nome)}</b><span class="d">${escapeHtml(m.desc)}</span></span></button>`).join("")}
+        </div>${rodape()}</div>`;
     }
 
-    // H7: maior validade entre os períodos disponíveis; "" se algum não tem validade ou se não há nenhum.
-    function dataMaxima() {
-      const disponiveis = periodosDisponiveis();
-      if (!disponiveis.length || disponiveis.some(p => !p.validaAte)) return "";
-      return disponiveis.map(p => p.validaAte).sort().slice(-1)[0];
+    function telaBebidas() {
+      return `<div class="view"><h1>E para brindar?</h1><p class="sub">Bar por consumo real: você só paga o que for consumido. Toque no que quiser (opcional).</p><div class="body">
+        <div class="mini"><button type="button" data-a="bebidas-todas">Todas</button><button type="button" data-a="bebidas-sem-alcool">Sem álcool</button><button type="button" data-a="bebidas-limpar">Limpar</button></div>
+        <div class="chips">${VENUE_CONFIG.drinks.map(d => `<button type="button" class="chip ${state.selectedDrinks.includes(d.id) ? "sel" : ""}" data-a="bebida" data-v="${d.id}" aria-pressed="${state.selectedDrinks.includes(d.id)}">${escapeHtml(d.name)}</button>`).join("")}</div>
+        </div>${rodape(state.selectedDrinks.length ? "Continuar" : "Decidir depois")}</div>`;
     }
 
-    function dataParaBR(iso) {
-      return String(iso || "").split("-").reverse().join("/");
+    function telaRolha() {
+      const r = VENUE_CONFIG.rules;
+      return `<div class="view"><h1>Vai levar alguma bebida?</h1><p class="sub">Opcional. Se quiser trazer bebidas ou chopp de fora, é só avisar: cobramos uma taxa de rolha.</p><div class="body">
+        <button type="button" class="opt ${state.corkageBottles ? "sel" : ""}" data-a="rolha-garrafa" aria-pressed="${state.corkageBottles}"><span class="ic" aria-hidden="true">🍾</span><span><b>Vou levar bebidas extras</b><span class="d">Rolha de ${brl(r.corkageBottleFee)} por garrafa ou unidade.</span></span></button>
+        <button type="button" class="opt ${state.corkageChopp ? "sel" : ""}" data-a="rolha-chopp" aria-pressed="${state.corkageChopp}"><span class="ic" aria-hidden="true">🍺</span><span><b>Vou levar chopp</b><span class="d">Rolha de ${brl(r.corkageChoppPerLiterFee)} por litro.</span></span></button>
+        </div>${rodape(state.corkageBottles || state.corkageChopp ? "Continuar" : "Não vou levar")}</div>`;
     }
 
-    function waTabelaUrl(texto) {
-      return `https://wa.me/${VENUE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(texto)}`;
+    function telaNome() {
+      return `<div class="view"><h1>Quase lá! Como podemos te chamar?</h1><p class="sub">Vamos montar a proposta do seu evento.</p><div class="body"><div class="field"><label for="campo-nome">Seu nome</label><input type="text" id="campo-nome" maxlength="60" autocomplete="given-name" placeholder="Ex.: Maria Clara" value="${escapeHtml(state.clientName)}" /></div></div>${rodape("Ver minha proposta")}</div>`;
     }
 
-    function textoDeValidade() {
-      const rotulos = periodosDisponiveis().map(p => p.rotuloValidade).filter(Boolean);
-      return `Valores oficiais atualizados (${rotulos.join(" e ")}).`;
+    function telaMontando() {
+      const n = primeiroNome();
+      return `<div class="view load"><div class="spin" aria-hidden="true"></div><h1>Montando a proposta${n ? " de " + escapeHtml(n) : ""}…</h1><ul><li style="animation-delay:.2s">✓ <b>Locação</b> do espaço conferida</li><li style="animation-delay:.6s">✓ <b>Descontos</b> aplicados</li><li style="animation-delay:1s">✓ <b>Buffet</b> e equipe calculados</li></ul></div>`;
     }
 
-    // H2 · trava de lotação (spec seção 3). Acima de rules.maxGuests, nenhuma etapa a partir da 3 é alcançável.
-    function podeIrParaEtapa(alvo) {
-      if (alvo >= 2 && periodosDisponiveis().length === 0) return false;
-      if (alvo >= 3 && computeQuote().overCapacity) return false;
-      return true;
+    function telaProposta() {
+      const q = computeQuote();
+      const n = primeiroNome();
+      const data = state.dateUndefined || !state.eventDate ? "data a definir" : dataParaBR(state.eventDate);
+      const icone = (CONVERSA.tipos[q.category.id] || { icone: "✨" }).icone;
+      const porPessoa = q.totalGuests ? Math.round(q.totalEstimated / q.totalGuests) : 0;
+      return `<div class="view"><h1>${n ? escapeHtml(n) + ", a" : "A"} sua proposta está pronta</h1><div class="body" style="padding-top:8px">
+        <div class="meta"><span>${icone} ${escapeHtml(q.category.id === "confra-social" ? "Confraternização" : q.category.name)}</span><span>📅 ${data}</span><span>👥 ${q.totalGuests} convidados</span></div>
+        <div class="total"><small>Investimento estimado</small><div class="v" id="valor-total">${brl(q.totalEstimated)}</div>${q.hasBuffet ? `<div class="pp">≈ ${brl(porPessoa)} por convidado, com espaço e buffet</div>` : `<div class="pp">Locação do espaço${q.extraWaitersRequired ? " + garçons extras" : ""}</div>`}${q.appliedDiscount ? `<div class="save">Você economizou ${brl(q.discountAmount)} na locação (${pct(q.appliedDiscount.rate)}%)</div>` : ""}</div>
+        <div class="inc">${CONVERSA.diferenciais.map(i => `<span>${escapeHtml(i)}</span>`).join("")}</div>
+        <button type="button" class="link" data-a="detalhes">Ver como chegamos nesse valor</button>
+        <a class="btn p" style="text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer" data-evento="whatsapp-orcamento" href="${waUrl("quote")}">Garantir minha data no WhatsApp</a>
+        <a class="btn g" style="text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer" data-evento="whatsapp-visita" href="${waUrl("visit")}">Prefiro visitar o espaço antes</a>
+        <p class="fine">Estimativa com base na tabela vigente. Data, valores e condições são confirmados pela nossa equipe no atendimento. <span id="aviso-estatisticas">Usamos estatísticas de uso sem cookies para entender como o simulador é utilizado.</span></p></div>
+        <div class="foot"><button type="button" class="back" data-a="voltar">← Ajustar minha escolha</button></div></div>${ui.folha ? folhaDetalhes(q) : ""}`;
     }
 
-    function normalizarEstado() {
-      const disponiveis = periodosDisponiveis();
-      if (!disponiveis.length) { state.step = 1; return; }
-      if (state.step >= 3 && computeQuote().overCapacity) state.step = 2;
-      if (!disponiveis.some(p => p.id === state.period)) state.period = disponiveis[0].id;
+    function folhaDetalhes(q) {
+      const r = VENUE_CONFIG.rules;
+      const bebidas = state.selectedDrinks.map(id => VENUE_CONFIG.drinks.find(d => d.id === id)).filter(Boolean);
+      return `<div class="sheet" id="folha"><div class="in" role="dialog" aria-modal="true" aria-label="Detalhes da proposta">
+        <h2>Como chegamos nesse valor</h2>
+        <div class="row"><span>Locação do espaço<small>${escapeHtml(q.modality.label)}</small></span><span>${brl(q.baseRental)}</span></div>
+        ${q.appliedDiscount ? `<div class="row"><span>Desconto ${pct(q.appliedDiscount.rate)}% na locação<small>A partir de ${q.appliedDiscount.minBuffets} buffets</small></span><span class="neg">− ${brl(q.discountAmount)}</span></div>` : ""}
+        ${q.hasBuffet ? `<div class="row"><span>Buffet ${escapeHtml(q.menu.name)}${q.menu.hasPastaChoice ? ` · ${escapeHtml(state.pastaSauce)}` : ""}<small>${num(q.effectiveBuffetCount)} buffets × ${brl(q.menu.pricePerPerson)}${q.minBuffetApplied ? ` (mínimo de ${r.minBuffetGuests})` : ""}</small></span><span>${brl(q.buffetSubtotal)}</span></div>` : ""}
+        ${q.extraWaitersRequired ? `<div class="row"><span>Garçons extras<small>${q.extraWaitersCount} × ${brl(r.extraWaiterUnitPrice)} (acima de ${r.extraWaitersThreshold} adultos, +1 a cada ${r.extraWaitersStep})</small></span><span>${brl(q.extraWaitersSubtotal)}</span></div>` : ""}
+        <div class="row t"><span>Total estimado</span><span>${brl(q.totalEstimated)}</span></div>
+        <p class="fine"><b>Para reservar:</b> sinal de ${brl(q.depositAmount)} (${r.depositPercent}% da locação) na assinatura do contrato.<br>Bebidas: pagas só pelo consumo real, fora deste total.${bebidas.length ? ` Sua lista: ${bebidas.map(d => `${escapeHtml(d.name)} ${brl(d.price)}`).join(", ")}.` : ""}${state.categoryId === "confra-social" ? `<br>Duração máxima do evento: ${r.eventMaxHours}h. Música sempre dentro do salão.` : ""}</p>
+        <div class="foot"><button type="button" class="btn s" data-a="fechar">Entendi</button></div></div></div>`;
+    }
+
+    const TELAS = { tipo: telaTipo, formato: telaFormato, data: telaData, convidados: telaConvidados, menu: telaMenu, molho: telaMolho, bebidas: telaBebidas, rolha: telaRolha, nome: telaNome, proposta: telaProposta };
+
+    // Eventos do Umami (os 10 de sempre): cada um sai no máximo uma vez por carregamento.
+    function medir() {
+      if (ui.etapa === "convidados") registrar("etapa-2");
+      if (ui.etapa === "menu") registrar("etapa-3");
+      if (ui.etapa === "bebidas") registrar("etapa-4");
+      if (ui.etapa === "proposta" && !ui.carregando) registrar("simulador-resumo");
+      if (ui.etapa === "data" && state.dateError === "sem-tabela") registrar("data-sem-tabela");
     }
 
     function render() {
-      normalizarEstado();
-      renderStepper();
-      const container = document.getElementById("step-container");
-      if (state.step === 1) container.innerHTML = renderStep1();
-      else if (state.step === 2) container.innerHTML = renderStep2();
-      else if (state.step === 3) container.innerHTML = renderStep3();
-      else if (state.step === 4) container.innerHTML = renderStep4();
-      else container.innerHTML = renderStep5();
-      if (container.classList && lastRenderedStep !== state.step) {
-        container.classList.remove("anim"); void container.offsetWidth; container.classList.add("anim");
+      const chave = ui.carregando ? "carregando" : ui.etapa;
+      const lista = etapas();
+      const idx = lista.indexOf(ui.etapa);
+      const fotoTopo = foto(CONVERSA.fotoPorEtapa[chave]);
+      const topo = el("topo-foto");
+      if (topo && topo.style) topo.style.backgroundImage = fotoTopo ? `url("${fotoTopo}")` : "none";
+      const prog = el("progresso");
+      if (prog) prog.innerHTML = lista.map((_, i) => `<i class="${i < idx ? "d" : i === idx ? "c" : ""}"></i>`).join("");
+      const palco = el("palco");
+      if (palco) {
+        if (palco.style && palco.style.setProperty) palco.style.setProperty("--dx", ui.dir > 0 ? "14px" : "-14px");
+        palco.innerHTML = ui.carregando ? telaMontando() : TELAS[ui.etapa]();
       }
-      lastRenderedStep = state.step;
-      renderMobileStickyBar();
-      bindEvents();
-      if (!state.dateError && (state.dateUndefined || state.eventDate) && state.categoryId) registrar("simulador-configurou");
-      if (state.step === 2) registrar("etapa-2");
-      if (state.step === 3) registrar("etapa-3");
-      if (state.step === 4) registrar("etapa-4");
-      if (state.step === 5) registrar("simulador-resumo");
-      if (state.step === 1 && state.dateError === "sem-tabela") registrar("data-sem-tabela");
-    }
-    let lastRenderedStep = null;
-
-    function syncHostBadgeClearance() {
-      const badge = document.getElementById("nl-badge-frame") || document.querySelector('iframe[src*="netlify"]');
-      document.body.classList.toggle("has-host-badge", Boolean(badge));
+      const app = el("app");
+      if (app && app.classList) app.classList.toggle("compacto", ui.etapa === "proposta");
+      medir();
     }
 
-    syncHostBadgeClearance();
-    new MutationObserver(syncHostBadgeClearance).observe(document.documentElement, { childList: true, subtree: true });
+    function contar() {
+      const alvo = el("valor-total");
+      if (!alvo || typeof requestAnimationFrame !== "function") return;
+      if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const fim = computeQuote().totalEstimated;
+      const t0 = performance.now();
+      (function passo(t) {
+        const p = Math.max(0, Math.min(1, (t - t0) / 700));
+        alvo.textContent = brl(Math.round(fim * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(passo); else alvo.textContent = brl(fim);
+      })(t0);
+    }
 
-    renderStaticShowcase();
+    // =========================================================================
+    // CONVERSA · APRESENTAÇÃO DO ESPAÇO (pode ser pulada a qualquer momento)
+    // =========================================================================
+    function apresentar(slide) {
+      ui.intro = true;
+      ui.slide = slide || 0;
+      const raiz = el("intro");
+      if (raiz) raiz.hidden = false;
+      desenharSlide();
+    }
+
+    function fecharApresentacao() {
+      ui.intro = false;
+      const raiz = el("intro");
+      if (raiz) raiz.hidden = true;
+      render();
+    }
+
+    function desenharSlide() {
+      const lista = CONVERSA.apresentacao;
+      const s = lista[ui.slide];
+      const fundo = el("slides");
+      if (fundo) {
+        if (!fundo.innerHTML) fundo.innerHTML = lista.map(() => `<div class="sl"></div>`).join("");
+        const nos = fundo.children || [];
+        for (let i = 0; i < nos.length; i++) {
+          // Só carrega a foto atual e a próxima: a apresentação não pesa em dados móveis.
+          if ((i === ui.slide || i === ui.slide + 1) && nos[i].style && !nos[i].style.backgroundImage) nos[i].style.backgroundImage = `url("${foto(lista[i].foto)}")`;
+          if (nos[i].classList) nos[i].classList.toggle("on", i === ui.slide);
+        }
+      }
+      const barras = el("barras");
+      if (barras) barras.innerHTML = lista.map((_, i) => `<i class="${i <= ui.slide ? "d" : ""}"></i>`).join("");
+      const pular = el("pular");
+      if (pular && pular.style) pular.style.display = s.ultima ? "none" : "";
+      const txt = el("intro-texto");
+      if (txt) {
+        txt.innerHTML = `<div class="k">${escapeHtml(s.k)}</div><h2>${escapeHtml(s.t)}</h2>${s.li ? `<ul>${s.li.map(l => `<li>${escapeHtml(l)}</li>`).join("")}</ul>` : `<p>${escapeHtml(s.p)}</p>`}
+          <div class="nav"><button type="button" class="pv" data-s="anterior" aria-label="Tela anterior" ${ui.slide === 0 ? "disabled" : ""}>←</button><button type="button" class="btn p" data-s="proximo">${s.ultima ? "Montar minha festa" : "Continuar"}</button></div>${s.ultima ? `<button type="button" class="rever" data-s="reiniciar">Rever apresentação</button>` : ""}`;
+      }
+    }
+
+    function passarSlide(delta) {
+      const n = ui.slide + delta;
+      if (n < 0) return;
+      if (n >= CONVERSA.apresentacao.length) { fecharApresentacao(); return; }
+      ui.slide = n;
+      desenharSlide();
+    }
+
+    // =========================================================================
+    // CONVERSA · LIGAÇÃO COM A PÁGINA
+    // =========================================================================
+    function ligar() {
+      const palco = el("palco");
+      if (palco) {
+        palco.addEventListener("click", (ev) => {
+          const alvo = ev.target && ev.target.closest ? ev.target : null;
+          if (!alvo) return;
+          const ev2 = alvo.closest("[data-evento]");
+          if (ev2) registrar(ev2.getAttribute("data-evento"));
+          const b = alvo.closest("[data-a]");
+          if (b) acao(b.getAttribute("data-a"), b.getAttribute("data-v"));
+          if (alvo.id === "folha") acao("fechar");
+        });
+        palco.addEventListener("change", (ev) => {
+          const t = ev.target;
+          if (!t) return;
+          if (t.id === "campo-data") acao("data", t.value);
+          if (t.id === "campo-indefinida") acao("indefinida", t.checked);
+        });
+        palco.addEventListener("input", (ev) => { if (ev.target && ev.target.id === "campo-nome") acao("nome", ev.target.value); });
+        palco.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target && ev.target.id === "campo-nome") acao("avancar"); });
+      }
+      const intro = el("intro");
+      if (intro) {
+        intro.addEventListener("click", (ev) => {
+          const b = ev.target && ev.target.closest ? ev.target.closest("[data-s]") : null;
+          if (!b) return;
+          const k = b.getAttribute("data-s");
+          if (k === "proximo") passarSlide(1);
+          if (k === "anterior") passarSlide(-1);
+          if (k === "reiniciar") { ui.slide = 0; desenharSlide(); }
+        });
+        let x0 = null;
+        intro.addEventListener("touchstart", (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
+        intro.addEventListener("touchend", (ev) => {
+          if (x0 === null) return;
+          const dx = ev.changedTouches[0].clientX - x0;
+          x0 = null;
+          if (Math.abs(dx) > 50) passarSlide(dx < 0 ? 1 : -1);
+        });
+      }
+      const pular = el("pular");
+      if (pular) pular.addEventListener("click", fecharApresentacao);
+      document.addEventListener("keydown", (ev) => {
+        if (ui.intro) {
+          if (ev.key === "ArrowRight") passarSlide(1);
+          if (ev.key === "ArrowLeft") passarSlide(-1);
+          if (ev.key === "Escape") fecharApresentacao();
+        } else if (ev.key === "Escape" && ui.folha) acao("fechar");
+      });
+    }
+
+    function aplicarMarca() {
+      const m = CONVERSA.marca;
+      const nome = `${m.nome} · ${m.complemento}`;
+      document.title = `Simulador de Eventos | ${nome}`;
+      ["logo-topo", "logo-intro"].forEach(id => {
+        const img = el(id);
+        if (img) { img.setAttribute("src", m.logo); img.setAttribute("alt", `${nome} · ${m.cidade}`); }
+      });
+    }
+
+    function ajustarSeloDaHospedagem() {
+      const selo = el("nl-badge-frame") || (document.querySelector ? document.querySelector('iframe[src*="netlify"]') : null);
+      if (document.body && document.body.classList) document.body.classList.toggle("has-host-badge", Boolean(selo));
+    }
+
+    ajustarSeloDaHospedagem();
+    new MutationObserver(ajustarSeloDaHospedagem).observe(document.documentElement, { childList: true, subtree: true });
+    aplicarMarca();
+    ligar();
     analytics.iniciar();
     registrar("simulador-abriu");
     render();
+    apresentar(0);
   </script>
 </body>
 </html>

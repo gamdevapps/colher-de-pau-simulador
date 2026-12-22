@@ -3,7 +3,7 @@
 // Uso: node tests/e2e/h7c-rolar-aviso.js   (precisa do playwright; PLAYWRIGHT_PATH opcional)
 const path = require("path");
 const pw = require(process.env.PLAYWRIGHT_PATH || "playwright");
-const url = "file://" + path.resolve(__dirname, "../../index.html");
+const url = "file://" + path.resolve(__dirname, "../../completo.html");
 let falhas = 0;
 (async () => {
   const b = await pw.chromium.launch();
