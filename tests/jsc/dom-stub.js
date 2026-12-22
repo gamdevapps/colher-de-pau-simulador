@@ -94,6 +94,7 @@
       const attrs = {};
       return { tagName: String(tag).toUpperCase(), __attrs: attrs, setAttribute(n, v) { attrs[n] = String(v); }, getAttribute(n) { return n in attrs ? attrs[n] : null; } };
     },
+    addEventListener() {},
     querySelector() { return null; },
     querySelectorAll() { return []; }
   };

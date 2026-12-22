@@ -4,7 +4,7 @@
 // Capturas em $SHOTS (opcional).
 const path = require("path");
 const pw = require(process.env.PLAYWRIGHT_PATH || "playwright");
-const url = "file://" + path.resolve(__dirname, "../../index.html");
+const url = "file://" + path.resolve(__dirname, "../../completo.html");
 let falhas = 0;
 const check = (ok, msg, extra) => { if (!ok) falhas++; console.log(ok ? "OK  " : "FAIL", msg, ok ? "" : JSON.stringify(extra || "")); };
 (async () => {

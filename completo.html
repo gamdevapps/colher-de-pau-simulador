@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Simulador de Eventos | Colher de Pau – Gastronomia e Eventos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #0B3D2C;
+      --forest-dark: #072A1E;
+      --forest-light: #14523C;
+      --cream: #F6F2EA;
+      --cream-card: #FFFDF9;
+      --cream-muted: #ECE5D8;
+      --coral: #E26347;
+      --coral-hover: #C95136;
+      --gold: #C69C53;
+      --gold-soft: #F2E7D0;
+      --text: #1B2620;
+      --text-muted: #536159;
+      --border: #E2DACB;
+      --border-strong: #CEC3AF;
+      --success-bg: #E8F2EC;
+      --success-text: #0B3D2C;
+      --warn-bg: #FDF3EA;
+      --warn-border: #E5B48F;
+      --warn-text: #853810;
+      --danger-bg: #FDECEB;
+      --danger-text: #9E261C;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 8px 28px rgba(11, 61, 44, 0.05);
+      --shadow-soft: 0 2px 10px rgba(11, 61, 44, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, .display-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    h3 {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Hero Editorial com Foto Real */
+    .hero {
+      position: relative;
+      background-color: var(--forest-dark);
+      color: var(--cream);
+      overflow: hidden;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.36;
+      transform: scale(1.02);
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(7, 42, 30, 0.72) 0%, rgba(11, 61, 44, 0.90) 100%);
+      padding: 32px 16px 40px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-overlay {
+        padding: 48px 24px 56px;
+      }
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(6px);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(198, 156, 83, 0.38);
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 700;
+      margin-top: 18px;
+      line-height: 1.08;
+      max-width: 780px;
+      color: var(--cream);
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: rgba(246, 242, 234, 0.90);
+      margin-top: 14px;
+      max-width: 660px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin-top: 24px;
+      align-items: center;
+    }
+
+    .hero-cta {
+      background: var(--coral);
+      color: #fff;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .hero-cta:hover {
+      background: var(--coral-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero-pill-note {
+      font-size: 13px;
+      color: var(--gold-soft);
+    }
+
+    /* Vitrine do Espaço (Diferenciais + Fotos) */
+    .showcase {
+      max-width: 980px;
+      width: 100%;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .showcase {
+        margin: 36px auto 0;
+        padding: 0 24px;
+      }
+    }
+
+    .showcase-header {
+      margin-bottom: 16px;
+    }
+
+    .showcase-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+
+    .showcase-title {
+      font-size: clamp(26px, 4vw, 34px);
+      color: var(--forest);
+      line-height: 1.12;
+    }
+
+    .showcase-sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 640px;
+    }
+
+    .gallery-grid {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .gallery-card {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+
+      .gallery-card {
+        flex: none;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .gallery-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--cream-muted);
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption {
+      padding: 14px;
+    }
+
+    .gallery-caption strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.3;
+    }
+
+    .gallery-caption span {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .diff-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .diff-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .diff-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .diff-item {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 13px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .diff-icon {
+      font-size: 18px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .diff-item strong {
+      display: block;
+      color: var(--forest);
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .diff-item span {
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Stepper Responsivo (Compacto no Mobile, Completo no Desktop) */
+    .stepper-wrap {
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      margin-top: 28px;
+    }
+
+    .stepper-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    @media (min-width: 640px) {
+      .stepper-inner {
+        padding: 12px 24px;
+      }
+    }
+
+    .stepper-mobile {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stepper-mobile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .stepper-mobile-count {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--coral);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--cream-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--forest);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Abas fixas por etapa: o cliente sempre sabe em que passo está */
+    .stepper-mobile { display: flex; }
+    .stepper { display: none; }
+    @media (min-width: 640px) {
+      .stepper-mobile { display: none; }
+      .stepper { display: grid; }
+    }
+
+    .stepper {
+      display: none;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 56px;
+      min-width: 0;
+      padding: 8px 2px 0;
+      margin-bottom: -1px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      color: var(--text-muted);
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    @media (min-width: 640px) {
+      .stepper { display: grid; }
+      .step-pill {
+        flex-direction: row;
+        gap: 8px;
+        font-size: 13.5px;
+        min-height: 60px;
+      }
+    }
+
+    .step-pill:hover {
+      color: var(--forest);
+    }
+    .step-pill:disabled { opacity: .45; cursor: not-allowed; }
+
+    .step-pill:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--cream-muted);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .step-label {
+      overflow-wrap: anywhere;
+    }
+
+    .step-pill.active {
+      color: var(--forest-dark, var(--forest));
+      font-weight: 700;
+      border-bottom-color: var(--coral);
+    }
+
+    .step-pill.active .step-num {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .step-pill.done {
+      color: var(--forest);
+    }
+
+    .step-pill.done .step-num {
+      background: var(--gold);
+      color: var(--forest-dark);
+    }
+
+    /* Etapas no celular: uma linha com nome inteiro + 5 segmentos tocáveis (sem rótulo cortado) */
+    .stepper-mobile { gap: 0; }
+    .stepper-mobile-top { padding: 2px 0 0; }
+    .stepper-mobile-top .smt-name { font-size: 14.5px; font-weight: 700; color: var(--forest-dark, var(--forest)); }
+    .stepper-mobile-top .smt-of { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); white-space: nowrap; }
+    .seg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; position: relative; }
+    .seg {
+      appearance: none; border: 0; background: transparent; padding: 0;
+      /* Área de toque 44px (WCAG 2.5.5/HIG): a caixa cresce 6px p/ cima e p/ baixo com margem negativa; a linha segue com 32px */
+      min-height: 44px; margin-block: -6px; padding-bottom: 6px;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 5px;
+      font-family: inherit; font-size: 11px; font-weight: 700; color: var(--text-muted);
+      cursor: pointer; text-align: left; position: relative;
+    }
+    .seg-bar { display: block; height: 5px; border-radius: 999px; background: var(--cream-muted); transition: background .2s ease; }
+    .seg.done .seg-bar { background: var(--gold); }
+    .seg.active .seg-bar { background: var(--coral); }
+    .seg.active { color: var(--forest-dark, var(--forest)); }
+    .seg:disabled { opacity: .45; cursor: not-allowed; }
+    .seg:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+    /* Menos rolagem na etapa 1 (celular): só o cartão escolhido mostra a descrição */
+    @media (max-width: 639px) {
+      .step-kicker { display: none; }
+      .step-header { margin-bottom: 14px; }
+      .step-title { font-size: 24px; }
+      .step-desc { font-size: 13.5px; margin-top: 6px; }
+      .options-grid.compact .option-card:not(.selected) .option-meta { display: none; }
+      .options-grid.compact .option-card { padding: 12px 14px; min-height: 52px; }
+    }
+    @keyframes step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    #step-container.anim { animation: step-in .22s ease-out; }
+    @media (prefers-reduced-motion: reduce) { #step-container.anim { animation: none; } }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 980px;
+      width: 100%;
+      margin: 20px auto 32px;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    @media (min-width: 640px) {
+      .main-container {
+        margin: 28px auto 48px;
+        padding: 0 24px;
+      }
+    }
+
+    .card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 32px 36px;
+      }
+    }
+
+    .step-header {
+      margin-bottom: 22px;
+    }
+
+    .step-kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--coral);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: clamp(26px, 4.5vw, 36px);
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .step-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    /* Alerts / Banners */
+    .notice {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
+
+    .notice-info {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: rgba(11, 61, 44, 0.14);
+    }
+
+    .notice-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .notice-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: rgba(158, 38, 28, 0.25);
+    }
+
+    .notice-icon {
+      font-size: 17px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    /* Grids & Option Cards */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .options-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .options-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      min-height: 44px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      width: 100%;
+    }
+
+    .option-card:hover {
+      border-color: var(--gold);
+    }
+
+    .option-card.selected {
+      border-color: var(--forest);
+      background: #F4F9F6;
+      box-shadow: 0 0 0 1px var(--forest);
+    }
+
+    .option-card.selected::after {
+      content: "✓";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-title {
+      font-weight: 600;
+      font-size: 15.5px;
+      color: var(--forest);
+      padding-right: 30px;
+      line-height: 1.35;
+    }
+
+    .option-price {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--coral);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .option-meta {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .tag-gold {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #624616;
+      width: fit-content;
+      line-height: 1.3;
+    }
+
+    .subsection-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 24px 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* Guest Counter Rows */
+    .counter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      flex-wrap: wrap;
+    }
+
+    .counter-info strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .counter-info span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-qty {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--forest);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .btn-qty:hover {
+      background: var(--cream-muted);
+    }
+
+    .qty-input {
+      width: 64px;
+      height: 44px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--forest);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .live-stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 480px) {
+      .live-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .stat-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .stat-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .stat-box strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--forest);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Menu Cards with Photo Banner */
+    .photo-feature-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-bottom: 18px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .photo-feature-strip {
+        grid-template-columns: 240px 1fr;
+      }
+    }
+
+    .photo-feature-strip img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .photo-feature-strip img {
+        height: 100%;
+        aspect-ratio: auto;
+      }
+    }
+
+    .photo-feature-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .photo-feature-body strong {
+      color: var(--forest);
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .menu-dishes {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .menu-dishes p + p {
+      margin-top: 6px;
+    }
+
+    .sauce-picker {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-pill.selected {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    /* Drinks Grid */
+    .drinks-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .btn-mini {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--cream-muted);
+    }
+
+    .drinks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .drinks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .drinks-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .drink-chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: var(--radius-sm);
+      min-height: 48px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      text-align: left;
+      transition: all 0.15s ease;
+      width: 100%;
+    }
+
+    .drink-chip.selected {
+      border-color: var(--forest);
+      background: #F4F9F6;
+      font-weight: 600;
+    }
+
+    .drink-price {
+      color: var(--coral);
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .checkbox-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .checkbox-card input {
+      margin-top: 2px;
+      accent-color: var(--forest);
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="date"],
+    .field input[type="text"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .field-check-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      margin-top: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .field-check-inline input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--forest);
+      flex-shrink: 0;
+    }
+
+    /* Summary */
+    .summary-hero {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+      color: var(--cream);
+      border-radius: var(--radius-sm);
+      padding: 24px 20px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .summary-hero {
+        padding: 28px;
+      }
+    }
+
+    .summary-hero-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .summary-hero-total {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(34px, 7vw, 48px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.08;
+      margin: 6px 0 8px;
+    }
+
+    .summary-hero-note {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(246, 242, 234, 0.92);
+    }
+
+    .summary-block {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .summary-block h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--cream-muted);
+      padding-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .kv-row > :last-child {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .kv-row.total-line {
+      border-top: 1px dashed var(--border);
+      margin-top: 8px;
+      padding-top: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      font-size: 15.5px;
+    }
+
+    .discount-pill {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .inclusions-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 640px) {
+      .inclusions-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .inclusions-list li::before {
+      content: "✓ ";
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Desktop Navigation & CTA Buttons */
+    .nav-footer {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .nav-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    /* Sticky Bottom Bar no Mobile */
+    .mobile-sticky-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(255, 253, 249, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 20px rgba(11, 61, 44, 0.08);
+      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .mobile-sticky-bar {
+        display: none;
+      }
+    }
+
+    body.has-host-badge .mobile-sticky-bar {
+      bottom: 96px;
+      margin: 0 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(11, 61, 44, 0.16);
+    }
+
+    body.has-host-badge footer {
+      padding-bottom: 112px;
+    }
+
+    .sticky-summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .sticky-summary-value {
+      font-weight: 700;
+      color: var(--forest);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sticky-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .sticky-actions .btn {
+      flex: 1;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .sticky-actions .btn-back-compact {
+      flex: 0 0 auto;
+      min-width: 88px;
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--coral-hover);
+    }
+
+    .btn-secondary {
+      background: var(--cream);
+      color: var(--forest);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--cream-muted);
+    }
+
+    .btn-whatsapp {
+      background: #1B8A4B;
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15723D;
+    }
+
+    .btn-visit {
+      background: var(--forest);
+      color: var(--cream);
+      width: 100%;
+    }
+
+    .btn-visit:hover {
+      background: var(--forest-dark);
+    }
+
+    .cta-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .cta-stack {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      color: var(--forest);
+      font-weight: 600;
+      text-align: center;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .site-footer-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 20px 16px 32px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay">
+      <div class="hero-inner">
+        <div class="brand-row">
+          <span class="brand-badge" id="badge-location">Desde 2014 · Tubarão/SC</span>
+          <span class="brand-badge" id="capacity-badge">Eventos fechados · Até 120 pessoas</span>
+        </div>
+        <h1 class="hero-title" id="hero-title">Calcule o orçamento do seu evento exclusivo em Tubarão/SC</h1>
+        <p class="hero-sub" id="hero-sub">Casa inteira reservada para até 120 convidados, com cerimônia ao ar livre, deck, salão climatizado e buffet próprio. Escolha seu formato e veja os valores com desconto ao final.</p>
+        <div class="hero-actions">
+          <button type="button" class="hero-cta" id="btn-start-sim">Calcular meu orçamento</button>
+          <span class="hero-pill-note">Grátis e sem cadastro · Descontos aplicados no resumo</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="showcase" aria-label="Conheça o espaço">
+    <div class="showcase-header">
+      <div class="showcase-kicker">Ambientes &amp; Estrutura</div>
+      <h2 class="showcase-title">Conheça os ambientes e diferenciais da casa</h2>
+      <p class="showcase-sub">Estrutura completa no Bairro São Bernardo para casamentos, formaturas, aniversários e confraternizações.</p>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <div class="diff-strip" id="diff-strip"></div>
+  </section>
+
+  <nav class="stepper-wrap" id="simulador-inicio" aria-label="Etapas da simulação">
+    <div class="stepper-inner">
+      <div class="stepper-mobile" id="stepper-mobile"></div>
+      <div class="stepper" id="stepper"></div>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <section class="card" id="step-container"></section>
+  </main>
+
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Resumo rápido e navegação"></div>
+
+  <footer class="site-footer">
+    <div id="site-footer"></div>
+    <p class="site-footer-note" id="aviso-estatisticas">Usamos estatísticas de uso sem cookies para entender como o simulador é utilizado.</p>
+  </footer>
+
+  <script src="nucleo.js"></script>
+  <script>
+    // =========================================================================
+    // BLOCO DE CONFIGURAÇÃO JSON (Reutilizável para outros espaços de eventos)
+    // =========================================================================
+
+    // =========================================================================
+    // ESTADO E LÓGICA DO SIMULADOR
+    // =========================================================================
+    const STEPS = [
+      { id: 1, title: "Evento" },
+      { id: 2, title: "Convidados" },
+      { id: 3, title: "Gastronomia" },
+      { id: 4, title: "Bebidas & Data" },
+      { id: 5, title: "Resumo & Valores" }
+    ];
+
+    // =========================================================================
+    // RENDERIZAÇÃO
+    // =========================================================================
+    function renderStaticShowcase() {
+      document.getElementById("hero-bg").style.backgroundImage = `url('${VENUE_CONFIG.brand.heroImage}')`;
+      document.getElementById("badge-location").textContent = `Desde ${VENUE_CONFIG.brand.since} · ${VENUE_CONFIG.brand.city}`;
+      document.getElementById("capacity-badge").textContent = `Eventos fechados · Até ${VENUE_CONFIG.rules.maxGuests} pessoas`;
+      document.getElementById("hero-title").textContent = VENUE_CONFIG.brand.heroTitle;
+      document.getElementById("hero-sub").textContent = VENUE_CONFIG.brand.heroSubtitle;
+
+      document.getElementById("gallery-grid").innerHTML = VENUE_CONFIG.gallery.map(item => `
+        <article class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+          </div>
+          <div class="gallery-caption">
+            <strong>${item.title}</strong>
+            <span>${item.subtitle}</span>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("diff-strip").innerHTML = VENUE_CONFIG.differentials.map(d => `
+        <div class="diff-item">
+          <span class="diff-icon">${d.icon}</span>
+          <div>
+            <strong>${d.title}</strong>
+            <span>${d.text}</span>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("site-footer").textContent =
+        `${VENUE_CONFIG.brand.name} · ${VENUE_CONFIG.brand.address} · WhatsApp ${VENUE_CONFIG.brand.whatsappDisplay}`;
+
+      document.getElementById("btn-start-sim").addEventListener("click", () => {
+        document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    function scrollToStepTop() {
+      requestAnimationFrame(() => {
+        // Usa a posição de layout (offsetTop), não o retângulo: a barra de abas é sticky
+        // e, quando fixa, o retângulo dela fica em 0 e a página não subiria.
+        const targetEl = document.getElementById("simulador-inicio") || document.getElementById("step-container");
+        if (targetEl) {
+          let y = 0;
+          for (let n = targetEl; n; n = n.offsetParent) y += n.offsetTop;
+          window.scrollTo({ top: Math.max(0, y - 8), behavior: "instant" });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      });
+    }
+
+    // H7c: ao recusar a data, traz o aviso para a área visível (abaixo da barra de etapas
+    // sticky e acima da barra fixa do rodapé) e move o foco para ele.
+    function revelarAviso(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.focus) el.focus({ preventScroll: true });
+      if (!el.getBoundingClientRect) return;
+      const topBar = document.querySelector(".stepper-wrap");
+      const bottomBar = document.getElementById("mobile-sticky-bar");
+      const topH = topBar && topBar.offsetHeight ? topBar.offsetHeight : 0;
+      const botH = bottomBar && bottomBar.offsetHeight ? bottomBar.offsetHeight : 0;
+      const r = el.getBoundingClientRect();
+      if (r.top < topH + 8 || r.bottom > window.innerHeight - botH - 8) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - topH - 12), behavior: "instant" });
+      }
+    }
+
+    function renderStepper() {
+      const currentStepObj = STEPS.find(s => s.id === state.step) || STEPS[0];
+      const pct = Math.round((state.step / STEPS.length) * 100);
+      const mobileEl = document.getElementById("stepper-mobile");
+      if (mobileEl) {
+        mobileEl.innerHTML = `
+          <div class="stepper-mobile-top">
+            <span class="smt-name">${currentStepObj.title}</span>
+            <span class="smt-of tabular">Etapa ${state.step} de ${STEPS.length}</span>
+          </div>
+          <div class="seg-row" role="group" aria-label="Ir para a etapa">
+            ${STEPS.map(s => {
+              const cls = s.id === state.step ? "active" : (s.id < state.step ? "done" : "");
+              const trava = !podeIrParaEtapa(s.id) ? ' disabled aria-disabled="true" aria-describedby="aviso-lotacao"' : "";
+              return `<button type="button" class="seg ${cls}" data-go-step="${s.id}" aria-label="Etapa ${s.id}: ${s.title}" ${s.id === state.step ? 'aria-current="step"' : ""}${trava}><span class="seg-bar"></span></button>`;
+            }).join("")}
+          </div>
+        `;
+        mobileEl.querySelectorAll("[data-go-step]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const target = Number(btn.getAttribute("data-go-step"));
+            if (!podeIrParaEtapa(target)) return;
+            state.step = target;
+            render();
+            scrollToStepTop();
+          });
+        });
+      }
+
+      const el = document.getElementById("stepper");
+      el.innerHTML = STEPS.map(s => {
+        const cls = s.id === state.step ? "active" : (s.id < state.step ? "done" : "");
+        // H5: o motivo do bloqueio vai só pro leitor de tela (title + aria-describedby), sem texto visível novo.
+        const travada = !podeIrParaEtapa(s.id)
+          ? `disabled aria-disabled="true" title="Acima de ${VENUE_CONFIG.rules.maxGuests} pessoas: reduza a lista na etapa 2" aria-describedby="aviso-lotacao"`
+          : "";
+        return `
+          <button type="button" class="step-pill ${cls}" data-go-step="${s.id}" ${travada}>
+            <span class="step-num">${s.id < state.step ? "✓" : s.id}</span>
+            <span class="step-label">${s.title}</span>
+          </button>
+        `;
+      }).join("");
+
+      el.querySelectorAll("[data-go-step]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.getAttribute("data-go-step"));
+          if (!podeIrParaEtapa(target)) return;
+          state.step = target;
+          render();
+          scrollToStepTop();
+        });
+      });
+    }
+
+    function renderMobileStickyBar() {
+      const bar = document.getElementById("mobile-sticky-bar");
+      if (!bar) return;
+      const q = computeQuote();
+      const nextLabels = {
+        1: "Definir convidados",
+        2: "Escolher cardápio",
+        3: "Bebidas e data",
+        4: "Ver orçamento"
+      };
+
+      if (state.step === 5) {
+        const waQuoteUrl = `https://wa.me/${VENUE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppText("quote"))}`;
+        bar.innerHTML = `
+          <div class="sticky-summary-line">
+            <span>Total estimado (${q.totalGuests} conv.)</span>
+            <span class="sticky-summary-value">${brl(q.totalEstimated)}</span>
+          </div>
+          <div class="sticky-actions">
+            <button type="button" class="btn btn-secondary btn-back-compact" id="sticky-prev">Ajustar</button>
+            <a data-evento="whatsapp-orcamento" href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Enviar no WhatsApp</a>
+          </div>
+        `;
+        const sPrev = document.getElementById("sticky-prev");
+        if (sPrev) sPrev.addEventListener("click", () => {
+          state.step = 4;
+          render();
+          document.getElementById("simulador-inicio").scrollIntoView({ behavior: "smooth" });
+        });
+        return;
+      }
+
+      const summaryLeft = `${q.totalGuests} convidados · ${q.hasBuffet ? q.menu.name : "Só locação"}`;
+      const summaryRight = q.overCapacity
+        ? `Acima de ${VENUE_CONFIG.rules.maxGuests} conv.`
+        : "Valores no passo 5";
+      const semTabela = periodosDisponiveis().length === 0 && state.step === 1;
+      const bloqueioSemTabela = semTabela
+        ? 'disabled aria-disabled="true" aria-describedby="aviso-tabela-indisponivel"'
+        : "";
+
+      bar.innerHTML = `
+        <div class="sticky-summary-line">
+          <span>${summaryLeft}</span>
+          <span class="sticky-summary-value">${summaryRight}</span>
+        </div>
+        <div class="sticky-actions">
+          ${state.step > 1 ? `<button type="button" class="btn btn-secondary btn-back-compact" id="sticky-prev">Voltar</button>` : ""}
+          <button type="button" class="btn btn-primary" id="sticky-next" ${q.overCapacity && state.step >= 2 ? 'disabled aria-disabled="true"' : bloqueioSemTabela}>${nextLabels[state.step]}</button>
+        </div>
+      `;
+
+      const sPrev = document.getElementById("sticky-prev");
+      if (sPrev) sPrev.addEventListener("click", () => {
+        state.step = Math.max(1, state.step - 1);
+        render();
+        scrollToStepTop();
+      });
+
+      const sNext = document.getElementById("sticky-next");
+      if (sNext) sNext.addEventListener("click", () => {
+        if (!podeIrParaEtapa(Math.min(5, state.step + 1))) return;
+        state.step = Math.min(5, state.step + 1);
+        render();
+        scrollToStepTop();
+      });
+    }
+
+    function renderStep1() {
+      const selectedPeriod = getSelectedPeriod();
+      const selectedCat = getSelectedCategory();
+      const selectedMod = getSelectedModality();
+      const modalityOptions = state.period === "2026" ? selectedPeriod.modalities : selectedCat.modalities;
+
+      return `
+        <div class="step-header">
+          <div class="step-kicker">Etapa 1 de 5</div>
+          <h2 class="step-title">Quando e qual será o seu evento?</h2>
+          <p class="step-desc">Escolha o período, o tipo de celebração e o dia. Os valores detalhados com descontos aparecem no resumo final.</p>
+        </div>
+
+        ${state.dateError === "sem-tabela" ? `
+          <div class="notice notice-danger" id="aviso-data-sem-tabela" tabindex="-1" role="alert">
+            <span class="notice-icon">⚠️</span>
+            <div>Ainda não temos tabela de preços para essa data (valores até ${dataParaBR(dataMaxima())}). <a href="${waTabelaUrl(`Olá! Gostaria de saber os valores para um evento em ${dataParaBR(state.dataSemTabela)}.`)}" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp</a></div>
+          </div>` : ""}
+        ${periodosDisponiveis().length === 0 ? `
+          <div class="notice notice-danger" id="aviso-tabela-indisponivel" role="alert">
+            <span class="notice-icon">⚠️</span>
+            <div>Tabela de preços em atualização. Fale com a Colher de Pau pelo <a href="${waTabelaUrl("Olá! Gostaria de saber os valores para um evento.")}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</div>
+          </div>` : ""}
+
+        <div class="notice notice-info">
+          <span class="notice-icon">🏡</span>
+          <div><strong>Atendimento exclusivo:</strong> ${VENUE_CONFIG.brand.exclusivityNotice}</div>
+        </div>
+
+        <div class="subsection-title">1. Data estimada do evento</div>
+        <div class="form-grid" style="margin-bottom: 18px;">
+          <div class="field">
+            <label for="input-date">Data estimada do evento</label>
+            <input type="date" id="input-date" min="${relogio.hoje()}" ${dataMaxima() ? `max="${dataMaxima()}"` : ""} value="${state.eventDate}" ${state.dateUndefined ? "disabled" : ""} />
+            ${state.dateError === "passado" ? `
+            <div class="notice notice-danger" role="alert">
+              <span class="notice-icon">⚠️</span>
+              <div>Escolha uma data a partir de hoje.</div>
+            </div>` : ""}
+            <label class="field-check-inline">
+              <input type="checkbox" id="chk-date-undef" ${state.dateUndefined ? "checked" : ""} />
+              Ainda estou definindo a data
+            </label>
+          </div>
+        </div>
+
+        <div class="subsection-title">2. Período / Tabela</div>
+        ${periodosDisponiveis().length === 0 ? "" : `
+        <div class="options-grid cols-2 compact">
+          ${periodosDisponiveis().map(p => `
+            <button type="button" class="option-card ${p.id === state.period ? "selected" : ""}" data-period="${p.id}">
+              <span class="tag-gold">${p.badge}</span>
+              <div class="option-title">${p.label}</div>
+              <div class="option-meta">${p.description}</div>
+            </button>
+          `).join("")}
+        </div>`}
+
+        <div class="subsection-title">3. Tipo de Evento</div>
+        <div class="options-grid cols-2 compact">
+          ${VENUE_CONFIG.eventCategories.map(cat => `
+            <button type="button" class="option-card ${cat.id === selectedCat.id ? "selected" : ""}" data-cat="${cat.id}">
+              <span class="tag-gold">${cat.badge}</span>
+              <div class="option-title">${cat.name}</div>
+              <div class="option-meta">${cat.description}</div>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="subsection-title">4. Modalidade / Dia da Semana</div>
+        <div class="options-grid cols-2 compact">
+          ${modalityOptions.map(mod => `
+            <button type="button" class="option-card ${mod.id === selectedMod.id ? "selected" : ""}" data-mod="${mod.id}">
+              <div class="option-title">${mod.label}</div>
+              <div class="option-meta">${mod.note}</div>
+              <span class="tag-gold">Desconto progressivo com buffet: ${mod.discounts.map(d => d.label).reverse().join(" · ")}</span>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="nav-footer">
+          <span></span>
+          <button type="button" class="btn btn-primary" id="btn-next" ${periodosDisponiveis().length === 0 ? 'disabled aria-disabled="true" aria-describedby="aviso-tabela-indisponivel"' : ""}>Definir convidados</button>
+        </div>
+      `;
+    }
+
+    function renderStep2() {
+      const q = computeQuote();
+      return `
+        <div class="step-header">
+          <div class="step-kicker">Etapa 2 de 5</div>
+          <h2 class="step-title">Quantos convidados você espera?</h2>
+          <p class="step-desc">Crianças de 6 a 10 anos têm 50% de desconto no buffet e até 5 anos são cortesia.</p>
+        </div>
+
+        <div class="counter-list">
+          <div class="counter-row">
+            <div class="counter-info">
+              <strong>Adultos e jovens (11+ anos)</strong>
+              <span>Valor integral do buffet</span>
+            </div>
+            <div class="counter-controls">
+              <button type="button" class="btn-qty" data-delta="-5" data-field="adults">−5</button>
+              <button type="button" class="btn-qty" data-delta="-1" data-field="adults">−</button>
+              <input type="number" min="0" max="120" class="qty-input" data-input="adults" value="${state.adults}" aria-label="Adultos" />
+              <button type="button" class="btn-qty" data-delta="1" data-field="adults">+</button>
+              <button type="button" class="btn-qty" data-delta="5" data-field="adults">+5</button>
+            </div>
+          </div>
+
+          <div class="counter-row">
+            <div class="counter-info">
+              <strong>Crianças de 6 a 10 anos</strong>
+              <span>Pagam 50% do valor do buffet</span>
+            </div>
+            <div class="counter-controls">
+              <button type="button" class="btn-qty" data-delta="-1" data-field="childrenHalf">−</button>
+              <input type="number" min="0" max="120" class="qty-input" data-input="childrenHalf" value="${state.childrenHalf}" aria-label="Crianças de 6 a 10 anos" />
+              <button type="button" class="btn-qty" data-delta="1" data-field="childrenHalf">+</button>
+            </div>
+          </div>
+
+          <div class="counter-row">
+            <div class="counter-info">
+              <strong>Crianças até 5 anos</strong>
+              <span>Grátis no buffet (contam na lotação máxima de 120 pessoas)</span>
+            </div>
+            <div class="counter-controls">
+              <button type="button" class="btn-qty" data-delta="-1" data-field="childrenFree">−</button>
+              <input type="number" min="0" max="120" class="qty-input" data-input="childrenFree" value="${state.childrenFree}" aria-label="Crianças até 5 anos" />
+              <button type="button" class="btn-qty" data-delta="1" data-field="childrenFree">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-stats">
+          <div class="stat-box">
+            <small>Lotação total no espaço</small>
+            <strong>${q.totalGuests} / ${VENUE_CONFIG.rules.maxGuests} pessoas</strong>
+          </div>
+          <div class="stat-box">
+            <small>Equivalente em buffets</small>
+            <strong>${q.rawBuffetEquivalent.toString().replace(".", ",")} buffets</strong>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          ${q.overCapacity ? `
+            <div class="notice notice-danger" id="aviso-lotacao">
+              <span class="notice-icon">⚠️</span>
+              <div><strong>Capacidade máxima excedida:</strong> O espaço comporta até <strong>${VENUE_CONFIG.rules.maxGuests} pessoas</strong> em contrato. Reduza a lista para prosseguir.</div>
+            </div>
+          ` : ""}
+
+          ${q.rawBuffetEquivalent < VENUE_CONFIG.rules.minBuffetGuests ? `
+            <div class="notice notice-warn">
+              <span class="notice-icon">🍽️</span>
+              <div><strong>Mínimo para buffet (${VENUE_CONFIG.rules.minBuffetGuests} pessoas):</strong> Se optar por buffet da casa, será considerado o mínimo contratual de ${VENUE_CONFIG.rules.minBuffetGuests} buffets. Para grupos menores, você também pode escolher <em>Somente Locação</em> na próxima etapa.</div>
+            </div>
+          ` : ""}
+
+          ${q.extraWaitersRequired ? `
+            <div class="notice notice-warn">
+              <span class="notice-icon">🤵</span>
+              <div><strong>Garçons adicionais (+${q.extraWaitersCount} para ${q.extraWaitersBase} adultos):</strong> ${VENUE_CONFIG.rules.extraWaitersNote}</div>
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn btn-secondary" id="btn-prev">Voltar</button>
+          <button type="button" class="btn btn-primary" id="btn-next" ${q.overCapacity ? 'disabled aria-disabled="true"' : ""}>Escolher cardápio</button>
+        </div>
+      `;
+    }
+
+    function renderStep3() {
+      const selectedMenu = getSelectedMenu();
+      const q = computeQuote();
+      const photoInfo = VENUE_CONFIG.photosByContext.buffet;
+
+      return `
+        <div class="step-header">
+          <div class="step-kicker">Etapa 3 de 5</div>
+          <h2 class="step-title">Escolha o Cardápio ou Somente Locação</h2>
+          <p class="step-desc">Compare os pratos de cada menu. No resumo final mostraremos o valor por pessoa, o subtotal e o desconto aplicado na locação.</p>
+        </div>
+
+        <div class="photo-feature-strip">
+          <img src="${photoInfo.image}" alt="${photoInfo.title}" loading="lazy" />
+          <div class="photo-feature-body">
+            <strong>${photoInfo.title}</strong>
+            <span style="color:var(--text-muted);">${photoInfo.text}</span>
+          </div>
+        </div>
+
+        <div class="menu-list">
+          ${VENUE_CONFIG.menus.map(menu => `
+            <button type="button" class="option-card ${menu.id === selectedMenu.id ? "selected" : ""}" data-menu="${menu.id}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-right:28px;">
+                <span class="option-title" style="padding-right:0;">${menu.name}</span>
+                <span class="tag-gold">${menu.badge}</span>
+              </div>
+              <div class="menu-dishes">
+                <p><strong>${menu.pricePerPerson > 0 ? "Pratos principais e acompanhamentos:" : "Condições:"}</strong> ${menu.mains.join(" · ")}</p>
+                ${menu.desserts.length ? `<p><strong>Sobremesas:</strong> ${menu.desserts.join(" · ")}</p>` : ""}
+              </div>
+            </button>
+          `).join("")}
+        </div>
+
+        ${selectedMenu.hasPastaChoice ? `
+          <div class="sauce-picker">
+            <strong style="font-size:13.5px; color:var(--forest);">Preferência de molho para a Massa Penne:</strong>
+            <div class="pill-row">
+              ${["Molho pomodoro", "Molho branco"].map(sauce => `
+                <button type="button" class="choice-pill ${state.pastaSauce === sauce ? "selected" : ""}" data-sauce="${sauce}">${sauce}</button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        ${q.minBuffetApplied ? `
+          <div class="notice notice-warn" style="margin-top:14px;">
+            <span class="notice-icon">ℹ️</span>
+            <div>Como o equivalente informado é ${q.rawBuffetEquivalent.toString().replace(".", ",")}, o cálculo do buffet aplica o mínimo contratual de <strong>${VENUE_CONFIG.rules.minBuffetGuests} pessoas</strong>.</div>
+          </div>
+        ` : ""}
+
+        <div class="nav-footer">
+          <button type="button" class="btn btn-secondary" id="btn-prev">Voltar</button>
+          <button type="button" class="btn btn-primary" id="btn-next">Bebidas e data</button>
+        </div>
+      `;
+    }
+
+    function renderStep4() {
+      const photoDrinks = VENUE_CONFIG.photosByContext.drinks;
+      return `
+        <div class="step-header">
+          <div class="step-kicker">Etapa 4 de 5</div>
+          <h2 class="step-title">Bebidas Liberadas</h2>
+          <p class="step-desc">Seleção ilustrativa para personalizarmos a sua proposta.</p>
+        </div>
+
+        <div class="photo-feature-strip">
+          <img src="${photoDrinks.image}" alt="${photoDrinks.title}" loading="lazy" />
+          <div class="photo-feature-body">
+            <strong>${photoDrinks.title}</strong>
+            <span style="color:var(--text-muted);">${photoDrinks.text}</span>
+          </div>
+        </div>
+
+        <div class="drinks-toolbar">
+          <button type="button" class="btn-mini" id="btn-drinks-all">Selecionar todas</button>
+          <button type="button" class="btn-mini" id="btn-drinks-nonalc">Somente sem álcool</button>
+          <button type="button" class="btn-mini" id="btn-drinks-clear">Limpar seleção</button>
+        </div>
+
+        <div class="drinks-grid">
+          ${VENUE_CONFIG.drinks.map(d => {
+            const isSel = state.selectedDrinks.includes(d.id);
+            return `
+              <button type="button" class="drink-chip ${isSel ? "selected" : ""}" data-drink="${d.id}">
+                <span>${isSel ? "✓ " : ""}${d.name}</span>
+                <span class="drink-price">${brl(d.price)}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="subsection-title">Rolha e Chopp Externo (Opcional)</div>
+        <div class="options-grid">
+          <label class="checkbox-card">
+            <input type="checkbox" id="chk-corkage-bottle" ${state.corkageBottles ? "checked" : ""} />
+            <div>
+              <strong>Pretendo levar bebidas extras (Taxa de rolha: ${brl(VENUE_CONFIG.rules.corkageBottleFee)} / garrafa ou unidade)</strong>
+            </div>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="chk-corkage-chopp" ${state.corkageChopp ? "checked" : ""} />
+            <div>
+              <strong>Pretendo levar Chopp externo (Rolha: ${brl(VENUE_CONFIG.rules.corkageChoppPerLiterFee)} por litro)</strong>
+            </div>
+          </label>
+        </div>
+
+        <div class="subsection-title">Identificação (Opcional)</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="input-name">Seu nome (opcional)</label>
+            <input type="text" id="input-name" placeholder="Ex.: Maria Clara" value="${escapeHtml(state.clientName)}" />
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn btn-secondary" id="btn-prev">Voltar</button>
+          <button type="button" class="btn btn-primary" id="btn-next">Ver orçamento</button>
+        </div>
+      `;
+    }
+
+    function renderStep5() {
+      const q = computeQuote();
+      const dateStr = state.dateUndefined || !state.eventDate
+        ? "A definir"
+        : state.eventDate.split("-").reverse().join("/");
+      const drinksSelectedObjs = state.selectedDrinks
+        .map(id => VENUE_CONFIG.drinks.find(d => d.id === id))
+        .filter(Boolean);
+
+      const waQuoteUrl = `https://wa.me/${VENUE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppText("quote"))}`;
+      const waVisitUrl = `https://wa.me/${VENUE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppText("visit"))}`;
+
+      return `
+        <div class="step-header">
+          <div class="step-kicker">Etapa 5 de 5</div>
+          <h2 class="step-title">Resumo do seu orçamento</h2>
+          <p class="step-desc">${textoDeValidade()}</p>
+        </div>
+
+        <div class="summary-hero">
+          <div class="summary-hero-label">Total Estimado (Locação + Buffet${q.extraWaitersRequired ? " + Garçons Extras" : ""})</div>
+          <div class="summary-hero-total">${brl(q.totalEstimated)}</div>
+          <div class="summary-hero-note">
+            Sinal para reserva: <strong>${brl(q.depositAmount)}</strong> (${VENUE_CONFIG.rules.depositPercent}% da locação na assinatura do contrato). Bebidas são cobradas à parte por consumo real ao final do evento.
+          </div>
+          <div class="cta-stack" style="margin-top:16px;">
+            <a data-evento="whatsapp-orcamento" href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              💬 Enviar no WhatsApp ${VENUE_CONFIG.brand.whatsappDisplay}
+            </a>
+            <a data-evento="whatsapp-visita" href="${waVisitUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="background:rgba(255,255,255,0.12); color:var(--cream); border-color:rgba(246,242,234,0.32);">
+              📅 Agendar visita ao espaço
+            </a>
+          </div>
+          <div style="font-size:12px; color:rgba(246,242,234,0.82); margin-top:8px;">
+            Abre o WhatsApp com o resumo pronto — você revisa antes de enviar.
+          </div>
+        </div>
+
+        <div class="summary-block">
+          <h3>Evento & Convidados</h3>
+          <div class="kv-row"><span>Período / Tabela</span><strong>${q.periodObj.label}</strong></div>
+          <div class="kv-row"><span>Tipo e modalidade</span><strong>${q.category.name} · ${q.modality.label}</strong></div>
+          <div class="kv-row"><span>Data desejada</span><strong>${dateStr}</strong></div>
+          <div class="kv-row"><span>Adultos (11+ anos)</span><span>${state.adults}</span></div>
+          <div class="kv-row"><span>Crianças 6–10 anos (50%)</span><span>${state.childrenHalf}</span></div>
+          <div class="kv-row"><span>Crianças até 5 anos (grátis)</span><span>${state.childrenFree}</span></div>
+          <div class="kv-row total-line"><span>Lotação total</span><span>${q.totalGuests} / ${VENUE_CONFIG.rules.maxGuests} pessoas</span></div>
+        </div>
+
+        <div class="summary-block">
+          <h3>Locação, Buffet & Equipe</h3>
+          <div class="kv-row"><span>Taxa de locação base</span><span>${brl(q.baseRental)}</span></div>
+          ${q.appliedDiscount ? `
+            <div class="kv-row">
+              <span>Desconto por volume <span class="discount-pill">${q.appliedDiscount.label}</span></span>
+              <span style="color:var(--forest); font-weight:700;">− ${brl(q.discountAmount)}</span>
+            </div>
+          ` : `
+            <div class="kv-row">
+              <span>Desconto por volume na locação</span>
+              <span style="color:var(--text-muted);">${q.hasBuffet ? "Não atingido" : "Aplicável apenas com buffet"}</span>
+            </div>
+          `}
+          <div class="kv-row"><span><strong>Locação final</strong></span><strong>${brl(q.finalRental)}</strong></div>
+          <div class="kv-row"><span>Sinal na assinatura (${VENUE_CONFIG.rules.depositPercent}% da locação)</span><strong>${brl(q.depositAmount)}</strong></div>
+          <div class="kv-row">
+            <span>Buffet (${q.menu.name}${q.menu.hasPastaChoice ? ` · ${state.pastaSauce}` : ""})</span>
+            <span>${q.hasBuffet ? `${q.effectiveBuffetCount.toString().replace(".", ",")} × ${brl(q.menu.pricePerPerson)}${q.minBuffetApplied ? ` (mín. ${VENUE_CONFIG.rules.minBuffetGuests})` : ""}` : "Não contratado"}</span>
+          </div>
+          <div class="kv-row"><span>Subtotal do buffet</span><strong>${brl(q.buffetSubtotal)}</strong></div>
+          <div class="kv-row">
+            <span>Garçons extras (acima de 50 adultos)</span>
+            <span>${q.extraWaitersRequired ? `+${q.extraWaitersCount} × ${brl(VENUE_CONFIG.rules.extraWaiterUnitPrice)}` : "Não necessário (2 inclusos)"}</span>
+          </div>
+          ${q.extraWaitersRequired ? `
+            <div class="kv-row"><span>Subtotal garçons extras</span><strong>${brl(q.extraWaitersSubtotal)}</strong></div>
+          ` : ""}
+          <div class="kv-row total-line"><span>Total estimado</span><span>${brl(q.totalEstimated)}</span></div>
+        </div>
+
+        <div class="summary-block">
+          <h3>Bebidas Liberadas (Por Consumo Real)</h3>
+          <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:8px;">
+            ${drinksSelectedObjs.length
+              ? drinksSelectedObjs.map(d => `${d.name} (${brl(d.price)})`).join(" · ")
+              : "Nenhuma bebida selecionada na simulação."}
+          </p>
+          ${state.corkageBottles ? `<p style="font-size:13px;">• Bebidas extras de fora: rolha de ${brl(VENUE_CONFIG.rules.corkageBottleFee)}/unidade.</p>` : ""}
+          ${state.corkageChopp ? `<p style="font-size:13px;">• Chopp externo: rolha de ${brl(VENUE_CONFIG.rules.corkageChoppPerLiterFee)}/litro.</p>` : ""}
+        </div>
+
+        <div class="summary-block">
+          <h3>O Que Está Incluso na Casa</h3>
+          <ul class="inclusions-list">
+            ${VENUE_CONFIG.inclusions
+              .filter(item => item.always || q.hasBuffet)
+              .map(item => `<li>${item.text}</li>`)
+              .join("")}
+          </ul>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-top:10px;">
+            Reserva mediante sinal mínimo de ${VENUE_CONFIG.rules.depositPercent}% da locação · ${state.categoryId === "confra-social" ? `Duração máxima de ${VENUE_CONFIG.rules.eventMaxHours}h · ` : ""}${VENUE_CONFIG.rules.ambientSound}.
+          </p>
+        </div>
+
+        <div class="cta-stack">
+          <a data-evento="whatsapp-orcamento" href="${waQuoteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            💬 Enviar Resumo no WhatsApp ${VENUE_CONFIG.brand.whatsappDisplay}
+          </a>
+          <a data-evento="whatsapp-visita" href="${waVisitUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-visit">
+            📅 Solicitar Agendamento de Visita
+          </a>
+        </div>
+
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" class="btn-mini" id="btn-copy-summary">📋 Copiar resumo em texto</button>
+          <div class="copy-feedback" id="copy-feedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn btn-secondary" id="btn-prev">Ajustar dados</button>
+          <button type="button" class="btn btn-secondary" id="btn-restart">Nova simulação</button>
+        </div>
+      `;
+    }
+
+    function bindEvents() {
+      const container = document.getElementById("step-container");
+
+      container.querySelectorAll("[data-period]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.period = btn.getAttribute("data-period");
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.categoryId = btn.getAttribute("data-cat");
+          const cat = getSelectedCategory();
+          // H4: a data já escolhida (se houver e não estiver "definindo") manda na modalidade.
+          const dataValida = !state.dateUndefined && state.eventDate ? state.eventDate : "";
+          state.modalityId = modalidadePelaData(cat.id, dataValida) || cat.modalities[0].id;
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-mod]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const modId = btn.getAttribute("data-mod");
+          if (state.period === "2026") {
+            state.promo2026ModalityId = modId;
+          } else {
+            state.modalityId = modId;
+          }
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-delta]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const field = btn.getAttribute("data-field");
+          const delta = Number(btn.getAttribute("data-delta"));
+          state[field] = Math.max(0, Math.min(120, (Number(state[field]) || 0) + delta));
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-input]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const field = inp.getAttribute("data-input");
+          state[field] = Math.max(0, Math.min(120, Math.floor(Number(inp.value) || 0)));
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-menu]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.menuId = btn.getAttribute("data-menu");
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-sauce]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.pastaSauce = btn.getAttribute("data-sauce");
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-drink]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-drink");
+          if (state.selectedDrinks.includes(id)) {
+            state.selectedDrinks = state.selectedDrinks.filter(x => x !== id);
+          } else {
+            state.selectedDrinks.push(id);
+          }
+          render();
+        });
+      });
+
+      const btnAll = document.getElementById("btn-drinks-all");
+      if (btnAll) btnAll.addEventListener("click", () => {
+        state.selectedDrinks = VENUE_CONFIG.drinks.map(d => d.id);
+        render();
+      });
+
+      const btnNonAlc = document.getElementById("btn-drinks-nonalc");
+      if (btnNonAlc) btnNonAlc.addEventListener("click", () => {
+        state.selectedDrinks = VENUE_CONFIG.drinks.filter(d => !d.alcoholic).map(d => d.id);
+        render();
+      });
+
+      const btnClear = document.getElementById("btn-drinks-clear");
+      if (btnClear) btnClear.addEventListener("click", () => {
+        state.selectedDrinks = [];
+        render();
+      });
+
+      const chkBottle = document.getElementById("chk-corkage-bottle");
+      if (chkBottle) chkBottle.addEventListener("change", (e) => { state.corkageBottles = e.target.checked; });
+
+      const chkChopp = document.getElementById("chk-corkage-chopp");
+      if (chkChopp) chkChopp.addEventListener("change", (e) => { state.corkageChopp = e.target.checked; });
+
+      const inpDate = document.getElementById("input-date");
+      if (inpDate) inpDate.addEventListener("change", (e) => {
+        const val = e.target.value;
+        // H3: data anterior a hoje é recusada; o período não muda.
+        if (val && val < relogio.hoje()) {
+          state.eventDate = "";
+          state.dateError = "passado";
+          state.dataSemTabela = "";
+          render();
+          return;
+        }
+        // H7: data depois da última tabela vigente é recusada sem calcular.
+        if (val && periodoDaData(val) === null) {
+          state.eventDate = "";
+          state.dateError = "sem-tabela";
+          state.dataSemTabela = val;
+          render();
+          revelarAviso("aviso-data-sem-tabela");
+          return;
+        }
+        state.eventDate = val;
+        state.dateError = "";
+        state.dataSemTabela = "";
+        if (val) {
+          state.dateUndefined = false;
+          const parts = val.split("-").map(Number);
+          if (parts.length === 3) {
+            const [y, m, d] = parts;
+            state.period = periodoDaData(val);
+            const isSaturday = new Date(y, m - 1, d).getDay() === 6;
+            if (state.period === "2026") {
+              state.promo2026ModalityId = isSaturday ? "2026-sabado" : "2026-semana";
+            } else {
+              state.modalityId = modalidadePelaData(state.categoryId, val) || state.modalityId;
+            }
+          }
+        }
+        render();
+      });
+
+      const chkDateUndef = document.getElementById("chk-date-undef");
+      if (chkDateUndef) chkDateUndef.addEventListener("change", (e) => {
+        state.dateUndefined = e.target.checked;
+        state.dateError = "";
+        state.dataSemTabela = "";
+        render();
+      });
+
+      const inpName = document.getElementById("input-name");
+      if (inpName) inpName.addEventListener("input", (e) => { state.clientName = e.target.value; });
+
+      const btnCopy = document.getElementById("btn-copy-summary");
+      if (btnCopy) {
+        btnCopy.addEventListener("click", async () => {
+          const text = buildWhatsAppText("quote");
+          const feedback = document.getElementById("copy-feedback");
+          try {
+            await navigator.clipboard.writeText(text);
+            feedback.textContent = "Resumo copiado para a área de transferência!";
+            registrar("copiar-resumo");
+          } catch {
+            feedback.textContent = "Não foi possível copiar automaticamente. Use o botão do WhatsApp acima.";
+          }
+        });
+      }
+
+      [container, document.getElementById("mobile-sticky-bar")].forEach(raiz => {
+        if (!raiz) return;
+        raiz.querySelectorAll("[data-evento]").forEach(a => {
+          a.addEventListener("click", () => registrar(a.getAttribute("data-evento")));
+        });
+      });
+
+      const btnRestart = document.getElementById("btn-restart");
+      if (btnRestart) {
+        btnRestart.addEventListener("click", () => {
+          state.step = 1;
+          render();
+          scrollToStepTop();
+        });
+      }
+
+      const btnPrev = document.getElementById("btn-prev");
+      if (btnPrev) btnPrev.addEventListener("click", () => {
+        state.step = Math.max(1, state.step - 1);
+        render();
+        scrollToStepTop();
+      });
+
+      const btnNext = document.getElementById("btn-next");
+      if (btnNext) btnNext.addEventListener("click", () => {
+        if (!podeIrParaEtapa(Math.min(5, state.step + 1))) return;
+        state.step = Math.min(5, state.step + 1);
+        render();
+        scrollToStepTop();
+      });
+    }
+
+    // M1 · medir o funil (Umami, sem cookies). URL do script e website ID são públicos.
+    // Eventos sem propriedades; cada um sai no máximo uma vez por carregamento (estado só em memória).
+
+    // H3 · relógio lido a cada chamada (testes trocam relogio.hoje).
+
+    // H4 (spec seção 3, ADR-6): modalidade que a data impõe. Só mini-wedding e confra-social têm regra de sábado.
+
+    // H7 (ADR-9): null quando nenhum período disponível cobre a data.
+
+    // H7: maior validade entre os períodos disponíveis; "" se algum não tem validade ou se não há nenhum.
+
+    function textoDeValidade() {
+      const rotulos = periodosDisponiveis().map(p => p.rotuloValidade).filter(Boolean);
+      return `Valores oficiais atualizados (${rotulos.join(" e ")}).`;
+    }
+
+    // H2 · trava de lotação (spec seção 3). Acima de rules.maxGuests, nenhuma etapa a partir da 3 é alcançável.
+    function podeIrParaEtapa(alvo) {
+      if (alvo >= 2 && periodosDisponiveis().length === 0) return false;
+      if (alvo >= 3 && computeQuote().overCapacity) return false;
+      return true;
+    }
+
+    function normalizarEstado() {
+      const disponiveis = periodosDisponiveis();
+      if (!disponiveis.length) { state.step = 1; return; }
+      if (state.step >= 3 && computeQuote().overCapacity) state.step = 2;
+      if (!disponiveis.some(p => p.id === state.period)) state.period = disponiveis[0].id;
+    }
+
+    function render() {
+      normalizarEstado();
+      renderStepper();
+      const container = document.getElementById("step-container");
+      if (state.step === 1) container.innerHTML = renderStep1();
+      else if (state.step === 2) container.innerHTML = renderStep2();
+      else if (state.step === 3) container.innerHTML = renderStep3();
+      else if (state.step === 4) container.innerHTML = renderStep4();
+      else container.innerHTML = renderStep5();
+      if (container.classList && lastRenderedStep !== state.step) {
+        container.classList.remove("anim"); void container.offsetWidth; container.classList.add("anim");
+      }
+      lastRenderedStep = state.step;
+      renderMobileStickyBar();
+      bindEvents();
+      if (!state.dateError && (state.dateUndefined || state.eventDate) && state.categoryId) registrar("simulador-configurou");
+      if (state.step === 2) registrar("etapa-2");
+      if (state.step === 3) registrar("etapa-3");
+      if (state.step === 4) registrar("etapa-4");
+      if (state.step === 5) registrar("simulador-resumo");
+      if (state.step === 1 && state.dateError === "sem-tabela") registrar("data-sem-tabela");
+    }
+    let lastRenderedStep = null;
+
+    function syncHostBadgeClearance() {
+      const badge = document.getElementById("nl-badge-frame") || document.querySelector('iframe[src*="netlify"]');
+      document.body.classList.toggle("has-host-badge", Boolean(badge));
+    }
+
+    syncHostBadgeClearance();
+    new MutationObserver(syncHostBadgeClearance).observe(document.documentElement, { childList: true, subtree: true });
+
+    renderStaticShowcase();
+    analytics.iniciar();
+    registrar("simulador-abriu");
+    render();
+  </script>
+</body>
+</html>
